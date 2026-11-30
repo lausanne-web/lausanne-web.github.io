@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atelier de Jong Photographie — labo photo et studio, avenue d'Evian, Lausanne (maquette)</title>
+<meta name="description" content="Maquette non officielle : Atelier de Jong Photographie, photographe diplômée, labo photo et studio à l'avenue d'Evian 3, Lausanne.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --sheet:#0E0D0C; --sheet-2:#1A1816; --paper:#EDE6D6; --paper-2:#E2D9C5;
+  --ink:#1B1916; --ink-soft:#5A544A; --orange:#E58A3A; --marker:#F2C230;
+  --fixer:#8FA3A6; --rebate:#2A2723; --safelight:#5A0B0C;
+  --display:"Syne", "Avenir Next", system-ui, sans-serif;
+  --body:"Schibsted Grotesk", system-ui, sans-serif;
+  --hand:"Reenie Beanie", "Comic Sans MS", cursive;
+  --mono:"Space Mono", ui-monospace, monospace;
+  --gutter:clamp(16px,3vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sheet);color:var(--paper);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- concept banner ---------- */
+.concept{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px var(--gutter);background:var(--marker);color:var(--ink);font:700 12.5px/1.35 var(--mono);letter-spacing:.01em}
+.concept p{margin:0}
+.lang{flex:none;border:2px solid var(--ink);background:transparent;border-radius:99px;padding:3px 12px;font:700 12px/1.4 var(--mono);cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--marker)}
+
+/* ---------- sheet header ---------- */
+.sheet-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:18px var(--gutter) 10px;font:400 12px/1.5 var(--mono);color:var(--fixer);text-transform:uppercase;letter-spacing:.08em}
+.sheet-head b{color:var(--paper);font-weight:700}
+.sheet-head .hint{color:var(--marker);text-transform:none;letter-spacing:0;font:400 22px/1 var(--hand)}
+.dev{border:1px solid var(--fixer);background:transparent;border-radius:99px;padding:5px 12px;font:700 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;color:var(--paper)}
+.dev[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.head-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* ---------- film edge nav (sprockets) ---------- */
+.edge{position:relative;background:var(--rebate);padding:16px 0}
+.edge::before,.edge::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 9px,var(--sheet) 9px 21px,transparent 21px 30px)}
+.edge::before{top:3px}.edge::after{bottom:3px}
+.edge ol{list-style:none;margin:0;padding:2px var(--gutter);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.edge ol::-webkit-scrollbar{display:none}
+.edge a{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;padding:5px 10px;border-radius:3px;text-decoration:none;font:700 12px/1.2 var(--mono);color:var(--orange);text-transform:uppercase;letter-spacing:.05em}
+.edge a span.n{font-size:13px}
+.edge a:hover,.edge a:focus-visible{background:var(--orange);color:var(--ink)}
+nav.edge{position:sticky;top:0;z-index:30}
+.edge-foot p{margin:0;padding:2px var(--gutter);font:700 12px/1.6 var(--mono);color:var(--orange);letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- the contact sheet (bento) ---------- */
+.sheet{padding:18px var(--gutter) 26px}
+.grid-wrap{position:relative;max-width:1500px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.frame{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border-radius:3px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.frame.dark{background:var(--sheet-2);color:var(--paper);box-shadow:inset 0 0 0 1px #34302b}
+.frame.hero,.frame.wide{grid-column:span 2}
+.fn{display:flex;justify-content:space-between;gap:8px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.frame:not(.dark) .fn{color:#B3561A}
+.frame h2{margin:0;font:800 clamp(19px,1.6vw,24px)/1.08 var(--display);letter-spacing:-.01em}
+.frame p{margin:0}
+.frame .lead{font-size:15px;color:var(--ink-soft)}
+.frame.dark .lead{color:#C9C1B0}
+.open{position:absolute;inset:0;z-index:1;border:0;background:transparent;cursor:zoom-in;border-radius:3px}
+.open:hover{box-shadow:inset 0 0 0 3px var(--marker)}
+.frame .lift{position:relative;z-index:2}
+.tap{margin-top:auto;font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+.frame.dark .tap{color:var(--fixer)}
+.more{font-size:15.5px}
+.more h3{margin:14px 0 4px;font:700 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.more ul{margin:6px 0;padding-left:18px}
+.more li{margin:3px 0}
+.js .frame > .more{display:none}
+.tbc{font:400 21px/1 var(--hand);color:#B3561A}
+.frame.dark .tbc{color:var(--marker)}
+
+/* pictures: negatives by default */
+.pic{position:relative;overflow:hidden;border-radius:2px;background:#2a2723;aspect-ratio:4/3}
+.pic svg{display:block;width:100%;height:100%}
+.pic .neg{filter:invert(1) hue-rotate(180deg) saturate(.85)}
+.pic::after{content:"";position:absolute;inset:0;background:var(--orange);mix-blend-mode:multiply;opacity:.6;pointer-events:none}
+.pic .cap{position:absolute;left:6px;bottom:4px;z-index:2;font:700 9.5px/1 var(--mono);color:rgba(255,255,255,.75);letter-spacing:.08em}
+.positive .pic .neg, body.devall .pic .neg{filter:none}
+.positive .pic::after, body.devall .pic::after{opacity:0}
+@media (prefers-reduced-motion:no-preference){.pic .neg,.pic::after{transition:filter .5s ease,opacity .5s ease}}
+
+/* hero frame */
+.hero{padding:clamp(16px,2vw,26px);gap:14px}
+.hero .name{margin:2px 0 0;font:800 clamp(40px,6.4vw,92px)/.9 var(--display);letter-spacing:-.035em}
+.hero .name .circ{position:relative;display:inline-block;white-space:nowrap}
+.hero .name .circ svg{position:absolute;left:-8%;top:-14%;width:116%;height:132%;pointer-events:none;overflow:visible}
+.hero .sub{font:600 clamp(15px,1.3vw,18px)/1.35 var(--body);color:#C9C1B0}
+.hero .note{position:absolute;right:16px;top:44px;transform:rotate(-8deg);font:400 30px/1 var(--hand);color:var(--marker);z-index:2}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:99px;text-decoration:none;font:700 15px/1.1 var(--body);border:2px solid currentColor}
+.btn.solid{background:var(--marker);border-color:var(--marker);color:var(--ink)}
+.btn.solid:hover{background:#fff1b8;border-color:#fff1b8}
+.btn.ghost{color:var(--paper)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.frame:not(.dark) .btn.ghost{color:var(--ink)}
+.frame:not(.dark) .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px;flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:99px;background:#26231f;font:700 12px/1.3 var(--mono);color:var(--paper)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--fixer)}
+.status.on i{background:#6BD48A;box-shadow:0 0 0 3px rgba(107,212,138,.25)}
+.hero .pic{aspect-ratio:auto;flex:1;min-height:180px}
+.rating{font:700 13px/1.4 var(--mono);color:var(--marker)}
+
+/* date-imprint stamp (typing) */
+.stamp{font:700 clamp(18px,1.8vw,24px)/1.15 var(--mono);color:#FF8A1E;text-shadow:0 0 6px rgba(255,120,20,.6);letter-spacing:.06em;min-height:2.4em}
+.stamp .caret{display:inline-block;width:.55em;background:#FF8A1E;animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hours{width:100%;border-collapse:collapse;font-size:14.5px}
+.hours td{padding:5px 0;border-bottom:1px dashed #3d3833}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+.more .hours td{border-color:#cfc5b0}
+.hours tr.today td{color:var(--marker);font-weight:700}
+.more .hours tr.today td{color:#B3561A}
+
+/* avis */
+.themes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.themes li{position:relative;padding-left:26px;font-size:15.5px}
+.themes li::before{content:"✓";position:absolute;left:2px;top:-6px;font:400 30px/1 var(--hand);color:var(--marker)}
+.src{font:400 12px/1.4 var(--mono);color:var(--fixer)}
+
+/* acces */
+.acces .addr{font:800 clamp(20px,2vw,28px)/1.1 var(--display)}
+
+/* loupe (Magic UI lens) */
+.lens-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:20;opacity:0;-webkit-mask-image:radial-gradient(circle var(--r,85px) at var(--x,50%) var(--y,50%),#000 98%,transparent 100%);mask-image:radial-gradient(circle var(--r,85px) at var(--x,50%) var(--y,50%),#000 98%,transparent 100%)}
+.lens-layer .grid{transform-origin:var(--x,50%) var(--y,50%);transform:scale(1.55)}
+.lens-on .lens-layer{opacity:1}
+.loupe{position:absolute;left:0;top:0;z-index:21;width:calc(var(--r,85px)*2);height:calc(var(--r,85px)*2);margin:calc(var(--r,85px)*-1) 0 0 calc(var(--r,85px)*-1);border-radius:50%;border:6px solid #111;box-shadow:0 0 0 2px var(--marker),0 12px 30px rgba(0,0,0,.55);transform:translate(var(--x,0),var(--y,0));pointer-events:none;opacity:0}
+.loupe::after{content:"";position:absolute;right:-30px;bottom:-30px;width:44px;height:14px;background:#111;border-radius:7px;transform:rotate(45deg);box-shadow:0 0 0 2px var(--marker)}
+.lens-on .loupe{opacity:1}
+.coarse .loupe{pointer-events:auto;touch-action:none;cursor:grab}
+.coarse .loupe::before{content:"";position:absolute;inset:-14px}
+
+/* dialog = agrandissement */
+dialog.enlarge{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:4px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.enlarge::backdrop{background:rgba(70,6,8,.78)}
+.enl-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:var(--rebate);color:var(--orange);font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;z-index:2}
+.enl-close{border:2px solid var(--orange);background:transparent;color:var(--orange);border-radius:99px;padding:6px 12px;font:700 12px/1 var(--mono);cursor:pointer;min-height:36px}
+.enl-body{padding:18px clamp(16px,3vw,30px) 26px}
+.enl-body h2{margin:0 0 6px;font:800 clamp(26px,4vw,40px)/1.02 var(--display);letter-spacing:-.02em}
+.enl-body .pic{margin:12px 0;max-height:300px}
+.enl-body .pic .neg{filter:none}
+.enl-body .pic::after{opacity:0}
+
+/* ---------- bon de commande (WhatsApp) ---------- */
+.order{padding:clamp(30px,6vw,70px) var(--gutter)}
+.ticket{position:relative;max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--paper);color:var(--ink);border-radius:4px}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-7px;height:14px;background:radial-gradient(circle at 7px 7px,var(--sheet) 6px,transparent 6.5px) 0 0/22px 14px repeat-x}
+.t-main{padding:clamp(20px,3vw,36px)}
+.t-side{padding:clamp(20px,3vw,36px);border-top:2px dashed #b9ae97;background:var(--paper-2)}
+.ticket h2{margin:6px 0 8px;font:800 clamp(28px,4vw,46px)/1 var(--display);letter-spacing:-.02em}
+.ticket .k{font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#B3561A}
+fieldset{border:0;margin:18px 0 0;padding:0}
+legend{font:700 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip .cl{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:2px solid var(--ink);border-radius:3px;font:600 15px/1.2 var(--body);background:#fff9ec}
+.chip input:checked + .cl{background:var(--ink);color:var(--marker)}
+.chip input:focus-visible + .cl{outline:3px solid var(--orange);outline-offset:2px}
+.field{display:grid;gap:6px;margin-top:16px}
+.field label{font:700 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select{width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--ink);border-radius:3px;background:#fff9ec;font:500 16px/1.3 var(--body);color:var(--ink)}
+.preview{white-space:pre-wrap;margin:10px 0 16px;padding:14px;background:#fff9ec;border:1px solid #cfc5b0;border-radius:3px;font:400 14px/1.5 var(--mono);color:var(--ink-soft)}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 18px;border-radius:99px;background:#1F7A4D;color:#fff;text-decoration:none;font:700 16px/1.2 var(--body)}
+.wa:hover{background:#17603c}
+.wa svg{width:20px;height:20px}
+.small{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
+.or-call{display:inline-block;margin-top:10px;font-weight:700}
+
+footer{padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.foot-in{padding:16px var(--gutter) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:400 12.5px/1.5 var(--mono);color:var(--fixer)}
+.foot-in b{color:var(--paper)}
+
+/* ---------- breakpoints ---------- */
+@media (min-width:720px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .frame.hero{grid-column:span 2;grid-row:span 2}
+  .frame.wide{grid-column:span 2}
+  .ticket{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+  .t-side{border-top:0;border-left:2px dashed #b9ae97;height:100%}
+}
+@media (min-width:1100px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:
+    "hero hero id lab"
+    "hero hero today print"
+    "studio studio rep shop"
+    "avis avis cartes since"
+    "acces acces acces since"}
+  .frame.hero,.frame.wide{grid-column:auto;grid-row:auto}
+  .grid .frame[data-a="hero"]{grid-area:hero}.grid .frame[data-a="id"]{grid-area:id}.grid .frame[data-a="lab"]{grid-area:lab}.grid .frame[data-a="today"]{grid-area:today}.grid .frame[data-a="print"]{grid-area:print}.grid .frame[data-a="studio"]{grid-area:studio}.grid .frame[data-a="rep"]{grid-area:rep}.grid .frame[data-a="shop"]{grid-area:shop}.grid .frame[data-a="avis"]{grid-area:avis}.grid .frame[data-a="cartes"]{grid-area:cartes}.grid .frame[data-a="since"]{grid-area:since}.grid .frame[data-a="acces"]{grid-area:acces}
+  .acces{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .acces .fn{width:100%}
+}
+@media (max-width:719px){
+  .frame h2{font-size:clamp(15px,4.5vw,19px);hyphens:auto;overflow-wrap:break-word}
+  .frame{padding:12px}
+  .grid{grid-auto-flow:row dense}
+  .frame[data-a="today"]{grid-column:span 2}
+  .hero .note{top:38px;right:12px;font-size:26px}
+  .sheet-head .hint{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .stamp .caret{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></p>
+  <button type="button" class="lang" id="lang" aria-pressed="false" aria-label="Switch to English / Passer en français">EN</button>
+</div>
+
+<header class="sheet-head">
+  <div><b>Atelier de Jong Photographie</b> · <span data-fr>planche contact</span><span data-en>contact sheet</span> · Av. d'Evian 3 · Lausanne</div>
+  <div class="head-tools">
+    <span class="hint" aria-hidden="true"><span data-fr>Passez la loupe : les négatifs se développent</span><span data-en>Move the loupe: the negatives develop</span></span>
+    <button type="button" class="dev" id="devall" aria-pressed="false"><span data-fr>Tout développer</span><span data-en>Develop all</span></button>
+  </div>
+</header>
+
+<nav class="edge" aria-label="Sommaire / Contents">
+  <ol>
+    <li><a href="#f1"><span class="n">▸1</span><span data-fr>Atelier</span><span data-en>Studio</span></a></li>
+    <li><a href="#f2"><span class="n">▸2</span><span data-fr>Identité</span><span data-en>ID photos</span></a></li>
+    <li><a href="#f3"><span class="n">▸3</span><span data-fr>Argentique</span><span data-en>Film</span></a></li>
+    <li><a href="#f4"><span class="n">▸4</span><span data-fr>Horaires</span><span data-en>Hours</span></a></li>
+    <li><a href="#f5"><span class="n">▸5</span><span data-fr>Tirages</span><span data-en>Prints</span></a></li>
+    <li><a href="#f6"><span class="n">▸6</span><span data-fr>Portraits</span><span data-en>Portraits</span></a></li>
+    <li><a href="#f7"><span class="n">▸7</span><span data-fr>Reportages</span><span data-en>Events</span></a></li>
+    <li><a href="#f8"><span class="n">▸8</span><span data-fr>Magasin</span><span data-en>Shop</span></a></li>
+    <li><a href="#f9"><span class="n">▸9</span><span data-fr>Avis</span><span data-en>Reviews</span></a></li>
+    <li><a href="#f10"><span class="n">▸10</span><span data-fr>Cartes</span><span data-en>Cards</span></a></li>
+    <li><a href="#f11"><span class="n">▸11</span><span data-fr>Depuis 1983</span><span data-en>Since 1983</span></a></li>
+    <li><a href="#f12"><span class="n">▸12</span><span data-fr>Accès</span><span data-en>Directions</span></a></li>
+    <li><a href="#commande"><span class="n">▸13</span><span data-fr>Rendez-vous</span><span data-en>Book</span></a></li>
+  </ol>
+</nav>
+
+<main class="sheet" id="top">
+<!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+<div class="grid-wrap" id="gridwrap">
+<div class="grid" id="grid">
+
+  <!-- 1 HERO -->
+  <article class="frame dark hero" id="f1" data-a="hero" aria-labelledby="t1">
+    <div class="fn"><span>▸ 1 · 1A</span><span><span data-fr>photographe diplômée</span><span data-en>qualified photographer</span></span></div>
+    <span class="note" aria-hidden="true"><span data-fr>à tirer !</span><span data-en>print this!</span></span>
+    <h1 class="name" id="t1">Atelier<br>
+      <span class="circ">de Jong<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18 46c-6-22 40-36 92-35 50 1 82 12 80 30-2 20-52 31-102 30C40 70 12 60 20 38 26 22 60 12 96 10" fill="none" stroke="#F2C230" stroke-width="3.4" stroke-linecap="round"/></svg></span></h1>
+    <p class="sub"><span data-fr>Labo photo, studio et photos d'identité à l'avenue d'Evian. Indépendante à Lausanne depuis 1983.</span><span data-en>Photo lab, studio and ID photos on avenue d'Evian. Independent in Lausanne since 1983.</span></p>
+    <div class="row lift">
+      <span class="status" id="status" role="status"><i></i><span class="st-txt">Horaires : lun–sam 10:00–12:00</span></span>
+      <span class="rating">4,7/5 · <span data-fr>27 avis Google</span><span data-en>27 Google reviews</span></span>
+    </div>
+    <div class="row lift">
+      <a class="btn solid" href="tel:+41799555272"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-fr>Appeler · 079 955 52 72</span><span data-en>Call · 079 955 52 72</span></a>
+      <a class="btn ghost" href="#commande"><span data-fr>Prendre rendez-vous</span><span data-en>Book a visit</span></a>
+    </div>
+    <div class="pic" role="img" aria-label="Illustration : le Léman et les Alpes vus de Lausanne">
+      <svg class="neg" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB2D9"/><stop offset="1" stop-color="#F3D9B1"/></linearGradient></defs>
+        <rect width="320" height="150" fill="url(#sky1)"/>
+        <circle cx="250" cy="34" r="14" fill="#FFE7A3"/>
+        <path d="M0 92 40 58l22 18 34-38 30 30 26-22 40 34 30-26 44 36 28-20 26 22v8H0z" fill="#6E7F95"/>
+        <path d="M96 38l12 12-8-2-6 6-4-8zM62 76l-6-6 6 2zM196 50l10 9-7-2-5 5z" fill="#fff"/>
+        <rect y="96" width="320" height="54" fill="#2F6F9A"/>
+        <path d="M0 104h320M0 116h320M0 130h320" stroke="#5C97BF" stroke-width="2" stroke-dasharray="14 10"/>
+        <path d="M150 110l14-28v28z" fill="#fff"/><path d="M142 112h28l-4 6h-20z" fill="#B44A2C"/>
+        <path d="M0 150v-16c40-8 70-4 100 2l20 14z" fill="#3E5A2E"/>
+      </svg>
+      <span class="cap">1A · LÉMAN</span>
+    </div>
+  </article>
+
+  <!-- 2 ID PHOTOS -->
+  <article class="frame" id="f2" data-a="id" aria-labelledby="t2">
+    <div class="fn"><span>▸ 2 · 2A</span><span>ID</span></div>
+    <div class="pic" role="img" aria-label="Illustration : planche de photos d'identité">
+      <svg class="neg" viewBox="0 0 160 120" aria-hidden="true">
+        <rect width="160" height="120" fill="#DCE9F2"/>
+        <g id="idp"><rect x="20" y="10" width="54" height="48" fill="#EEF5FA" stroke="#9FB6C8"/><circle cx="47" cy="30" r="10" fill="#C98E6B"/><path d="M28 58c2-14 12-18 19-18s17 4 19 18z" fill="#2E4A6B"/><path d="M37 26c2-8 18-8 20 0-4-3-16-3-20 0z" fill="#3B2A20"/></g>
+        <use href="#idp" x="66"/><use href="#idp" y="52"/><use href="#idp" x="66" y="52"/>
+      </svg>
+      <span class="cap">2A</span>
+    </div>
+    <h2 id="t2"><span data-fr>Photos d'identité</span><span data-en>ID &amp; passport photos</span></h2>
+    <p class="lead"><span data-fr>Passeport, visa, permis — pour toutes les nationalités.</span><span data-en>Passport, visa, permits — for every nationality.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f2"><span class="sr"><span data-fr>Agrandir : photos d'identité</span><span data-en>Enlarge: ID photos</span></span></button>
+    <div class="more">
+      <p><span data-fr>Photos passeport et visa pour toutes les nationalités, par exemple les États-Unis, le Canada, l'Italie, les Pays-Bas ou la France. Indiquez le pays en prenant rendez-vous&nbsp;: les formats changent d'un pays à l'autre.</span><span data-en>Passport and visa photos for every nationality — for example the USA, Canada, Italy, the Netherlands or France. Tell us the country when you book: sizes differ from one country to another.</span></p>
+      <p><span data-fr>D'après les avis Google, un rendez-vous s'obtient souvent rapidement — un simple appel suffit.</span><span data-en>According to Google reviews, an appointment is often available quickly — just call.</span></p>
+      <p><span class="tbc"><span data-fr>Tarifs : à confirmer</span><span data-en>Prices: to be confirmed</span></span></p>
+    </div>
+  </article>
+
+  <!-- 3 FILM LAB -->
+  <article class="frame" id="f3" data-a="lab" aria-labelledby="t3">
+    <div class="fn"><span>▸ 3 · 3A</span><span>135 · 120</span></div>
+    <div class="pic" role="img" aria-label="Illustration : une pellicule et sa bande de négatifs">
+      <svg class="neg" viewBox="0 0 160 120" aria-hidden="true">
+        <rect width="160" height="120" fill="#F2E3C4"/>
+        <rect x="18" y="30" width="34" height="58" rx="5" fill="#D9A12B"/><rect x="18" y="38" width="34" height="42" fill="#C0392B"/><rect x="28" y="22" width="14" height="10" rx="2" fill="#555"/><rect x="28" y="86" width="14" height="8" rx="2" fill="#555"/>
+        <path d="M52 44h96v34H52z" fill="#3A2E25"/>
+        <g fill="#F2E3C4"><rect x="58" y="46" width="5" height="4"/><rect x="70" y="46" width="5" height="4"/><rect x="82" y="46" width="5" height="4"/><rect x="94" y="46" width="5" height="4"/><rect x="106" y="46" width="5" height="4"/><rect x="118" y="46" width="5" height="4"/><rect x="130" y="46" width="5" height="4"/><rect x="142" y="46" width="5" height="4"/><rect x="58" y="72" width="5" height="4"/><rect x="70" y="72" width="5" height="4"/><rect x="82" y="72" width="5" height="4"/><rect x="94" y="72" width="5" height="4"/><rect x="106" y="72" width="5" height="4"/><rect x="118" y="72" width="5" height="4"/><rect x="130" y="72" width="5" height="4"/><rect x="142" y="72" width="5" height="4"/></g>
+        <rect x="60" y="52" width="34" height="18" fill="#8FC1D8"/><path d="M60 70l10-10 8 6 6-4 10 8z" fill="#4E7B3A"/>
+        <rect x="100" y="52" width="34" height="18" fill="#E9B98F"/><circle cx="117" cy="60" r="5" fill="#8A4F33"/>
+      </svg>
+      <span class="cap">3A</span>
+    </div>
+    <h2 id="t3"><span data-fr>Labo argentique</span><span data-en>Film lab</span></h2>
+    <p class="lead"><span data-fr>Pellicules, négatifs et diapositives tirés sur place.</span><span data-en>Film, negatives and slides printed on site.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f3"><span class="sr"><span data-fr>Agrandir : labo argentique</span><span data-en>Enlarge: film lab</span></span></button>
+    <div class="more">
+      <p><span data-fr>Tirages de haute qualité réalisés sur place d'après vos pellicules, négatifs et diapositives — pour les amateurs comme pour les professionnels.</span><span data-en>High-quality prints made on site from your film, negatives and slides — for amateurs and professionals alike.</span></p>
+      <p><span data-fr>D'après les avis Google, les amateurs d'argentique y trouvent un service excellent.</span><span data-en>According to Google reviews, film photographers find the service excellent.</span></p>
+      <p><span class="tbc"><span data-fr>Formats de pellicule (135, 120), délais et tarifs : à confirmer</span><span data-en>Film formats (135, 120), turnaround and prices: to be confirmed</span></span></p>
+    </div>
+  </article>
+
+  <!-- 4 TODAY / HOURS -->
+  <article class="frame dark" id="f4" data-a="today" aria-labelledby="t4">
+    <div class="fn"><span>▸ 4 · 4A</span><span><span data-fr>aujourd'hui</span><span data-en>today</span></span></div>
+    <h2 id="t4"><span data-fr>Horaires</span><span data-en>Opening hours</span></h2>
+    <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+    <p class="stamp" id="stamp" aria-hidden="true">LUN–SAM 10:00–12:00</p>
+    <table class="hours" id="hours">
+      <tr data-d="1"><td><span data-fr>Lundi – samedi</span><span data-en>Monday – Saturday</span></td><td>10:00–12:00</td></tr>
+      <tr><td><span data-fr>Après-midi</span><span data-en>Afternoons</span></td><td><span data-fr>sur rendez-vous</span><span data-en>by appointment</span></td></tr>
+      <tr data-d="0"><td><span data-fr>Dimanche</span><span data-en>Sunday</span></td><td><span data-fr>fermé</span><span data-en>closed</span></td></tr>
+    </table>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f4"><span class="sr"><span data-fr>Agrandir : horaires</span><span data-en>Enlarge: opening hours</span></span></button>
+    <div class="more">
+      <p><span data-fr>Ouvert du lundi au samedi de 10&nbsp;h à 12&nbsp;h. L'après-midi, l'atelier vous reçoit sur rendez-vous&nbsp;: appelez ou écrivez sur WhatsApp.</span><span data-en>Open Monday to Saturday, 10 am to noon. In the afternoon the studio sees you by appointment: call or send a WhatsApp message.</span></p>
+      <p><span class="tbc"><span data-fr>Horaires d'après les annuaires — jours fériés et vacances : à confirmer</span><span data-en>Hours from public directories — holidays: to be confirmed</span></span></p>
+    </div>
+  </article>
+
+  <!-- 5 PRINTS -->
+  <article class="frame" id="f5" data-a="print" aria-labelledby="t5">
+    <div class="fn"><span>▸ 5 · 5A</span><span>60 × 100</span></div>
+    <div class="pic" role="img" aria-label="Illustration : un agrandisseur projette une image sur le papier">
+      <svg class="neg" viewBox="0 0 160 120" aria-hidden="true">
+        <rect width="160" height="120" fill="#E9E1D0"/>
+        <rect x="104" y="10" width="8" height="96" fill="#4A4A4A"/>
+        <rect x="58" y="14" width="56" height="22" rx="3" fill="#2F2F2F"/><rect x="74" y="36" width="18" height="10" fill="#555"/>
+        <path d="M76 46h14l26 52H50z" fill="#FFF1B8" opacity=".85"/>
+        <rect x="40" y="98" width="88" height="10" fill="#555"/><rect x="50" y="88" width="66" height="10" fill="#fff"/><path d="M54 96l12-6 8 4 10-5 14 7z" fill="#7FA36A"/>
+      </svg>
+      <span class="cap">5A</span>
+    </div>
+    <h2 id="t5"><span data-fr>Tirages tous formats</span><span data-en>Prints, any size</span></h2>
+    <p class="lead"><span data-fr>Du format passeport au 60 × 100 cm et plus.</span><span data-en>From passport size to 60 × 100 cm and beyond.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f5"><span class="sr"><span data-fr>Agrandir : tirages</span><span data-en>Enlarge: prints</span></span></button>
+    <div class="more">
+      <p><span data-fr>Tirages en qualité professionnelle d'après fichiers numériques, négatifs, diapositives ou «&nbsp;photo de photo&nbsp;», du format passeport au grand format 60 × 100 cm et plus.</span><span data-en>Professional-quality prints from digital files, negatives, slides or copies of old prints, from passport size up to large format 60 × 100 cm and more.</span></p>
+      <p><span class="tbc"><span data-fr>Papiers, délais et tarifs : à confirmer</span><span data-en>Papers, turnaround and prices: to be confirmed</span></span></p>
+    </div>
+  </article>
+
+  <!-- 6 STUDIO -->
+  <article class="frame wide" id="f6" data-a="studio" aria-labelledby="t6">
+    <div class="fn"><span>▸ 6 · 6A</span><span>studio</span></div>
+    <div class="pic" style="aspect-ratio:16/7" role="img" aria-label="Illustration : studio photo avec parapluie et tabouret">
+      <svg class="neg" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="320" height="140" fill="#D8CDB8"/><path d="M110 0h120v140H110z" fill="#ECE6DA"/><path d="M110 112c40-10 80-10 120 0v28H110z" fill="#E2DACB"/>
+        <path d="M44 30a34 34 0 0 1 64 0z" fill="#F7F3EA" stroke="#999"/><path d="M76 30v80M76 110l-14 22M76 110l14 22M76 110v22" stroke="#333" stroke-width="3"/>
+        <circle cx="170" cy="58" r="13" fill="#C98E6B"/><path d="M150 112c0-28 10-38 20-38s20 10 20 38z" fill="#7A3B2E"/><path d="M158 112h24v4h-24zM162 116l-4 20M178 116l4 20" stroke="#333" stroke-width="3"/>
+        <rect x="246" y="64" width="34" height="22" rx="3" fill="#222"/><circle cx="263" cy="75" r="7" fill="#555"/><path d="M263 86v20M263 106l-12 28M263 106l12 28" stroke="#333" stroke-width="3"/>
+      </svg>
+      <span class="cap">6A</span>
+    </div>
+    <h2 id="t6"><span data-fr>Studio &amp; portraits</span><span data-en>Studio &amp; portraits</span></h2>
+    <p class="lead"><span data-fr>Portraits pour CV, LinkedIn et réseaux sociaux ; reproductions et œuvres d'art.</span><span data-en>Portraits for CVs, LinkedIn and social media; reproductions and artwork.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f6"><span class="sr"><span data-fr>Agrandir : studio et portraits</span><span data-en>Enlarge: studio and portraits</span></span></button>
+    <div class="more">
+      <p><span data-fr>Un studio de prise de vue pour les portraits (CV, LinkedIn, Facebook, Instagram), les photos d'identité, les reproductions et les œuvres d'art.</span><span data-en>A shooting studio for portraits (CV, LinkedIn, Facebook, Instagram), ID photos, reproductions and artwork.</span></p>
+      <p><span data-fr>Les après-midi sont réservés aux rendez-vous — idéal pour une séance au calme.</span><span data-en>Afternoons are kept for appointments — ideal for a quiet session.</span></p>
+    </div>
+  </article>
+
+  <!-- 7 REPORTAGE -->
+  <article class="frame" id="f7" data-a="rep" aria-labelledby="t7">
+    <div class="fn"><span>▸ 7 · 7A</span><span><span data-fr>reportage</span><span data-en>events</span></span></div>
+    <div class="pic" role="img" aria-label="Illustration : appareil photo avec flash et confettis">
+      <svg class="neg" viewBox="0 0 160 120" aria-hidden="true">
+        <rect width="160" height="120" fill="#F1D6C8"/>
+        <g fill="#C0392B"><rect x="20" y="16" width="5" height="9" transform="rotate(20 22 20)"/><rect x="130" y="20" width="5" height="9" transform="rotate(-30 132 24)"/></g>
+        <g fill="#2F6F9A"><rect x="40" y="96" width="5" height="9" transform="rotate(40 42 100)"/><rect x="120" y="94" width="5" height="9"/></g>
+        <g fill="#D9A12B"><circle cx="30" cy="70" r="3"/><circle cx="136" cy="64" r="3"/><circle cx="80" cy="12" r="3"/></g>
+        <rect x="46" y="42" width="68" height="44" rx="6" fill="#262626"/><rect x="58" y="34" width="22" height="10" rx="2" fill="#262626"/><rect x="88" y="22" width="22" height="14" rx="2" fill="#E8E8E8" stroke="#262626" stroke-width="3"/>
+        <circle cx="80" cy="64" r="15" fill="#555"/><circle cx="80" cy="64" r="9" fill="#2F6F9A"/><circle cx="76" cy="60" r="3" fill="#fff"/>
+      </svg>
+      <span class="cap">7A</span>
+    </div>
+    <h2 id="t7"><span data-fr>Reportages</span><span data-en>Events &amp; weddings</span></h2>
+    <p class="lead"><span data-fr>Événements, concerts, mariages, baptêmes.</span><span data-en>Events, concerts, weddings, christenings.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f7"><span class="sr"><span data-fr>Agrandir : reportages</span><span data-en>Enlarge: events</span></span></button>
+    <div class="more">
+      <p><span data-fr>Reportages d'événements, de concerts, de mariages et de baptêmes, photographie de paysage — et portraits de famille à domicile ou en extérieur.</span><span data-en>Coverage of events, concerts, weddings and christenings, landscape photography — and family portraits at home or outdoors.</span></p>
+      <p><span class="tbc"><span data-fr>Disponibilités et devis : à demander</span><span data-en>Availability and quotes: on request</span></span></p>
+    </div>
+  </article>
+
+  <!-- 8 SHOP -->
+  <article class="frame" id="f8" data-a="shop" aria-labelledby="t8">
+    <div class="fn"><span>▸ 8 · 8A</span><span><span data-fr>magasin</span><span data-en>shop</span></span></div>
+    <div class="pic" role="img" aria-label="Illustration : trépied, carte mémoire et cadre photo">
+      <svg class="neg" viewBox="0 0 160 120" aria-hidden="true">
+        <rect width="160" height="120" fill="#DDE6D5"/>
+        <path d="M40 30v40M40 70l-16 40M40 70l16 40M40 70v40" stroke="#333" stroke-width="4"/><rect x="28" y="20" width="24" height="12" rx="2" fill="#333"/>
+        <rect x="74" y="56" width="26" height="34" rx="3" fill="#2F6F9A"/><path d="M74 62l6-6h20" fill="none" stroke="#DDE6D5" stroke-width="3"/><rect x="80" y="74" width="14" height="10" fill="#D9A12B"/>
+        <rect x="108" y="30" width="38" height="48" fill="#8A5A3B"/><rect x="114" y="36" width="26" height="36" fill="#F7EBD3"/><path d="M114 72l8-12 6 6 6-8 6 14z" fill="#7FA36A"/>
+      </svg>
+      <span class="cap">8A</span>
+    </div>
+    <h2 id="t8"><span data-fr>Le magasin</span><span data-en>The shop</span></h2>
+    <p class="lead"><span data-fr>Matériel, accessoires, cadres et albums.</span><span data-en>Gear, accessories, frames and albums.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f8"><span class="sr"><span data-fr>Agrandir : le magasin</span><span data-en>Enlarge: the shop</span></span></button>
+    <div class="more">
+      <p><span data-fr>Vente de matériel photo et vidéo, imprimantes et scanners, et tous les accessoires&nbsp;: cartes mémoire, sacs, trépieds, papier photo, cartouches d'encre, logiciels, cadres numériques et classiques, albums, piles…</span><span data-en>Photo and video gear, printers and scanners, and all the accessories: memory cards, bags, tripods, photo paper, ink cartridges, software, digital and classic frames, albums, batteries…</span></p>
+      <p><span class="tbc"><span data-fr>Stock du moment : à demander</span><span data-en>Current stock: ask in store</span></span></p>
+    </div>
+  </article>
+
+  <!-- 9 REVIEWS -->
+  <article class="frame dark wide" id="f9" data-a="avis" aria-labelledby="t9">
+    <div class="fn"><span>▸ 9 · 9A</span><span>4,7 / 5</span></div>
+    <h2 id="t9"><span data-fr>Ce que disent les clients</span><span data-en>What customers say</span></h2>
+    <ul class="themes">
+      <li><span data-fr>Un service excellent pour l'argentique et le labo photo.</span><span data-en>Excellent service for film photography and lab work.</span></li>
+      <li><span data-fr>Un rendez-vous rapide pour les photos d'identité.</span><span data-en>Quick appointments for ID photos.</span></li>
+      <li><span data-fr>Une patronne gentille et accueillante.</span><span data-en>A kind, welcoming owner.</span></li>
+      <li><span data-fr>Un travail efficace et soigné.</span><span data-en>Efficient, careful work.</span></li>
+    </ul>
+    <p class="src"><span data-fr>Thèmes résumés d'après les avis Google (4,7/5, 27 avis) — pas de citations.</span><span data-en>Themes summarised from Google reviews (4.7/5, 27 reviews) — not quotes.</span></p>
+  </article>
+
+  <!-- 10 CARDS -->
+  <article class="frame" id="f10" data-a="cartes" aria-labelledby="t10">
+    <div class="fn"><span>▸ 10 · 10A</span><span>Lavaux</span></div>
+    <div class="pic" role="img" aria-label="Illustration : vignes en terrasses de Lavaux au-dessus du lac">
+      <svg class="neg" viewBox="0 0 160 120" aria-hidden="true">
+        <rect width="160" height="120" fill="#BFD9EA"/><path d="M0 50l30-18 24 12 30-20 28 16 26-12 22 14v10H0z" fill="#8797AA"/>
+        <rect y="60" width="160" height="60" fill="#3C7EA8"/>
+        <path d="M60 120L160 40v80z" fill="#6E9A45"/>
+        <path d="M74 120l86-68M90 120l70-56M106 120l54-42M122 120l38-30M138 120l22-18" stroke="#C9B37A" stroke-width="3"/>
+        <rect x="128" y="50" width="12" height="10" fill="#F2E3C4"/><path d="M126 50l8-6 8 6z" fill="#B44A2C"/>
+      </svg>
+      <span class="cap">10A</span>
+    </div>
+    <h2 id="t10"><span data-fr>Cartes du Léman</span><span data-en>Lake Geneva cards</span></h2>
+    <p class="lead"><span data-fr>Photos et cartes de vœux de la Romandie, du Léman et de Lavaux.</span><span data-en>Photos and greeting cards of Romandy, Lake Geneva and Lavaux.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f10"><span class="sr"><span data-fr>Agrandir : cartes du Léman</span><span data-en>Enlarge: Lake Geneva cards</span></span></button>
+    <div class="more">
+      <p><span data-fr>En magasin, un grand choix de photos et de cartes de vœux exclusives de la Romandie, du lac Léman et de Lavaux — et des cartes de vœux réalisées à partir de vos propres photos.</span><span data-en>In store, a large choice of exclusive photos and greeting cards of Romandy, Lake Geneva and Lavaux — plus greeting cards made from your own photos.</span></p>
+    </div>
+  </article>
+
+  <!-- 11 SINCE 1983 -->
+  <article class="frame dark" id="f11" data-a="since" aria-labelledby="t11">
+    <div class="fn"><span>▸ 11 · 11A</span><span>1982 → 1983</span></div>
+    <h2 id="t11"><span data-fr>Depuis 1983</span><span data-en>Since 1983</span></h2>
+    <p class="lead"><span data-fr>Truus de Jong, photographe diplômée en 1982, indépendante à Lausanne dès 1983.</span><span data-en>Truus de Jong, qualified photographer since 1982, independent in Lausanne from 1983.</span></p>
+    <p class="stamp" style="min-height:0;font-size:clamp(34px,3.4vw,52px)" aria-hidden="true">’83</p>
+    <p class="lead"><span data-fr>On vous accueille en français, English, Deutsch et Nederlands.</span><span data-en>Welcome in French, English, German and Dutch.</span></p>
+    <span class="tap" aria-hidden="true"><span data-fr>Touchez pour agrandir</span><span data-en>Tap to enlarge</span></span>
+    <button class="open" type="button" data-open="f11"><span class="sr"><span data-fr>Agrandir : depuis 1983</span><span data-en>Enlarge: since 1983</span></span></button>
+    <div class="more">
+      <p><span data-fr>Photographe diplômée depuis 1982, Truus de Jong exerce comme photographe indépendante à Lausanne depuis 1983. L'atelier se trouve aujourd'hui à l'avenue d'Evian 3.</span><span data-en>A qualified photographer since 1982, Truus de Jong has worked as an independent photographer in Lausanne since 1983. The studio is now at avenue d'Evian 3.</span></p>
+      <p><span data-fr>Langues&nbsp;: français, anglais, allemand, néerlandais.</span><span data-en>Languages: French, English, German, Dutch.</span></p>
+    </div>
+  </article>
+
+  <!-- 12 ACCESS -->
+  <article class="frame wide acces" id="f12" data-a="acces" aria-labelledby="t12">
+    <div class="fn"><span>▸ 12 · 12A</span><span><span data-fr>accès</span><span data-en>directions</span></span></div>
+    <div class="lift" style="flex:1;min-width:220px">
+      <h2 id="t12" class="sr"><span data-fr>Accès</span><span data-en>Directions</span></h2>
+      <p class="addr">Avenue d'Evian 3<br>1006 Lausanne</p>
+      <p class="lead"><span data-fr>Cash, Maestro, PostFinance, Mastercard, Visa.</span><span data-en>Cash, Maestro, PostFinance, Mastercard, Visa.</span></p>
+    </div>
+    <div class="row lift" style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20d%27Evian%203%2C%201006%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+      <a class="btn ghost" href="tel:+41799555272">079 955 52 72</a>
+      <button class="btn ghost" type="button" data-open="f12" style="background:transparent;cursor:pointer"><span data-fr>Voir la carte</span><span data-en>See the map</span></button>
+    </div>
+    <div class="more">
+      <p><span data-fr>Avenue d'Evian 3, 1006 Lausanne.</span><span data-en>Avenue d'Evian 3, 1006 Lausanne.</span></p>
+      <div style="height:300px;margin-top:12px;border:1px solid #cfc5b0">
+        <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Avenue%20d%27Evian%203%2C%201006%20Lausanne&output=embed" data-title="Carte : Avenue d'Evian 3, Lausanne"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+      </div>
+    </div>
+  </article>
+
+</div>
+<div class="lens-layer" id="lens" aria-hidden="true"></div>
+<div class="loupe" id="loupe" aria-hidden="true"></div>
+</div>
+</main>
+
+<!-- BON DE COMMANDE -->
+<section class="order" id="commande" aria-labelledby="tc">
+  <form class="ticket" id="picker" onsubmit="return false">
+    <div class="t-main">
+      <span class="k"><span data-fr>Bon de commande · labo</span><span data-en>Lab order slip</span></span>
+      <h2 id="tc"><span data-fr>Prendre rendez-vous</span><span data-en>Book a visit</span></h2>
+      <p><span data-fr>Choisissez ce qu'il vous faut : le message WhatsApp se prépare tout seul.</span><span data-en>Pick what you need: the WhatsApp message writes itself.</span></p>
+      <fieldset>
+        <legend><span data-fr>Pour</span><span data-en>For</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="s" value="id" checked><span class="cl"><span data-fr>Photos d'identité</span><span data-en>ID photos</span></span></label>
+          <label class="chip"><input type="checkbox" name="s" value="film"><span class="cl"><span data-fr>Pellicule à tirer</span><span data-en>Film to print</span></span></label>
+          <label class="chip"><input type="checkbox" name="s" value="print"><span class="cl"><span data-fr>Tirages</span><span data-en>Prints</span></span></label>
+          <label class="chip"><input type="checkbox" name="s" value="portrait"><span class="cl"><span data-fr>Portrait studio</span><span data-en>Studio portrait</span></span></label>
+          <label class="chip"><input type="checkbox" name="s" value="rep"><span class="cl"><span data-fr>Reportage</span><span data-en>Event</span></span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="detail"><span data-fr>Précision (pays du visa, format…)</span><span data-en>Detail (visa country, size…)</span></label>
+        <input id="detail" type="text" maxlength="80" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="day"><span data-fr>Quand ?</span><span data-en>When?</span></label>
+        <select id="day">
+          <option value="un matin (10 h–12 h)" data-en="a morning (10–12)">Un matin (10 h–12 h)</option>
+          <option value="un après-midi, sur rendez-vous" data-en="an afternoon, by appointment">Un après-midi, sur rendez-vous</option>
+          <option value="dès que possible" data-en="as soon as possible">Dès que possible</option>
+        </select>
+      </div>
+    </div>
+    <div class="t-side">
+      <span class="k"><span data-fr>Votre message</span><span data-en>Your message (sent in French)</span></span>
+      <p class="preview" id="preview" aria-live="polite">Bonjour, je voudrais prendre rendez-vous à l'atelier (vu sur votre site).</p>
+      <a class="wa" id="wa" href="https://wa.me/41799555272?text=Bonjour%2C%20je%20voudrais%20prendre%20rendez-vous%20%C3%A0%20l%27atelier%20(vu%20sur%20votre%20site)." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span data-fr>Prendre rendez-vous par WhatsApp</span><span data-en>Book on WhatsApp</span></a>
+      <p class="small"><span data-fr>Paiement sur place. Aucune donnée n'est enregistrée sur ce site.</span><span data-en>Pay in store. Nothing is stored on this site.</span></p>
+      <a class="or-call" href="tel:+41799555272"><span data-fr>ou appeler le 079 955 52 72</span><span data-en>or call 079 955 52 72</span></a>
+    </div>
+  </form>
+</section>
+
+<footer>
+  <div class="edge edge-foot" aria-hidden="true"><p>ATELIER DE JONG ▸ LAUSANNE ▸ 1983 ▸ 1A ▸ 2A ▸ 3A ▸ 4A ▸ 5A ▸ 6A ▸ 7A ▸ 8A ▸ 9A ▸ 10A ▸ 11A ▸ 12A ▸ AV. D'EVIAN 3</p></div>
+  <div class="foot-in">
+    <span><b>Atelier de Jong Photographie</b> · Avenue d'Evian 3, 1006 Lausanne · <a href="tel:+41799555272">079 955 52 72</a></span>
+    <span><span data-fr>Maquette proposée par Felix Hancock — site non officiel · illustrations originales, aucune photo de l'atelier</span><span data-en>Proposed mock-up by Felix Hancock — not the official site · original illustrations, no photos of the studio</span></span>
+  </div>
+</footer>
+
+<dialog class="enlarge" id="enlarge" aria-labelledby="enl-title">
+  <div class="enl-head"><span id="enl-tag">▸ AGRANDISSEMENT</span><button type="button" class="enl-close" id="enl-close"><span data-fr>Fermer ✕</span><span data-en>Close ✕</span></button></div>
+  <div class="enl-body" id="enl-body"></div>
+</dialog>
+
+<script>
+(function(){
+  var d=document, body=d.body, root=d.documentElement;
+  root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse=window.matchMedia('(pointer: coarse)').matches;
+  var NB=' ';
+
+  /* ---------- language ---------- */
+  var langBtn=d.getElementById('lang');
+  function setLang(en){
+    body.classList.toggle('en',en);
+    root.lang=en?'en':'fr';
+    langBtn.textContent=en?'FR':'EN';
+    langBtn.setAttribute('aria-pressed',en?'true':'false');
+    d.querySelectorAll('#day option').forEach(function(o){
+      if(!o.dataset.fr) o.dataset.fr=o.textContent;
+      var t=en?o.dataset.en:o.dataset.fr; o.textContent=t.charAt(0).toUpperCase()+t.slice(1);
+    });
+    renderStatus(); buildLens();
+  }
+  langBtn.addEventListener('click',function(){setLang(!body.classList.contains('en'))});
+
+  /* ---------- live status (Europe/Zurich) ---------- */
+  function zurichNow(){
+    try{
+      var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',year:'2-digit',month:'2-digit',day:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+      var o={};p.forEach(function(x){o[x.type]=x.value});
+      var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+      return {wd:wd,min:(+o.hour)*60+(+o.minute),yy:o.year,mm:o.month,dd:o.day};
+    }catch(e){var n=new Date();return {wd:n.getDay(),min:n.getHours()*60+n.getMinutes(),yy:String(n.getFullYear()).slice(2),mm:('0'+(n.getMonth()+1)).slice(-2),dd:('0'+n.getDate()).slice(-2)}}
+  }
+  var DAYS_FR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], DAYS_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function state(){
+    var z=zurichNow(), en=body.classList.contains('en'), open=z.wd>=1&&z.wd<=6&&z.min>=600&&z.min<720, txt, stamp;
+    if(open){
+      txt=en?'Open now · until 12:00':'Ouvert'+NB+'· jusqu’à 12:00';
+      stamp=(en?'OPEN':'OUVERT')+' → 12:00';
+    }else{
+      var nd=z.wd, sameDay=(z.wd>=1&&z.wd<=6&&z.min<600);
+      if(!sameDay){nd=(z.wd+1)%7; if(nd===0) nd=1;}
+      var dayName=sameDay?(en?'today':'aujourd’hui'):(en?DAYS_EN[nd]:DAYS_FR[nd]);
+      if(!sameDay && nd===(z.wd+1)%7) dayName=en?'tomorrow':'demain';
+      txt=en?('Closed · opens '+dayName+' at 10:00'):('Fermé'+NB+'· ouvre '+dayName+' à 10:00');
+      stamp=(en?'CLOSED':'FERMÉ')+' → 10:00';
+    }
+    return {open:open,txt:txt,stamp:"'"+z.yy+' '+z.mm+' '+z.dd+'  '+stamp,wd:z.wd};
+  }
+  var st=d.getElementById('status');
+  function renderStatus(){
+    var s=state();
+    st.classList.toggle('on',s.open);
+    st.querySelector('.st-txt').textContent=s.txt;
+    d.querySelectorAll('#hours tr').forEach(function(r){r.classList.remove('today')});
+    var row=d.querySelector(s.wd===0?'#hours tr[data-d="0"]':'#hours tr[data-d="1"]'); if(row) row.classList.add('today');
+    var stp=d.getElementById('stamp'); if(stp && !typing) stp.textContent=s.stamp;
+  }
+
+  /* ---------- typing animation (Magic UI typing-animation, adapted) ---------- */
+  var typing=false;
+  function typeStamp(){
+    var el=d.getElementById('stamp'), text=state().stamp;
+    if(reduce){el.textContent=text;buildLens();return}
+    typing=true; el.textContent=''; var i=0, caret=d.createElement('span'); caret.className='caret'; caret.innerHTML='&nbsp;';
+    (function step(){
+      el.textContent=text.slice(0,++i); el.appendChild(caret);
+      if(i<text.length) setTimeout(step,70); else {setTimeout(function(){typing=false;buildLens()},400)}
+    })();
+  }
+
+  /* ---------- develop all ---------- */
+  var devBtn=d.getElementById('devall');
+  devBtn.addEventListener('click',function(){var on=!body.classList.contains('devall');body.classList.toggle('devall',on);devBtn.setAttribute('aria-pressed',on?'true':'false')});
+
+  /* ---------- loupe (Magic UI lens, adapted to vanilla JS) ---------- */
+  var wrap=d.getElementById('gridwrap'), grid=d.getElementById('grid'), lens=d.getElementById('lens'), loupe=d.getElementById('loupe');
+  var R=coarse?70:88, pos={x:0,y:0}, raf=0;
+  if(coarse) root.classList.add('coarse');
+  wrap.style.setProperty('--r',R+'px');
+  function buildLens(){
+    var c=grid.cloneNode(true);
+    c.removeAttribute('id'); c.classList.add('positive');
+    c.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id')});
+    c.querySelectorAll('a,button,input,select').forEach(function(n){n.setAttribute('tabindex','-1')});
+    c.setAttribute('inert','');
+    lens.innerHTML=''; lens.appendChild(c);
+  }
+  function place(){
+    raf=0;
+    wrap.style.setProperty('--x',pos.x+'px'); wrap.style.setProperty('--y',pos.y+'px');
+  }
+  function move(x,y){
+    var w=wrap.clientWidth,h=wrap.clientHeight;
+    pos.x=Math.max(0,Math.min(w,x)); pos.y=Math.max(0,Math.min(h,y));
+    if(!raf) raf=requestAnimationFrame(place);
+  }
+  function defaultPos(){
+    var pic=d.querySelector('#f1 .pic'), wr=wrap.getBoundingClientRect(), r=pic.getBoundingClientRect();
+    move(r.left-wr.left+r.width*0.55, r.top-wr.top+r.height*0.5);
+  }
+  if(!coarse){
+    wrap.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;var r=wrap.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top);wrap.classList.add('lens-on')});
+    wrap.addEventListener('pointerleave',function(){wrap.classList.remove('lens-on')});
+  }else{
+    defaultPos(); wrap.classList.add('lens-on');
+    var drag=null;
+    loupe.addEventListener('pointerdown',function(e){drag={dx:e.clientX-pos.x,dy:e.clientY-pos.y};loupe.setPointerCapture(e.pointerId);e.preventDefault()});
+    loupe.addEventListener('pointermove',function(e){if(!drag)return;move(e.clientX-drag.dx,e.clientY-drag.dy)});
+    loupe.addEventListener('pointerup',function(){drag=null});
+    loupe.addEventListener('pointercancel',function(){drag=null});
+    window.addEventListener('resize',function(){defaultPos()});
+  }
+
+  /* ---------- agrandissement (dialog) ---------- */
+  var dlg=d.getElementById('enlarge'), enlBody=d.getElementById('enl-body'), enlTag=d.getElementById('enl-tag'), moved=null, opener=null;
+  function openFrame(id,btn){
+    var f=d.getElementById(id); if(!f||!dlg.showModal) return;
+    var more=f.querySelector('.more'), h=f.querySelector('h2,h1'), pic=f.querySelector('.pic');
+    enlBody.innerHTML='';
+    var h2=d.createElement('h2'); h2.id='enl-title'; h2.innerHTML=h.innerHTML; enlBody.appendChild(h2);
+    if(pic){var pc=pic.cloneNode(true); pc.removeAttribute('style'); pc.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id')}); enlBody.appendChild(pc)}
+    var ph=d.createElement('div'); ph.className='more-ph'; more.parentNode.insertBefore(ph,more);
+    enlBody.appendChild(more); more.style.display='block'; moved={more:more,ph:ph};
+    enlTag.textContent='▸ '+f.querySelector('.fn span').textContent+' · '+(body.classList.contains('en')?'ENLARGEMENT':'AGRANDISSEMENT');
+    opener=btn; dlg.showModal();
+  }
+  dlg.addEventListener('close',function(){
+    if(moved){moved.more.style.display='';moved.ph.parentNode.replaceChild(moved.more,moved.ph);moved=null}
+    buildLens(); if(opener) opener.focus();
+  });
+  d.getElementById('enl-close').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg) dlg.close()});
+  d.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openFrame(b.dataset.open,b)})});
+  d.querySelectorAll('.edge a[href^="#f"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1), f=d.getElementById(id);
+      e.preventDefault(); f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+      if(f.querySelector('.more')) setTimeout(function(){openFrame(id,a)},reduce?0:350);
+    });
+  });
+
+  /* ---------- WhatsApp picker ---------- */
+  var LABEL={id:'des photos d’identité',film:'faire tirer une pellicule',print:'des tirages',portrait:'un portrait en studio',rep:'un reportage'};
+  var form=d.getElementById('picker'), prev=d.getElementById('preview'), wa=d.getElementById('wa');
+  function buildMsg(){
+    var picks=[].slice.call(form.querySelectorAll('input[name="s"]:checked')).map(function(i){return LABEL[i.value]});
+    var det=d.getElementById('detail').value.trim().replace(/\s+/g,' ');
+    var day=d.getElementById('day').value;
+    var m='Bonjour, je voudrais prendre rendez-vous à l’atelier';
+    if(picks.length){m+=' pour '+(picks.length>1?picks.slice(0,-1).join(', ')+' et '+picks[picks.length-1]:picks[0])}
+    m+='.';
+    if(det) m+=' Précision'+NB+': '+det+'.';
+    m+=' Je préférerais '+day+'. (vu sur votre site)';
+    prev.textContent=m;
+    wa.href='https://wa.me/41799555272?text='+encodeURIComponent(m);
+  }
+  form.addEventListener('input',buildMsg); form.addEventListener('change',buildMsg);
+
+  renderStatus(); buildMsg(); buildLens(); typeStamp();
+  setInterval(renderStatus,60000);
+})();
+</script>
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+</body>
+</html>

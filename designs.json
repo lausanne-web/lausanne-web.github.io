@@ -140,6 +140,22 @@
         "magicui hyper-text"
       ],
       "order_button": "Call to order (landline tel:) + takeaway list picker"
+    },
+    {
+      "slug": "atelier-de-jong-photographie",
+      "date": "2026-11-30",
+      "archetype": "bento",
+      "nav": "film-edge frame-number strip with sprocket holes (sticky, sideways-scroll on mobile); numbers open frames",
+      "hero": "2x2 dark contact-sheet frame: wide Syne wordmark circled in china-marker yellow + illustrated Léman negative",
+      "palette_family": "darkroom black/film-base orange/china-marker yellow",
+      "display_font": "Syne",
+      "body_font": "Schibsted Grotesk + Reenie Beanie + Space Mono",
+      "signature": "photographer's loupe over a contact sheet of colour negatives: reveals the magnified positive (pointer on desktop, draggable on phones); frames open as 'agrandissement' dialogs over a safelight-red backdrop",
+      "effects": [
+        "magicui lens",
+        "magicui typing-animation (date-imprint stamp)"
+      ],
+      "order_button": "WhatsApp appointment picker (service chips + detail + when)"
     }
   ]
 }
