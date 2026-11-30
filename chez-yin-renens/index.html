@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chez Yin — cuisine chinoise familiale, Renens (maquette)</title>
+<meta name="description" content="Maquette de site pour Chez Yin, restaurant chinois familial, rue de Lausanne 61 à Renens. Proposition non officielle.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --ink:#0F1715; --moss:#23302C; --paper:#E9E2D0; --paper2:#F5F0E4; --chilli:#C8442C; --chilli-d:#A8361F;
+  --celadon:#8FB8A4; --sesame:#E3A73B; --ink2:#3A4642; --line:rgba(15,23,21,.14);
+  --display:'Young Serif',Georgia,serif; --body:'Onest',system-ui,sans-serif;
+  --panelW:min(440px,38vw);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sesame);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* banner */
+.banner{background:var(--sesame);color:var(--ink);font-size:12.5px;line-height:1.35;padding:7px 16px;text-align:center;font-weight:600;letter-spacing:.01em}
+
+/* brand + top actions */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 0}
+.brand h1{margin:0;font:400 clamp(34px,5vw,54px)/.95 var(--display);letter-spacing:-.01em}
+.brand h1 em{font-style:normal;color:var(--chilli)}
+.brand p{margin:6px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--celadon)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;background:rgba(233,226,208,.08);border:1px solid rgba(233,226,208,.16);padding:5px 11px;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:#7b8682;flex:none}
+.status.open i{background:#6fcf8e;box-shadow:0 0 0 3px rgba(111,207,142,.22)}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.lang{border:1px solid rgba(233,226,208,.3);background:transparent;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;background:var(--chilli-d);color:#fff;text-decoration:none;font-weight:650;border-radius:99px;padding:10px 18px;min-height:44px;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:#93301b}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:rgba(15,23,21,.06)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* stage */
+.stage{position:relative;height:46vh;min-height:300px;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#2b3a35 0%,#16211e 55%,var(--ink) 100%);touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab}
+.stage canvas.grab{cursor:grabbing}
+body.webgl .stage canvas{display:block}
+body.webgl .stage .fallback{display:none}
+.fallback{position:absolute;inset:0;display:grid;place-items:center}
+.fallback svg{width:min(78vw,52vh,520px);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+#svgSusan{transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:0 0}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:12.5px;color:rgba(233,226,208,.75);background:rgba(15,23,21,.55);padding:5px 12px;border-radius:99px;white-space:nowrap;pointer-events:none;display:none}
+body.js .hint{display:block}
+
+/* chapter ring nav */
+.ring{display:flex;gap:2px;padding:10px 8px;overflow-x:auto;scrollbar-width:none;background:var(--ink);border-bottom:1px solid rgba(233,226,208,.1)}
+.ring::-webkit-scrollbar{display:none}
+.ring a{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;min-width:56px;padding:4px 2px;border-radius:12px;color:rgba(233,226,208,.78);font-size:12.5px}
+.ring a .disc{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0 0 30%,#e6dfcf 60%,#c9c0ad 100%);display:grid;place-items:center;color:var(--ink);font:400 15px var(--display);box-shadow:inset 0 0 0 3px rgba(143,184,164,.55),0 4px 10px rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease}
+.ring a[aria-current="true"]{color:var(--paper)}
+.ring a[aria-current="true"] .disc{transform:translateY(-3px) scale(1.08);box-shadow:inset 0 0 0 3px var(--chilli),0 8px 16px rgba(0,0,0,.4)}
+.ring a.preview .disc{box-shadow:inset 0 0 0 3px var(--sesame),0 6px 12px rgba(0,0,0,.4)}
+
+/* panel + chapters */
+.panel{background:var(--paper);color:var(--ink)}
+.chapter{padding:34px 20px 38px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--chilli-d);font-weight:700;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.eyebrow b{font:400 13px var(--display);color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;letter-spacing:0}
+.chapter h2{font:400 clamp(28px,3.2vw,36px)/1.08 var(--display);margin:0 0 14px;letter-spacing:-.005em;text-wrap:balance}
+.chapter h2 em{font-style:normal;color:var(--chilli-d)}
+.lead{font-size:17px;color:var(--ink2);margin:0 0 18px}
+.chapter p{margin:0 0 14px}
+.muted{color:var(--ink2);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.stat{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:20px 0}
+.stat strong{font:400 46px/1 var(--display);color:var(--chilli-d)}
+.stat span{font-size:14px;color:var(--ink2)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.facts li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--celadon);box-shadow:0 0 0 3px rgba(143,184,164,.3)}
+
+/* menu */
+.menu{border-top:1px solid var(--line)}
+.menu details{border-bottom:1px dashed rgba(15,23,21,.22)}
+.menu summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 2px;font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary .n{font:400 18px/1.25 var(--display)}
+.menu summary .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(143,184,164,.35);color:#1f3d31;white-space:nowrap}
+.menu summary .tag.hot{background:rgba(200,68,44,.16);color:#8e2c17}
+.menu summary .tag.home{background:rgba(227,167,59,.25);color:#6b4a0e}
+.menu details p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.note{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2);margin-top:16px}
+
+/* takeaway picker */
+.pick{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pick li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.pick .nm{font-weight:550;font-size:15px}
+.step{display:inline-flex;align-items:center;border:1px solid rgba(15,23,21,.25);border-radius:99px;overflow:hidden}
+.step button{width:40px;height:40px;border:0;background:transparent;cursor:pointer;font-size:19px;line-height:1;color:var(--ink)}
+.step button:hover{background:rgba(15,23,21,.07)}
+.step output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.ticket{margin-top:18px;background:#fffdf8;border-radius:4px;padding:16px 16px 18px;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(15,23,21,.08);position:relative;font-size:15px}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:8px;background:radial-gradient(circle at 6px -2px,var(--paper) 6px,transparent 6.5px) repeat-x;background-size:12px 8px}
+.ticket::before{top:-1px}
+.ticket::after{bottom:-1px;transform:rotate(180deg)}
+.ticket h3{margin:4px 0 8px;font:400 19px var(--display)}
+.ticket ol{margin:0 0 10px;padding-left:20px}
+.ticket .empty{color:var(--ink2);margin:0 0 10px}
+
+/* reviews */
+.themes{display:grid;gap:12px}
+.theme{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.theme .ic{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--sesame);display:grid;place-items:center;font:400 15px var(--display)}
+.theme h3{margin:2px 0 4px;font:400 18px/1.25 var(--display)}
+.theme p{margin:0;font-size:14.5px;color:var(--ink2)}
+
+/* hours */
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.hours th{font-weight:600;width:38%}
+.hours tr.today th,.hours tr.today td{color:var(--chilli-d);font-weight:700}
+.hours tr.today th::after{content:" ·";}
+.hours td.closed{color:var(--ink2)}
+
+/* access */
+.addr{font:400 22px/1.3 var(--display);margin:0 0 6px}
+.mapbox{height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:16px;background:var(--paper2)}
+
+footer{padding:26px 20px 34px;background:var(--moss);color:rgba(233,226,208,.85);font-size:13.5px}
+footer strong{font:400 20px var(--display);color:var(--paper);display:block;margin-bottom:6px}
+footer p{margin:0 0 8px}
+
+/* ---------- JS: one chapter at a time ---------- */
+body.js .chapter{display:none;border-bottom:0}
+body.js .chapter.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- immersive desktop ---------- */
+@media (min-width:1024px){
+  body.js{overflow:hidden;height:100vh}
+  body.js .banner{position:fixed;top:0;left:0;right:0;z-index:5}
+  body.js .stage{position:fixed;inset:0;height:auto;z-index:0}
+  body.js .top{position:fixed;top:44px;left:32px;right:calc(var(--panelW) + 56px);z-index:3;padding:0;pointer-events:none}
+  body.js .top > *{pointer-events:auto}
+  body.js .ring{position:fixed;left:32px;bottom:22px;z-index:3;background:rgba(15,23,21,.55);border:1px solid rgba(233,226,208,.12);border-radius:22px;padding:10px 12px;gap:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:calc(100vw - var(--panelW) - 88px)}
+  body.js .ring a{min-width:84px}
+  body.js .panel{position:fixed;z-index:4;top:46px;right:24px;bottom:22px;width:var(--panelW);border-radius:20px;overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  body.js .chapter{padding:34px 32px 26px}
+  body.js footer{padding:20px 32px 26px}
+  body.js .hint{bottom:auto;top:calc(50% + 34vh);left:calc((100vw - var(--panelW) - 48px)/2);display:block}
+  body:not(.js) .stage{height:58vh}
+  body:not(.js) .panel{max-width:760px;margin:0 auto}
+}
+@media (min-width:1024px) and (max-height:760px){ body.js .hint{display:none} }
+@media (max-width:1023px){
+  body.js .ring{position:sticky;top:0;z-index:4}
+}
+@media (max-width:520px){
+  .status{white-space:nowrap;font-size:12.5px}
+  .actions .btn{width:44px;padding:0}
+  .actions .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ring a{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body class="nojs">
+<script>document.body.classList.replace('nojs','js')</script>
+
+<div class="banner"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></div>
+
+<div class="top">
+  <div class="brand">
+    <h1>Chez <em>Yin</em></h1>
+    <p><span data-fr>Cuisine chinoise familiale · Renens</span><span data-en>Family-run Chinese kitchen · Renens</span></p>
+    <div class="status" id="status" aria-live="polite"><i></i><span data-fr>Horaires plus bas</span><span data-en>Hours below</span></div>
+  </div>
+  <div class="actions">
+    <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
+    <a class="btn" href="tel:+41216112220"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-fr>Appeler</span><span data-en>Call</span></a>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <canvas id="scene" tabindex="0" role="img" aria-label="Table ronde avec plateau tournant : six plats, un par rubrique. Faites glisser ou utilisez les flèches pour tourner."></canvas>
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="-100 -100 200 200">
+      <defs>
+        <radialGradient id="cloth" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#F5F0E4"/><stop offset="1" stop-color="#d9d0bb"/></radialGradient>
+        <radialGradient id="porc" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#ddd5c3"/></radialGradient>
+      </defs>
+      <circle r="96" fill="url(#cloth)"/>
+      <circle r="94" fill="none" stroke="#8FB8A4" stroke-width="1.2"/>
+      <circle r="64" fill="rgba(143,184,164,.32)" stroke="#E3A73B" stroke-width="1.6"/>
+      <g id="svgSusan">
+        <circle r="7" fill="#E3A73B"/>
+        <!-- dish 0 at the front (bottom), then counter-clockwise -->
+        <g transform="translate(0 44)"><circle r="17" fill="url(#porc)" stroke="#8FB8A4" stroke-width="1.4"/><circle r="12" fill="#C9A15B"/><circle r="12" fill="none" stroke="#9c7a3e" stroke-width="1"/><circle r="7" fill="none" stroke="#9c7a3e" stroke-width="1"/></g>
+        <g transform="translate(38.1 22)"><circle r="16" fill="url(#porc)" stroke="#8FB8A4" stroke-width="1.4"/><circle r="11" fill="#E8C27A"/><path d="M-14 -4 L14 -9 M-14 0 L14 -5" stroke="#3b2a1d" stroke-width="1.4"/></g>
+        <g transform="translate(38.1 -22)"><rect x="-10" y="-10" width="20" height="20" rx="2" fill="#F7F3EA" stroke="#c9c0ad"/><path d="M-6 -10 Q0 -20 6 -10" fill="none" stroke="#C8442C" stroke-width="1.6"/></g>
+        <g transform="translate(0 -44)"><circle r="14" fill="#8FB8A4"/><circle r="5" fill="#6f9a86"/><circle cx="20" cy="6" r="5" fill="url(#porc)"/><circle cx="-19" cy="7" r="5" fill="url(#porc)"/></g>
+        <g transform="translate(-38.1 -22)"><circle r="15" fill="url(#porc)" stroke="#8FB8A4" stroke-width="1.4"/><circle r="10" fill="#fbf8f0" stroke="#e8e0cf"/></g>
+        <g transform="translate(-38.1 22)"><circle r="17" fill="url(#porc)" stroke="#8FB8A4" stroke-width="1.4"/><g fill="#8a3b1f"><rect x="-8" y="-6" width="6" height="5" rx="1"/><rect x="0" y="-8" width="7" height="5" rx="1"/><rect x="-4" y="1" width="7" height="5" rx="1"/><rect x="3" y="0" width="6" height="5" rx="1"/></g><circle cx="-7" cy="5" r="1.6" fill="#C8442C"/><circle cx="8" cy="-2" r="1.4" fill="#6f9a52"/></g>
+      </g>
+    </svg>
+  </div>
+  <p class="hint" id="hint"><span data-fr>← Faites glisser pour tourner la table →</span><span data-en>← Drag to spin the table →</span></p>
+</div>
+
+<nav class="ring" id="ring" aria-label="Rubriques">
+  <a href="#maison" data-i="0" aria-current="true"><span class="disc">1</span><span data-fr>La maison</span><span data-en>Welcome</span></a>
+  <a href="#carte" data-i="1"><span class="disc">2</span><span data-fr>La carte</span><span data-en>The menu</span></a>
+  <a href="#emporter" data-i="2"><span class="disc">3</span><span data-fr>À emporter</span><span data-en>Takeaway</span></a>
+  <a href="#avis" data-i="3"><span class="disc">4</span><span data-fr>Avis</span><span data-en>Reviews</span></a>
+  <a href="#horaires" data-i="4"><span class="disc">5</span><span data-fr>Horaires</span><span data-en>Hours</span></a>
+  <a href="#acces" data-i="5"><span class="disc">6</span><span data-fr>Accès</span><span data-en>Find us</span></a>
+</nav>
+
+<div class="panel" id="panel">
+<main>
+  <section class="chapter on" id="maison" data-i="0" tabindex="-1" aria-labelledby="h-maison">
+    <p class="eyebrow"><b>1</b><span data-fr>La maison</span><span data-en>Welcome</span></p>
+    <h2 id="h-maison" class="hyper"><span data-fr>Des assiettes généreuses, une cuisine de famille.</span><span data-en>Generous plates, family cooking.</span></h2>
+    <p class="lead"><span data-fr>Au 61 de la rue de Lausanne, à Renens, Chez Yin est un petit restaurant chinois tenu en famille, sans chichi, où l’on vient pour des plats faits maison et des portions qui se partagent.</span><span data-en>At Rue de Lausanne 61 in Renens, Chez Yin is a small, family-run Chinese restaurant with no fuss — people come for home-made dishes and portions big enough to share.</span></p>
+    <div class="row">
+      <a class="btn" href="tel:+41216112220"><span data-fr>Réserver ou commander&nbsp;: 021 611 22 20</span><span data-en>Book or order: 021 611 22 20</span></a>
+      <a class="btn ghost" href="#carte" data-go="1"><span data-fr>Voir les plats</span><span data-en>See the dishes</span></a>
+    </div>
+    <div class="stat"><strong>4,9</strong><span><span data-fr>sur 5, d’après 258&nbsp;avis Google (novembre 2026)</span><span data-en>out of 5, from 258 Google reviews (November 2026)</span></span></div>
+    <ul class="facts">
+      <li><span><span data-fr>Sur place ou à emporter, midi et soir, du mardi au dimanche.</span><span data-en>Eat in or take away, lunch and dinner, Tuesday to Sunday.</span></span></li>
+      <li><span><span data-fr>Raviolis, pâtes et riz cantonais faits maison, d’après les clients.</span><span data-en>Dumplings, noodles and Cantonese rice made in-house, according to guests.</span></span></li>
+      <li><span><span data-fr>Menus du jour à midi et de nombreuses options végétariennes.</span><span data-en>Lunch set menus and plenty of vegetarian options.</span></span></li>
+    </ul>
+  </section>
+
+  <section class="chapter" id="carte" data-i="1" tabindex="-1" aria-labelledby="h-carte">
+    <p class="eyebrow"><b>2</b><span data-fr>La carte</span><span data-en>The menu</span></p>
+    <h2 id="h-carte" class="hyper"><span data-fr>Les plats que les clients citent le plus</span><span data-en>The dishes guests mention most</span></h2>
+    <div class="menu">
+      <details><summary><span class="n"><span data-fr>Raviolis maison, vapeur ou grillés</span><span data-en>Home-made dumplings, steamed or pan-fried</span></span><span class="tag home"><span data-fr>Maison</span><span data-en>Home-made</span></span></summary><p><span data-fr>Le plat le plus souvent cité dans les avis, notamment les raviolis au porc.</span><span data-en>The dish reviewers mention most often, especially the pork dumplings.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Nouilles maison</span><span data-en>Home-made noodles</span></span><span class="tag home"><span data-fr>Maison</span><span data-en>Home-made</span></span></summary><p><span data-fr>Pâtes faites sur place, un coup de cœur de plusieurs habitués.</span><span data-en>Noodles made on site — a favourite of several regulars.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Bœuf au poivre du Sichuan</span><span data-en>Sichuan pepper beef</span></span><span class="tag hot"><span data-fr>Épicé</span><span data-en>Spicy</span></span></summary><p><span data-fr>Relevé au poivre du Sichuan, souvent recommandé avec les raviolis vapeur.</span><span data-en>Lifted with Sichuan pepper, often recommended alongside the steamed dumplings.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Bœuf croustillant</span><span data-en>Crispy beef</span></span></summary><p><span data-fr>Un classique de la maison, très apprécié des habitués.</span><span data-en>A house classic, much loved by regulars.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Agneau sauté au cumin</span><span data-en>Cumin stir-fried lamb</span></span></summary><p><span data-fr>Un plat qui change des cartes asiatiques habituelles.</span><span data-en>A dish you won’t find on most Asian menus around here.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Aubergines sauce Yu-xiang</span><span data-en>Yu-xiang aubergines</span></span></summary><p><span data-fr>Sauce aigre-douce relevée, typique de la cuisine du Sichuan.</span><span data-en>A tangy, gently spicy sauce typical of Sichuan cooking.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Tofu braisé · aubergines sauce soja</span><span data-en>Braised tofu · aubergines in soy sauce</span></span><span class="tag"><span data-fr>Option végé</span><span data-en>Veggie</span></span></summary><p><span data-fr>Deux des nombreuses options végétariennes saluées dans les avis.</span><span data-en>Two of the many vegetarian options praised in reviews.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Canard laqué · crêpes au canard</span><span data-en>Lacquered duck · duck pancakes</span></span></summary><p><span data-fr>Plusieurs clients le comparent au canard laqué goûté à Pékin.</span><span data-en>Several guests compare it to the Peking duck they had in Beijing.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Poulet citron, aux noix de cajou, croustillant</span><span data-en>Lemon, cashew or crispy chicken</span></span></summary><p><span data-fr>Les poulets reviennent souvent parmi les plats préférés.</span><span data-en>The chicken dishes often come up among guests’ favourites.</span></p></details>
+      <details><summary><span class="n"><span data-fr>Riz sauté · salade de concombre</span><span data-en>Fried rice · cucumber salad</span></span></summary><p><span data-fr>Riz cantonais fait maison, version crevettes &amp; noix de cajou ; concombre frais pour accompagner.</span><span data-en>Home-made Cantonese rice or a prawn &amp; cashew version; fresh cucumber on the side.</span></p></details>
+    </div>
+    <p class="note"><span data-fr>Sélection tirée des avis Google. La carte complète, les prix et les menus du jour sont à confirmer sur place.</span><span data-en>Selection based on Google reviews. Full menu, prices and daily set menus to be confirmed at the restaurant.</span></p>
+  </section>
+
+  <section class="chapter" id="emporter" data-i="2" tabindex="-1" aria-labelledby="h-emporter">
+    <p class="eyebrow"><b>3</b><span data-fr>À emporter</span><span data-en>Takeaway</span></p>
+    <h2 id="h-emporter" class="hyper"><span data-fr>Préparez votre liste, puis appelez</span><span data-en>Make your list, then call</span></h2>
+    <p class="muted"><span data-fr>Choisissez vos plats : la liste se prépare ici, prête à être lue au téléphone. Rien n’est envoyé, rien n’est payé en ligne.</span><span data-en>Pick your dishes: the list is put together here, ready to read out on the phone. Nothing is sent and nothing is paid online.</span></p>
+    <ul class="pick" id="pick"></ul>
+    <div class="ticket" aria-live="polite">
+      <h3><span data-fr>Ma commande à emporter</span><span data-en>My takeaway order</span></h3>
+      <div id="ticket"><p class="empty"><span data-fr>Aucun plat pour l’instant.</span><span data-en>No dishes yet.</span></p></div>
+      <a class="btn" href="tel:+41216112220"><span data-fr>Appeler pour commander</span><span data-en>Call to order</span></a>
+      <p class="muted" style="margin:10px 0 0"><span data-fr>Paiement sur place · disponibilité et prix confirmés par téléphone.</span><span data-en>Pay in store · availability and prices confirmed on the phone.</span></p>
+    </div>
+  </section>
+
+  <section class="chapter" id="avis" data-i="3" tabindex="-1" aria-labelledby="h-avis">
+    <p class="eyebrow"><b>4</b><span data-fr>Avis</span><span data-en>Reviews</span></p>
+    <h2 id="h-avis" class="hyper"><span data-fr>Ce qui revient dans les avis</span><span data-en>What keeps coming up in reviews</span></h2>
+    <p class="muted"><span data-fr>Thèmes résumés d’après les avis Google (4,9/5, 258&nbsp;avis) — pas de citations.</span><span data-en>Themes summarised from Google reviews (4.9/5, 258 reviews) — no quotes.</span></p>
+    <div class="themes">
+      <div class="theme"><span class="ic">1</span><div><h3><span data-fr>Des portions très généreuses</span><span data-en>Very generous portions</span></h3><p><span data-fr>On conseille de venir le ventre vide, de partager un plat à deux… ou de repartir avec les restes.</span><span data-en>Guests advise coming hungry, sharing a dish between two… or leaving with the leftovers.</span></p></div></div>
+      <div class="theme"><span class="ic">2</span><div><h3><span data-fr>Des saveurs authentiques</span><span data-en>Authentic flavours</span></h3><p><span data-fr>Une cuisine maison qui change des restaurants asiatiques habituels ; beaucoup y voient un petit voyage.</span><span data-en>Home cooking that stands apart from the usual Asian restaurants; many describe it as a little journey.</span></p></div></div>
+      <div class="theme"><span class="ic">3</span><div><h3><span data-fr>Un accueil familial</span><span data-en>A family welcome</span></h3><p><span data-fr>Une équipe souriante et attentionnée, et de petites attentions souvent remarquées.</span><span data-en>A smiling, attentive team, and small gestures that guests often notice.</span></p></div></div>
+      <div class="theme"><span class="ic">4</span><div><h3><span data-fr>Rapide, même à emporter</span><span data-en>Quick, takeaway included</span></h3><p><span data-fr>Service efficace en salle et commandes à emporter prêtes en peu de temps.</span><span data-en>Efficient service in the dining room and takeaway orders ready in no time.</span></p></div></div>
+      <div class="theme"><span class="ic">5</span><div><h3><span data-fr>Des prix très corrects</span><span data-en>Very fair prices</span></h3><p><span data-fr>Un rapport qualité-prix qui fait revenir de nombreux habitués du quartier.</span><span data-en>Value for money that keeps many neighbourhood regulars coming back.</span></p></div></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="horaires" data-i="4" tabindex="-1" aria-labelledby="h-horaires">
+    <p class="eyebrow"><b>5</b><span data-fr>Horaires</span><span data-en>Hours</span></p>
+    <h2 id="h-horaires" class="hyper"><span data-fr>Midi et soir, six jours sur sept</span><span data-en>Lunch and dinner, six days a week</span></h2>
+    <table class="hours" id="hours">
+      <tbody>
+        <tr data-d="1"><th><span data-fr>Lundi</span><span data-en>Monday</span></th><td class="closed"><span data-fr>Fermé</span><span data-en>Closed</span></td></tr>
+        <tr data-d="2"><th><span data-fr>Mardi</span><span data-en>Tuesday</span></th><td>11:30–14:30 · 17:30–22:30</td></tr>
+        <tr data-d="3"><th><span data-fr>Mercredi</span><span data-en>Wednesday</span></th><td>11:30–14:30 · 17:30–22:30</td></tr>
+        <tr data-d="4"><th><span data-fr>Jeudi</span><span data-en>Thursday</span></th><td>11:30–14:30 · 17:30–22:30</td></tr>
+        <tr data-d="5"><th><span data-fr>Vendredi</span><span data-en>Friday</span></th><td>11:30–14:30 · 17:30–22:30</td></tr>
+        <tr data-d="6"><th><span data-fr>Samedi</span><span data-en>Saturday</span></th><td>11:30–14:30 · 17:30–23:00</td></tr>
+        <tr data-d="0"><th><span data-fr>Dimanche</span><span data-en>Sunday</span></th><td>11:30–14:30 · 17:30–23:00</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><span data-fr>Jours fériés et vacances : à confirmer. Pour une table à plusieurs, mieux vaut appeler avant.</span><span data-en>Public holidays and closures: to be confirmed. For a larger table, best to call ahead.</span></p>
+  </section>
+
+  <section class="chapter" id="acces" data-i="5" tabindex="-1" aria-labelledby="h-acces">
+    <p class="eyebrow"><b>6</b><span data-fr>Accès</span><span data-en>Find us</span></p>
+    <h2 id="h-acces" class="hyper"><span data-fr>Rue de Lausanne, à Renens</span><span data-en>Rue de Lausanne, Renens</span></h2>
+    <p class="addr">Rue de Lausanne 61<br>1020 Renens VD</p>
+    <p><a href="tel:+41216112220">021 611 22 20</a></p>
+    <div class="row">
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue%20de%20Lausanne%2061%2C%201020%20Renens" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+      <a class="btn ghost" href="tel:+41216112220"><span data-fr>Appeler</span><span data-en>Call</span></a>
+    </div>
+    <div class="mapbox">
+      <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Rue%20de%20Lausanne%2061%2C%201020%20Renens&amp;output=embed" data-title="Carte : Chez Yin, Rue de Lausanne 61, Renens"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+    </div>
+  </section>
+</main>
+<footer>
+  <strong>Chez Yin</strong>
+  <p>Rue de Lausanne 61, 1020 Renens · <a href="tel:+41216112220">021 611 22 20</a></p>
+  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Informations tirées de sources publiques (Google, annuaires), à confirmer avec le restaurant.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Information from public sources (Google, directories), to be confirmed with the restaurant.</span></p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var body=document.body;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- language ---- */
+  var langBtn=document.getElementById('lang');
+  function setLang(en){
+    body.classList.toggle('en',en);
+    document.documentElement.lang=en?'en':'fr';
+    langBtn.textContent=en?'FR':'EN';
+    langBtn.setAttribute('aria-label',en?'Passer en français':'Switch to English');
+    try{localStorage.setItem('yin-lang',en?'en':'fr')}catch(e){}
+    renderTicket(); renderStatus();
+  }
+  langBtn.addEventListener('click',function(){setLang(!body.classList.contains('en'))});
+
+  /* ---- live open / closed (Europe/Zurich) ---- */
+  var H={0:[[690,870],[1050,1380]],1:[],2:[[690,870],[1050,1350]],3:[[690,870],[1050,1350]],4:[[690,870],[1050,1350]],5:[[690,870],[1050,1350]],6:[[690,870],[1050,1380]]};
+  var DFR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],DEN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function nowZurich(){
+    try{
+      var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var o={};p.forEach(function(x){o[x.type]=x.value});
+      return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:(+o.hour%24)*60+(+o.minute)};
+    }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+  }
+  function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+  function renderStatus(){
+    var el=document.getElementById('status'),t=nowZurich(),en=body.classList.contains('en'),txt,open=false;
+    var today=H[t.d];
+    for(var i=0;i<today.length;i++){ if(t.m>=today[i][0]&&t.m<today[i][1]){open=true;txt=en?'Open · until '+hm(today[i][1]):'Ouvert · jusqu’à '+hm(today[i][1]);} }
+    if(!open){
+      var next=null;
+      for(var j=0;j<today.length;j++){ if(t.m<today[j][0]){next=en?'Closed · opens at '+hm(today[j][0]):'Fermé · ouvre à '+hm(today[j][0]);break;} }
+      if(!next){ for(var k=1;k<=7;k++){ var d=(t.d+k)%7; if(H[d].length){ next=en?'Closed · opens '+(k===1?'tomorrow':DEN[d])+' at '+hm(H[d][0][0]):'Fermé · ouvre '+(k===1?'demain':DFR[d])+' à '+hm(H[d][0][0]); break; } } }
+      txt=next;
+    }
+    el.classList.toggle('open',open);
+    el.innerHTML='<i></i><span>'+txt+'</span>';
+    var rows=document.querySelectorAll('#hours tr');
+    for(var r=0;r<rows.length;r++){rows[r].classList.toggle('today',+rows[r].dataset.d===t.d)}
+  }
+
+  /* ---- Effect adapted from Magic UI hyper-text (MIT) — see /assets/vendor/LICENSE-magicui.txt ---- */
+  function hyper(el){
+    if(reduce||!el) return;
+    var span=el.querySelector(body.classList.contains('en')?'[data-en]':'[data-fr]'); if(!span) return;
+    var orig=span.dataset.orig||(span.dataset.orig=span.textContent);
+    var up='ABCDEFGHIJKLMNOPQRSTUVWXYZ',lo='abcdefghijklmnopqrstuvwxyz',dur=650,t0=performance.now();
+    function frame(now){
+      var p=Math.min((now-t0)/dur,1),it=p*orig.length,out='';
+      for(var i=0;i<orig.length;i++){
+        var c=orig[i];
+        if(i<it||!/[A-Za-zÀ-ÿ]/.test(c)){out+=c}else{var set=(c===c.toUpperCase())?up:lo;out+=set[Math.floor(Math.random()*26)]}
+      }
+      span.textContent=out;
+      if(p<1) requestAnimationFrame(frame); else span.textContent=orig;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---- chapters ---- */
+  var sections=[].slice.call(document.querySelectorAll('.chapter'));
+  var chips=[].slice.call(document.querySelectorAll('#ring a'));
+  var current=0;
+  var initial=true;
+  function show(i,from3d){
+    i=((i%6)+6)%6;
+    var changed=i!==current; current=i;
+    sections.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    chips.forEach(function(c,k){c.setAttribute('aria-current',k===i?'true':'false');c.classList.remove('preview')});
+    var panel=document.getElementById('panel'); if(panel.scrollHeight>panel.clientHeight) panel.scrollTop=0;
+    if(changed) hyper(sections[i].querySelector('.hyper'));
+    if(!from3d && window.__yin) window.__yin.goTo(i);
+    var svg=document.getElementById('svgSusan'); if(svg) svg.style.transform='rotate('+(i*60)+'deg)';
+    if(!initial){try{history.replaceState(null,'','#'+sections[i].id)}catch(e){}}
+  }
+  window.yinShow=show;
+  window.yinPreview=function(i){chips.forEach(function(c,k){c.classList.toggle('preview',k===i&&k!==current)})};
+  function bindGo(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i,false);
+    if(window.innerWidth<1024){var st=document.getElementById('stage');var y=st.getBoundingClientRect().bottom+window.scrollY-8;if(window.scrollY>y) window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+  })}
+  chips.forEach(function(c){bindGo(c,+c.dataset.i)});
+  [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(a){bindGo(a,+a.dataset.go)});
+
+  /* ---- takeaway picker (builds a list to read out; no prices, no payment) ---- */
+  var DISHES=[
+    ['raviolis','Raviolis maison (vapeur)','Home-made dumplings (steamed)'],
+    ['raviolisg','Raviolis maison (grillés)','Home-made dumplings (pan-fried)'],
+    ['nouilles','Nouilles maison','Home-made noodles'],
+    ['sichuan','Bœuf au poivre du Sichuan','Sichuan pepper beef'],
+    ['croustillant','Bœuf croustillant','Crispy beef'],
+    ['agneau','Agneau sauté au cumin','Cumin stir-fried lamb'],
+    ['aubergines','Aubergines sauce Yu-xiang','Yu-xiang aubergines'],
+    ['tofu','Tofu braisé','Braised tofu'],
+    ['canard','Canard laqué','Lacquered duck'],
+    ['poulet','Poulet citron','Lemon chicken'],
+    ['cajou','Poulet aux noix de cajou','Cashew chicken'],
+    ['riz','Riz cantonais maison','Home-made Cantonese rice']
+  ];
+  var qty={};
+  var pick=document.getElementById('pick');
+  DISHES.forEach(function(d){
+    qty[d[0]]=0;
+    var li=document.createElement('li');
+    li.innerHTML='<span class="nm"><span data-fr>'+d[1]+'</span><span data-en>'+d[2]+'</span></span>'+
+      '<span class="step"><button type="button" data-k="'+d[0]+'" data-v="-1" aria-label="Retirer '+d[1]+'">−</button><output id="q-'+d[0]+'">0</output><button type="button" data-k="'+d[0]+'" data-v="1" aria-label="Ajouter '+d[1]+'">+</button></span>';
+    pick.appendChild(li);
+  });
+  pick.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-k]'); if(!b) return;
+    var k=b.dataset.k; qty[k]=Math.max(0,Math.min(9,qty[k]+(+b.dataset.v)));
+    document.getElementById('q-'+k).textContent=qty[k];
+    renderTicket();
+  });
+  function renderTicket(){
+    var en=body.classList.contains('en'),items=[],n=0;
+    DISHES.forEach(function(d){if(qty[d[0]]){items.push('<li>'+qty[d[0]]+' × '+(en?d[2]:d[1])+'</li>');n+=qty[d[0]]}});
+    var t=document.getElementById('ticket'); if(!t) return;
+    t.innerHTML=items.length?'<ol>'+items.join('')+'</ol><p class="muted" style="margin:0 0 12px">'+(en?'Read this list out when you call.':'Lisez cette liste au téléphone.')+'</p>':'<p class="empty">'+(en?'No dishes yet.':'Aucun plat pour l’instant.')+'</p>';
+    if(window.__yin) window.__yin.setBoxes(n);
+    window.__yinBoxes=n;
+  }
+
+  /* ---- map consent ---- */
+  document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});
+
+  /* ---- init ---- */
+  var saved=null; try{saved=localStorage.getItem('yin-lang')}catch(e){}
+  setLang(saved==='en');
+  setInterval(renderStatus,60000);
+  var start=sections.findIndex(function(s){return '#'+s.id===location.hash});
+  current=-1; show(start>=0?start:0,true); initial=false;
+})();
+</script>
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+
+<script type="module">
+import * as THREE from '/assets/js/three.module.min.js';
+(function(){
+  var stage=document.getElementById('stage'), canvas=document.getElementById('scene');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderer;
+  try{
+    var probe=document.createElement('canvas');
+    if(!(probe.getContext('webgl2')||probe.getContext('webgl'))) return;
+    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'low-power'});
+  }catch(e){return}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  document.body.classList.add('webgl');
+
+  var scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x0F1715);
+  scene.fog=new THREE.Fog(0x0F1715,16,34);
+  var cam=new THREE.PerspectiveCamera(32,1,0.1,80);
+  var target=new THREE.Vector3(0,0,0.15);
+
+  scene.add(new THREE.HemisphereLight(0xfff3dc,0x16211e,1.15));
+  var key=new THREE.DirectionalLight(0xffe2b8,2.1); key.position.set(3,9,5); scene.add(key);
+  var rimL=new THREE.DirectionalLight(0x8fb8a4,0.9); rimL.position.set(-6,3,-5); scene.add(rimL);
+
+  function radialTex(inner,outer,size){
+    var c=document.createElement('canvas'); c.width=c.height=size||256; var g=c.getContext('2d');
+    var s=c.width/2, gr=g.createRadialGradient(s,s,0,s,s,s); gr.addColorStop(0,inner); gr.addColorStop(1,outer);
+    g.fillStyle=gr; g.fillRect(0,0,c.width,c.width); var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+  }
+  /* floor pool of light */
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshBasicMaterial({map:radialTex('#33453f','#0F1715',512)}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=-1.25; scene.add(floor);
+
+  /* table */
+  var cloth=new THREE.MeshStandardMaterial({color:0xE9E2D0,roughness:.92});
+  var top=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.3,.12,128),cloth); top.position.y=-.06; scene.add(top);
+  var skirt=new THREE.Mesh(new THREE.CylinderGeometry(3.32,3.5,1.15,128,1,true),new THREE.MeshStandardMaterial({color:0xd6ccb5,roughness:.95,side:THREE.DoubleSide}));
+  skirt.position.y=-.66; scene.add(skirt);
+  var stripe=new THREE.Mesh(new THREE.TorusGeometry(3.12,.018,8,160),new THREE.MeshStandardMaterial({color:0x8FB8A4,roughness:.5}));
+  stripe.rotation.x=Math.PI/2; stripe.position.y=.005; scene.add(stripe);
+
+  /* lazy Susan */
+  var susan=new THREE.Group(); susan.position.y=.02; scene.add(susan);
+  var glass=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,.05,128),new THREE.MeshStandardMaterial({color:0xcfe3da,transparent:true,opacity:.45,roughness:.08,metalness:0}));
+  glass.position.y=.025; susan.add(glass);
+  var brass=new THREE.MeshStandardMaterial({color:0xE3A73B,metalness:.65,roughness:.32});
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(2.1,.03,10,160),brass); rim.rotation.x=Math.PI/2; rim.position.y=.05; susan.add(rim);
+  var hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.22,.06,32),brass); hub.position.y=.07; susan.add(hub);
+
+  var shadowTex=radialTex('rgba(15,23,21,0.55)','rgba(15,23,21,0)',128);
+  function contact(r){var m=new THREE.Mesh(new THREE.PlaneGeometry(r*2.4,r*2.4),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.056;return m}
+
+  var porc=new THREE.MeshStandardMaterial({color:0xF7F3EA,roughness:.33});
+  var celadon=new THREE.MeshStandardMaterial({color:0x8FB8A4,roughness:.28});
+  function V(x,y){return new THREE.Vector2(x,y)}
+  var plateG=new THREE.LatheGeometry([V(0,0),V(.4,0),V(.47,.035),V(.53,.075),V(.515,.085),V(.45,.05),V(.3,.03),V(0,.03)],48);
+  var bowlG=new THREE.LatheGeometry([V(0,0),V(.17,0),V(.19,.025),V(.29,.1),V(.36,.23),V(.37,.28),V(.345,.285),V(.33,.24),V(.26,.13),V(0,.07)],48);
+  function rimRing(r,y){var t=new THREE.Mesh(new THREE.TorusGeometry(r,.012,6,64),celadon);t.rotation.x=Math.PI/2;t.position.y=y;return t}
+  function M(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?.6:r})}
+  function plate(g){var p=new THREE.Mesh(plateG,porc);g.add(p);g.add(rimRing(.52,.08));return p}
+  function bowl(g){var b=new THREE.Mesh(bowlG,porc);g.add(b);g.add(rimRing(.358,.282));return b}
+  function chopsticks(g,y,rot){var m=M(0x3b2a1d,.5);for(var i=0;i<2;i++){var c=new THREE.Mesh(new THREE.CylinderGeometry(.008,.014,.95,8),m);c.rotation.z=Math.PI/2;c.rotation.y=rot||0;c.position.set(0,y,-.04+i*.07);g.add(c)}}
+
+  var builders=[
+    function(g){ /* 0 bamboo steamer */
+      plate(g); var bam=M(0xC9A15B,.8), dark=M(0x9c7a3e,.8);
+      var b=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.22,40),bam); b.position.y=.14; g.add(b);
+      var lid=new THREE.Mesh(new THREE.CylinderGeometry(.41,.41,.07,40),bam); lid.position.y=.285; g.add(lid);
+      var dome=new THREE.Mesh(new THREE.SphereGeometry(.41,32,12,0,Math.PI*2,0,Math.PI/2),bam); dome.scale.y=.22; dome.position.y=.32; g.add(dome);
+      [.1,.2,.32].forEach(function(y){var t=new THREE.Mesh(new THREE.TorusGeometry(.405,.01,6,48),dark);t.rotation.x=Math.PI/2;t.position.y=y;g.add(t)});
+    },
+    function(g){ /* 1 noodles */
+      bowl(g); var n=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.02,32),M(0xE8C27A,.55)); n.position.y=.235; g.add(n);
+      for(var i=0;i<9;i++){var s=new THREE.Mesh(new THREE.SphereGeometry(.024,8,6),M(0x6f9a52));var a=i*2.1;s.position.set(Math.cos(a)*.18*Math.random()+.02,.25,Math.sin(a)*.2);g.add(s)}
+      for(var j=0;j<3;j++){var sl=new THREE.Mesh(new THREE.BoxGeometry(.13,.02,.07),M(0x9a4a28,.5));sl.position.set(-.08+j*.09,.255,.05-j*.05);sl.rotation.y=j*.6;g.add(sl)}
+      chopsticks(g,.31,.25);
+    },
+    function(g){ /* 2 takeaway box */
+      var box=new THREE.Mesh(new THREE.CylinderGeometry(.27,.2,.36,4,1),M(0xF7F3EA,.7)); box.rotation.y=Math.PI/4; box.position.y=.24; g.add(box);
+      var fl=M(0xEFE8DA,.7); [-1,1].forEach(function(s){var f=new THREE.Mesh(new THREE.BoxGeometry(.37,.012,.17),fl);f.position.set(0,.43,s*.1);f.rotation.x=-s*.45;g.add(f)});
+      var h=new THREE.Mesh(new THREE.TorusGeometry(.13,.01,6,24,Math.PI),M(0xC8442C,.5)); h.position.y=.44; g.add(h);
+      var st=new THREE.Mesh(new THREE.BoxGeometry(.385,.04,.385),M(0xC8442C,.55)); st.position.y=.2; st.rotation.y=0; st.scale.set(.93,1,.93); g.add(st);
+    },
+    function(g){ /* 3 teapot + cups */
+      var body=new THREE.Mesh(new THREE.SphereGeometry(.24,32,20),celadon); body.scale.y=.8; body.position.y=.25; g.add(body);
+      var lid=new THREE.Mesh(new THREE.SphereGeometry(.11,24,10,0,Math.PI*2,0,Math.PI/2),celadon); lid.position.y=.42; g.add(lid);
+      var knob=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),brass); knob.position.y=.53; g.add(knob);
+      var sp=new THREE.Mesh(new THREE.CylinderGeometry(.022,.04,.24,12),celadon); sp.position.set(.27,.3,0); sp.rotation.z=-.9; g.add(sp);
+      var hd=new THREE.Mesh(new THREE.TorusGeometry(.1,.022,8,20),celadon); hd.position.set(-.25,.27,0); g.add(hd);
+      [[.28,.3],[-.05,.38],[.33,-.22]].forEach(function(p){var c=new THREE.Mesh(new THREE.CylinderGeometry(.075,.06,.09,24),porc);c.position.set(p[0],.1,p[1]);g.add(c);var tea=new THREE.Mesh(new THREE.CylinderGeometry(.066,.066,.01,20),M(0xB98A3E,.3));tea.position.set(p[0],.14,p[1]);g.add(tea)});
+    },
+    function(g){ /* 4 rice bowl + chopstick rest */
+      bowl(g); var r=new THREE.Mesh(new THREE.SphereGeometry(.3,32,16,0,Math.PI*2,0,Math.PI/2),M(0xFBF8F0,.95)); r.scale.y=.45; r.position.y=.2; g.add(r);
+      var rest=new THREE.Mesh(new THREE.BoxGeometry(.06,.04,.16),celadon); rest.position.set(.46,.08,.05); g.add(rest);
+      var m=M(0x3b2a1d,.5); for(var i=0;i<2;i++){var c=new THREE.Mesh(new THREE.CylinderGeometry(.008,.013,.8,8),m);c.rotation.x=Math.PI/2;c.position.set(.44+i*.04,.11,.0);c.rotation.z=.05;g.add(c)}
+    },
+    function(g){ /* 5 crispy chilli beef */
+      plate(g); var a=M(0x8a3b1f,.55), b=M(0xb5542a,.5), red=M(0xC8442C,.45), grn=M(0x6f9a52,.6);
+      for(var i=0;i<18;i++){var k=new THREE.Mesh(new THREE.BoxGeometry(.11+Math.random()*.05,.05,.07),i%3?a:b);var ang=Math.random()*6.28,rr=Math.random()*.27;k.position.set(Math.cos(ang)*rr,.07+(.27-rr)*.35+Math.random()*.03,Math.sin(ang)*rr);k.rotation.set(Math.random()*.6,Math.random()*3,Math.random()*.6);g.add(k)}
+      for(var j=0;j<7;j++){var c=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.07,6),j%2?red:grn);var an=Math.random()*6.28;c.position.set(Math.cos(an)*.2,.16,Math.sin(an)*.2);c.rotation.set(1.3,an,.3);g.add(c)}
+    }
+  ];
+  var R=1.42, STEP=Math.PI/3, dishes=[];
+  builders.forEach(function(fn,i){
+    var g=new THREE.Group(); var a=i*STEP;
+    g.position.set(Math.sin(a)*R,.05,Math.cos(a)*R);
+    g.add(contact(.55)); fn(g); g.traverse(function(o){o.userData.i=i});
+    susan.add(g); dishes.push(g);
+  });
+
+  /* takeaway boxes appearing on the table */
+  var boxes=new THREE.Group(); scene.add(boxes); var boxList=[];
+  for(var b=0;b<10;b++){
+    var bg=new THREE.Group(); var an=.42+b*.14, rr=2.62+(b%2)*.22;
+    bg.position.set(Math.sin(an)*rr,0,Math.cos(an)*rr); bg.rotation.y=an+.3;
+    var bx=new THREE.Mesh(new THREE.CylinderGeometry(.14,.1,.18,4,1),M(0xF7F3EA,.7)); bx.rotation.y=Math.PI/4; bx.position.y=.09; bg.add(bx);
+    var hd=new THREE.Mesh(new THREE.TorusGeometry(.065,.006,6,16,Math.PI),M(0xC8442C,.5)); hd.position.y=.2; bg.add(hd);
+    var sh=contact(.16); sh.position.y=.004; bg.add(sh);
+    bg.scale.setScalar(.001); bg.visible=false; bg.userData.s=0; boxes.add(bg); boxList.push(bg);
+  }
+  var boxCount=0;
+
+  /* ---- Effect adapted from Magic UI particles (MIT) — see /assets/vendor/LICENSE-magicui.txt ----
+     steam: particles drift up, fade in, fade near the top edge, and lean slightly toward the pointer */
+  var N=reduce?0:70, pos=new Float32Array(N*3), alp=new Float32Array(N), P=[];
+  function spawn(p,first){p.x=(Math.random()-.5)*.36;p.z=(Math.random()-.5)*.25;p.y=first?Math.random()*1.4:0;p.vy=.18+Math.random()*.22;p.ph=Math.random()*6.28;p.a=0;p.ta=.18+Math.random()*.32}
+  for(var s=0;s<N;s++){var o={};spawn(o,true);P.push(o)}
+  var sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(pos,3)); sg.setAttribute('alpha',new THREE.BufferAttribute(alp,1));
+  var smat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uSize:{value:190*renderer.getPixelRatio()},uColor:{value:new THREE.Color(0xF5F0E4)}},
+    vertexShader:'attribute float alpha;varying float vA;uniform float uSize;void main(){vA=alpha;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=uSize/-mv.z;gl_Position=projectionMatrix*mv;}',
+    fragmentShader:'uniform vec3 uColor;varying float vA;void main(){float d=length(gl_PointCoord-0.5);float a=smoothstep(0.5,0.0,d)*vA;if(a<0.01)discard;gl_FragColor=vec4(uColor,a);}'});
+  var steam=new THREE.Points(sg,smat); steam.position.set(0,.42,R); steam.frustumCulled=false; scene.add(steam);
+  var steamLevel=1, pointerX=0;
+
+  /* ---- layout / camera fit ---- */
+  var W=1,Ht=1;
+  function layout(){
+    var r=stage.getBoundingClientRect(); W=Math.max(1,r.width); Ht=Math.max(1,r.height);
+    renderer.setSize(W,Ht,false); cam.aspect=W/Ht;
+    var immersive=window.innerWidth>=1024, panel=document.getElementById('panel');
+    var avail=W, shift=0;
+    if(immersive&&panel){var pw=panel.getBoundingClientRect().width+48; avail=W-pw; shift=pw/2}
+    var t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+    var fitR=immersive?3.7:2.5, fitV=immersive?3.15:2.15;
+    var dist=Math.max(fitV/t, fitR/(t*(avail/Ht)));
+    dist=Math.min(Math.max(dist,7),22);
+    var dir=new THREE.Vector3(0,Math.sin(.9),Math.cos(.9));
+    cam.position.copy(target).addScaledVector(dir,dist); cam.lookAt(target);
+    if(shift) cam.setViewOffset(W,Ht,shift,Ht*.035,W,Ht); else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+    needs=true;
+  }
+
+  /* ---- spin physics ---- */
+  var rot=0, vel=0, goal=null, dragging=false, lastX=0, lastT=0, moved=0, needs=true, lastIdx=0;
+  function idx(r){return ((Math.round(-r/STEP)%6)+6)%6}
+  function goTo(i){
+    var base=-i*STEP, k=Math.round((rot-base)/(Math.PI*2)); goal=base+k*Math.PI*2;
+    if(reduce){rot=goal;goal=null;settle()} needs=true;
+  }
+  function settle(){var i=idx(rot); lastIdx=i; if(window.yinShow) window.yinShow(i,true)}
+  canvas.addEventListener('pointerdown',function(e){dragging=true;goal=null;vel=0;lastX=e.clientX;lastT=performance.now();moved=0;canvas.setPointerCapture(e.pointerId);canvas.classList.add('grab')});
+  canvas.addEventListener('pointermove',function(e){
+    var r=canvas.getBoundingClientRect(); pointerX=((e.clientX-r.left)/r.width-.5);
+    if(!dragging) return;
+    var now=performance.now(), dx=e.clientX-lastX, k=6.2/Math.max(600,Math.min(W,1400));
+    rot+=dx*k; vel=dx*k/Math.max(8,now-lastT); lastX=e.clientX; lastT=now; moved+=Math.abs(dx); needs=true;
+    var i=idx(rot); if(i!==lastIdx){lastIdx=i; if(window.yinPreview) window.yinPreview(i)}
+  });
+  function release(e){
+    if(!dragging) return; dragging=false; canvas.classList.remove('grab');
+    if(moved<6){pick(e);return}
+    var proj=rot+vel*(reduce?0:260); goal=Math.round(proj/STEP)*STEP;
+    if(reduce){rot=goal;goal=null;settle()}
+  }
+  canvas.addEventListener('pointerup',release); canvas.addEventListener('pointercancel',release);
+  var ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+  function pick(e){
+    var r=canvas.getBoundingClientRect(); ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc,cam); var hit=ray.intersectObjects(dishes,true)[0];
+    if(hit&&hit.object.userData.i!=null){goTo(hit.object.userData.i)} else {goal=Math.round(rot/STEP)*STEP}
+  }
+  canvas.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault(); var cur=goal!=null?goal:Math.round(rot/STEP)*STEP; goal=cur+(e.key==='ArrowRight'?-STEP:STEP); if(reduce){rot=goal;goal=null;settle()} needs=true}
+  });
+
+  window.__yin={
+    goTo:goTo,
+    setBoxes:function(n){boxCount=Math.min(10,n);needs=true}
+  };
+  if(window.__yinBoxes) boxCount=Math.min(10,window.__yinBoxes);
+
+  /* ---- loop ---- */
+  var running=true, inView=true, prev=performance.now(), t=0;
+  new IntersectionObserver(function(es){inView=es[0].isIntersecting}).observe(stage);
+  document.addEventListener('visibilitychange',function(){running=!document.hidden; prev=performance.now()});
+  new ResizeObserver(layout).observe(stage); window.addEventListener('resize',layout);
+  layout();
+  // start facing the chapter shown by the page (hash)
+  var startI=[].slice.call(document.querySelectorAll('.chapter')).findIndex(function(s){return s.classList.contains('on')});
+  if(startI>0){rot=-startI*STEP; lastIdx=startI}
+
+  function tick(now){
+    requestAnimationFrame(tick);
+    var dt=Math.min(50,now-prev); prev=now;
+    if(!running||!inView) return;
+    t+=dt/1000;
+    var active=false;
+    if(!dragging&&goal!==null){
+      var d=goal-rot; rot+=d*Math.min(1,dt*.009);
+      if(Math.abs(d)<.0008){rot=goal;goal=null;settle()} active=true;
+    }
+    if(dragging) active=true;
+    susan.rotation.y=rot;
+    // boxes pop
+    for(var i=0;i<boxList.length;i++){
+      var bx=boxList[i], want=i<boxCount?1:0;
+      if(Math.abs(bx.userData.s-want)>.001){bx.userData.s+= (want-bx.userData.s)*(reduce?1:Math.min(1,dt*.012)); active=true} else bx.userData.s=want;
+      var sc=bx.userData.s; bx.visible=sc>.01; bx.scale.setScalar(Math.max(.001,sc*(1+.15*Math.sin(sc*Math.PI))));
+    }
+    // steam (fades while the table moves)
+    if(N){
+      var spin=dragging||goal!==null; steamLevel+=((spin?0:1)-steamLevel)*Math.min(1,dt*.006);
+      for(var p=0;p<N;p++){
+        var q=P[p]; q.y+=q.vy*dt/1000; if(q.y>1.5) spawn(q,false);
+        q.a=Math.min(q.ta,q.a+.02*dt/16);
+        var edge=Math.max(0,1-q.y/1.5); // remap closest edge
+        var x=q.x+Math.sin(t*1.1+q.ph)*.06*q.y+pointerX*.25*q.y;
+        pos[p*3]=x; pos[p*3+1]=q.y; pos[p*3+2]=q.z;
+        alp[p]=q.a*Math.min(1,edge*1.6)*Math.min(1,q.y*4)*steamLevel;
+      }
+      sg.attributes.position.needsUpdate=true; sg.attributes.alpha.needsUpdate=true; active=true;
+    }
+    if(active||needs){renderer.render(scene,cam); needs=false}
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
