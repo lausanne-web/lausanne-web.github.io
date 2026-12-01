@@ -15,8 +15,8 @@
   --display:'Michroma',system-ui,sans-serif;--body:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
 [data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
@@ -29,24 +29,32 @@ a{color:inherit}
 
 /* split layout */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-.panel{position:sticky;top:0;height:100vh;min-height:620px;background:radial-gradient(120% 80% at 50% 30%,#232B31 0,var(--night) 70%);color:var(--paper);overflow:hidden;display:flex;flex-direction:column;padding:28px 28px 24px}
+.panel{position:sticky;top:0;height:100vh;min-height:620px;background:radial-gradient(120% 80% at 50% 30%,#232B31 0,var(--night) 70%);color:var(--paper);overflow:hidden;overflow:clip;display:flex;flex-direction:column;padding:28px 28px 24px}
 .panel-top{display:flex;justify-content:space-between;align-items:baseline;font:600 13px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#8B949B;position:relative;z-index:2}
 .panel-top b{color:var(--paper);font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:12px}
 .cluster{position:relative;z-index:2;margin:auto 0;width:100%}
-.cluster svg{display:block;width:100%;height:auto;max-height:46vh}
-.lcd{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:30%;background:#0A1A16;border:1px solid #2F4A42;border-radius:8px;padding:10px 10px 9px;text-align:center;box-shadow:inset 0 0 18px rgba(127,209,185,.15)}
+.cluster svg{display:block;width:100%;height:auto;max-height:48vh;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.panel-photo{position:absolute;inset:0;z-index:0;margin:0}
+.panel-photo img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(.7) brightness(.75)}
+.panel-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,rgba(14,17,19,.35) 0,rgba(14,17,19,.92) 75%),linear-gradient(to bottom,rgba(14,17,19,.6),transparent 30%,transparent 70%,rgba(14,17,19,.9))}
+.panel-photo figcaption{position:absolute;right:28px;top:52px;z-index:1;font:500 11px/1 var(--cond);letter-spacing:.08em;color:#8B949B}
+.ph{margin:34px 0 0;max-width:620px}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#2A2F33;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 40px -18px rgba(14,17,19,.55),0 4px 10px rgba(14,17,19,.18)}
+.ph figcaption{margin-top:8px;font:500 13px/1.3 var(--cond);letter-spacing:.06em;color:var(--muted)}
+.ph.wide img{aspect-ratio:16/9}
+.lcd{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:30%;background:linear-gradient(180deg,#0D211C,#07130F);border:1px solid #2F4A42;border-radius:8px;padding:10px 10px 9px;text-align:center;box-shadow:inset 0 0 18px rgba(127,209,185,.18),inset 0 1px 0 rgba(255,255,255,.08),0 0 0 3px #0A0C0D,0 0 0 4px #3B444A,0 10px 24px rgba(0,0,0,.6);text-shadow:0 0 6px rgba(127,209,185,.7)}
 .lcd-ch{font:400 11px/1.2 var(--display);letter-spacing:.08em;color:var(--mint);text-transform:uppercase;min-height:2.4em;display:flex;align-items:center;justify-content:center}
 .lcd-st{margin-top:6px;font:700 15px/1.1 var(--cond);letter-spacing:.1em;color:var(--mint)}
 .lcd-st.closed{color:var(--red)}
 .lcd-sub{font:500 12px/1.2 var(--cond);color:#9FB9B0;letter-spacing:.04em;margin-top:3px}
 .tells{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(10px,2.2vw,22px);margin:14px 0 6px}
 .tell{width:30px;height:30px;color:#3A434A;transition:color .25s,filter .25s}
-.tell.on{color:var(--amber);filter:drop-shadow(0 0 6px rgba(255,159,28,.8))}
-.tell.on.red{color:var(--red);filter:drop-shadow(0 0 6px rgba(229,56,59,.8))}
+.tell.on{color:#FFC061;filter:drop-shadow(0 0 3px rgba(255,159,28,1)) drop-shadow(0 0 12px rgba(255,140,0,.75))}
+.tell.on.red{color:#FF6B5E;filter:drop-shadow(0 0 3px rgba(229,56,59,1)) drop-shadow(0 0 12px rgba(229,56,59,.75))}
 .tell svg{width:100%;height:100%;display:block}
 
 /* Effect adapted from Magic UI retro-grid (MIT) — see /assets/vendor/LICENSE-magicui.txt (CSS fallback version, no WebGL) */
-.road{position:absolute;left:0;right:0;bottom:0;height:42%;perspective:200px;overflow:hidden;opacity:.55;pointer-events:none;z-index:1}
+.road{position:absolute;left:0;right:0;bottom:0;height:42%;perspective:200px;overflow:hidden;contain:paint;opacity:.55;pointer-events:none;z-index:1}
 .road i{position:absolute;inset:0;transform:rotateX(65deg)}
 .road i::before{content:"";position:absolute;left:-200%;width:500%;top:0;height:300%;background-image:linear-gradient(to right,rgba(255,159,28,.55) 1px,transparent 0),linear-gradient(to bottom,rgba(255,159,28,.55) 1px,transparent 0);background-size:56px 56px;animation:road 9s linear infinite;transform:translateY(-50%)}
 .road::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,transparent 0,var(--night) 92%)}
@@ -83,7 +91,7 @@ p{max-width:58ch}
 .eyebrow{font:600 14px/1.3 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:6px;text-decoration:none;font:700 16px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--night);cursor:pointer}
-.btn-p{background:var(--night);color:var(--amber)}
+.btn-p{background:linear-gradient(180deg,#262D33,#0E1113);color:var(--amber);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 14px -6px rgba(14,17,19,.6)}
 .btn-p:hover{background:#000}
 .btn-s{background:transparent;color:var(--night)}
 .btn-s:hover{background:var(--night);color:var(--paper)}
@@ -125,7 +133,7 @@ p{max-width:58ch}
 .small{font-size:14px;color:var(--muted);margin-top:12px}
 
 /* work order */
-.wo{margin-top:30px;max-width:620px;border:2px solid var(--ink);border-radius:4px;background:#F7F5F0}
+.wo{margin-top:30px;max-width:620px;border:2px solid var(--ink);border-radius:4px;background:#F9F7F2;box-shadow:0 18px 30px -20px rgba(14,17,19,.5),0 2px 4px rgba(14,17,19,.12);transform:rotate(-.4deg)}
 .wo-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 16px;border-bottom:2px solid var(--ink);font:700 14px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase}
 .wo-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--line)}
 .wo-row:last-child{border-bottom:0}
@@ -138,7 +146,7 @@ p{max-width:58ch}
 .tag.src{background:var(--night);color:var(--mint)}
 
 /* occasions */
-.sticker{margin-top:34px;max-width:420px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0;overflow:hidden;box-shadow:8px 8px 0 var(--night)}
+.sticker{position:relative;margin:-90px 18px 0 auto;max-width:400px;transform:rotate(1.2deg);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0;overflow:hidden;box-shadow:8px 8px 0 var(--night)}
 .sticker-top{background:var(--red);color:#fff;padding:12px 18px;font:400 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
 .sticker dl{margin:0;padding:8px 18px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}
 .sticker dt,.sticker dd{padding:9px 0;border-bottom:1px dotted var(--line);margin:0}
@@ -202,6 +210,8 @@ footer p{margin:6px auto;max-width:60ch}
   .knob small{display:block;font:700 9px/1 var(--cond);letter-spacing:.12em;margin-top:2px}
   .ch{min-height:0;padding:56px 16px}
   .road{height:38%}
+  .panel-photo figcaption{top:auto;bottom:8px;right:16px}
+  .sticker{margin:-50px 8px 0 auto}
   .addr{grid-template-columns:minmax(0,1fr)}
   .pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .day,.scale{grid-template-columns:44px minmax(0,1fr) 104px;gap:8px}
@@ -228,31 +238,36 @@ footer p{margin:6px auto;max-width:60ch}
 <div class="split">
   <!-- ===== LEFT: the dashboard ===== -->
   <aside class="panel" aria-label="Tableau de bord">
+    <figure class="panel-photo"><img src="https://images.unsplash.com/photo-1723083660382-c49252338df8?auto=format&fit=crop&w=1600&q=75" alt="" width="1600" height="1069" loading="eager" decoding="async"><figcaption><span data-fr>Photo d'illustration (Unsplash)</span><span data-en>Illustrative photo (Unsplash)</span></figcaption></figure>
     <div class="panel-top"><b>Sévelin 46</b><span>Lausanne · VD</span></div>
 
     <div class="cluster" aria-hidden="true">
       <svg viewBox="0 0 640 300" id="clusterSvg">
         <defs>
-          <radialGradient id="dial" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1F262B"/><stop offset="1" stop-color="#0B0E10"/></radialGradient>
+          <radialGradient id="dial" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#232A30"/><stop offset=".7" stop-color="#0C0F11"/><stop offset="1" stop-color="#040506"/></radialGradient>
+          <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F5F6"/><stop offset=".22" stop-color="#7E868C"/><stop offset=".45" stop-color="#E6EAEC"/><stop offset=".7" stop-color="#4F575D"/><stop offset="1" stop-color="#C9CFD2"/></linearGradient>
+          <radialGradient id="cap" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9AA3A9"/><stop offset=".5" stop-color="#3A4248"/><stop offset="1" stop-color="#121517"/></radialGradient>
+          <linearGradient id="glare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         </defs>
         <!-- speedo -->
-        <circle cx="140" cy="150" r="128" fill="url(#dial)" stroke="#2F383F" stroke-width="3"/>
-        <g id="speedTicks"></g>
+        <circle cx="140" cy="150" r="136" fill="url(#chrome)"/><circle cx="140" cy="150" r="130" fill="#050607"/><circle cx="140" cy="150" r="127" fill="url(#dial)"/>
+        <g id="speedTicks" filter="url(#glow)"></g>
         <text x="140" y="214" text-anchor="middle" fill="#8B949B" font-family="Barlow Condensed" font-weight="600" font-size="13" letter-spacing="3">RAPPORT</text>
         <g class="needle" id="speedNeedle" style="transform-origin:140px 150px;transform:rotate(-120deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)">
-          <path d="M137 150 L140 42 L143 150 Z" fill="#E5383B"/>
+          <path d="M136 172 L139 40 L141 40 L144 172 Z" fill="#FF4A3D" filter="url(#glow)"/>
         </g>
-        <circle cx="140" cy="150" r="12" fill="#2A3238" stroke="#475158"/>
+        <circle cx="140" cy="150" r="15" fill="url(#cap)" stroke="#0A0C0D" stroke-width="2"/><path d="M36 90 A120 120 0 0 1 244 90 Q140 58 36 90Z" fill="url(#glare)"/>
         <!-- hours tacho -->
-        <circle cx="500" cy="150" r="128" fill="url(#dial)" stroke="#2F383F" stroke-width="3"/>
-        <g id="hourBands"></g>
-        <g id="hourTicks"></g>
+        <circle cx="500" cy="150" r="136" fill="url(#chrome)"/><circle cx="500" cy="150" r="130" fill="#050607"/><circle cx="500" cy="150" r="127" fill="url(#dial)"/>
+        <g id="hourBands" filter="url(#glow)"></g>
+        <g id="hourTicks" filter="url(#glow)"></g>
         <text x="500" y="196" text-anchor="middle" fill="#8B949B" font-family="Barlow Condensed" font-weight="600" font-size="13" letter-spacing="3" id="hourLabel">HEURES</text>
         <text x="500" y="220" text-anchor="middle" fill="#EDEAE2" font-family="Michroma" font-size="15" id="clockTxt">--:--</text>
         <g class="needle" id="hourNeedle" style="transform-origin:500px 150px;transform:rotate(-120deg)">
-          <path d="M497 150 L500 42 L503 150 Z" fill="#FF9F1C"/>
+          <path d="M496 172 L499 40 L501 40 L504 172 Z" fill="#FFB347" filter="url(#glow)"/>
         </g>
-        <circle cx="500" cy="150" r="12" fill="#2A3238" stroke="#475158"/>
+        <circle cx="500" cy="150" r="15" fill="url(#cap)" stroke="#0A0C0D" stroke-width="2"/><path d="M396 90 A120 120 0 0 1 604 90 Q500 58 396 90Z" fill="url(#glare)"/>
       </svg>
       <div class="lcd">
         <div class="lcd-ch" id="lcdCh">1 · Garage</div>
@@ -298,6 +313,7 @@ footer p{margin:6px auto;max-width:60ch}
         <a class="btn btn-p" href="tel:+41213238013"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>021 323 80 13</a>
         <a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20S%C3%A9velin%2046%2C%201004%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
       </div>
+      <figure class="ph wide"><img src="https://images.unsplash.com/photo-1646807284302-170c9505b2e7?auto=format&fit=crop&w=1600&q=75" alt="Une voiture sur le pont dans un atelier de mécanique" width="1600" height="900" loading="lazy" decoding="async"><figcaption><span data-fr>Photo d'illustration (Unsplash) — pas le garage de Sévelin</span><span data-en>Illustrative photo (Unsplash) — not the Sévelin garage</span></figcaption></figure>
       <div class="card">
         <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (border-beam) -->
         <span class="beam" aria-hidden="true"></span>
@@ -310,6 +326,7 @@ footer p{margin:6px auto;max-width:60ch}
       <p class="gear"><span class="gn">2</span><span data-fr>Diagnostic</span><span data-en>Diagnosis</span></p>
       <h2><span data-fr>Qu'affiche votre tableau de bord&nbsp;?</span><span data-en>What is your dashboard showing?</span></h2>
       <p><span data-fr>D'après les avis Google, c'est ici que l'on trouve les pannes que d'autres n'avaient pas trouvées. Décrivez ce que vous voyez — le garage s'occupe du reste au téléphone.</span><span data-en>According to Google reviews, this is where faults other garages missed get found. Describe what you see — the garage takes it from there on the phone.</span></p>
+      <figure class="ph wide"><img src="https://images.unsplash.com/photo-1511697344731-2419473a40c8?auto=format&fit=crop&w=1600&q=75" alt="Gros plan d'un tableau de bord de voiture" width="1600" height="900" loading="lazy" decoding="async"><figcaption><span data-fr>Photo d'illustration (Unsplash)</span><span data-en>Illustrative photo (Unsplash)</span></figcaption></figure>
       <div class="pick-grid" role="group" aria-label="Voyants">
         <button class="tt" type="button" data-l="engine" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-engine"/></svg><span><span data-fr>Moteur</span><span data-en>Engine</span></span></button>
         <button class="tt" type="button" data-l="battery" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-battery"/></svg><span><span data-fr>Batterie</span><span data-en>Battery</span></span></button>
@@ -341,6 +358,7 @@ footer p{margin:6px auto;max-width:60ch}
       <p class="gear"><span class="gn">3</span><span data-fr>L'atelier</span><span data-en>The workshop</span></p>
       <h2><span data-fr>Réparer avant de remplacer</span><span data-en>Repair before replacing</span></h2>
       <p><span data-fr>Un thème revient souvent dans les avis Google&nbsp;: ici, on cherche d'abord à réparer, sans pousser à des dépenses inutiles.</span><span data-en>A recurring theme in Google reviews: here they try to repair first, without pushing unnecessary costs.</span></p>
+      <figure class="ph"><img src="https://images.unsplash.com/photo-1737984958730-edab41a34a92?auto=format&fit=crop&w=1600&q=75" alt="Deux mécaniciens travaillent sur une voiture dans un garage" width="1600" height="1067" loading="lazy" decoding="async"><figcaption><span data-fr>Photo d'illustration (Unsplash) — pas l'équipe du garage</span><span data-en>Illustrative photo (Unsplash) — not the garage's team</span></figcaption></figure>
       <div class="wo" role="table" aria-label="Ordre de réparation">
         <div class="wo-head" role="row"><span role="columnheader"><span data-fr>Ordre de réparation</span><span data-en>Work order</span></span><span role="columnheader">N° 46</span></div>
         <div class="wo-row" role="row"><i class="box" aria-hidden="true"></i><div role="cell"><b><span data-fr>Entretien &amp; services</span><span data-en>Servicing</span></b><p><span data-fr>Service complet du véhicule.</span><span data-en>Full vehicle service.</span></p></div><span class="tag src" role="cell"><span data-fr>d'après les avis</span><span data-en>from reviews</span></span></div>
@@ -356,6 +374,7 @@ footer p{margin:6px auto;max-width:60ch}
       <p class="gear"><span class="gn">4</span><span data-fr>Occasions</span><span data-en>Used cars</span></p>
       <h2><span data-fr>Acheter une voiture d'occasion</span><span data-en>Buying a used car</span></h2>
       <p><span data-fr>Auto-occasion GLSD Sàrl vend aussi des véhicules d'occasion pour les particuliers. Le stock change souvent&nbsp;: le plus simple est d'appeler pour savoir ce qui est disponible.</span><span data-en>Auto-occasion GLSD Sàrl also sells used cars to private buyers. Stock changes often: the easiest way is to call and ask what's available.</span></p>
+      <figure class="ph wide"><img src="https://images.unsplash.com/photo-1597986346643-d54491ef85bb?auto=format&fit=crop&w=1600&q=75" alt="Un SUV noir garé dans un garage" width="1600" height="900" loading="lazy" decoding="async"><figcaption><span data-fr>Photo d'illustration (Unsplash) — pas un véhicule en stock</span><span data-en>Illustrative photo (Unsplash) — not a vehicle in stock</span></figcaption></figure>
       <div class="sticker">
         <div class="sticker-top"><span data-fr>Fiche véhicule</span><span data-en>Vehicle sheet</span></div>
         <dl>
@@ -414,7 +433,7 @@ footer p{margin:6px auto;max-width:60ch}
 <footer>
   <div class="plate"><span class="ch-flag" aria-hidden="true"></span>VD · 46 <small>SÉVELIN</small></div>
   <p>Garage de Sévelin · Auto-occasion GLSD Sàrl · Avenue de Sévelin 46, 1004 Lausanne · <a href="tel:+41213238013">021 323 80 13</a></p>
-  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Illustrations originales, sans photos.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Original illustrations, no photos.</span></p>
+  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Photos d'illustration&nbsp;: Unsplash.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Illustrative photos: Unsplash.</span></p>
 </footer>
 
 <!-- tell-tale symbols (generic, drawn for this page) -->
