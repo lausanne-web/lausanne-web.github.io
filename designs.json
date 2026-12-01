@@ -172,6 +172,22 @@
         "magicui morphing-text"
       ],
       "order_button": "WhatsApp class picker (reformer carriage) + initiation request"
+    },
+    {
+      "slug": "garage-de-sevelin",
+      "date": "2026-12-01",
+      "archetype": "split-screen",
+      "nav": "H-pattern gear gate (1-5 + R) in the fixed dashboard panel; knob slides to current chapter; phones: round gear-knob button opens the gate",
+      "hero": "fixed night dashboard half: SVG speedometer (needle follows scroll, gear-labelled) + 24-h hours tachometer with today's real opening band and live time, LCD with open/closed; name in wide caps on the paper half",
+      "palette_family": "night dash/amber/signal red/workshop paper",
+      "display_font": "Michroma",
+      "body_font": "Barlow + Barlow Condensed",
+      "signature": "tap the warning lights on your own dashboard (+ symptoms) to light them on the site's cluster and build a note to read out on the phone",
+      "effects": [
+        "magicui retro-grid (CSS road under the cluster)",
+        "magicui border-beam (call card)"
+      ],
+      "order_button": "Call for an appointment (landline tel:) + warning-light note builder"
     }
   ]
 }

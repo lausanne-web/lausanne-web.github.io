@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Garage de Sévelin — mécanique &amp; occasions, Lausanne (maquette)</title>
+<meta name="description" content="Maquette de site pour le Garage de Sévelin, avenue de Sévelin 46, Lausanne : diagnostic, entretien, réparations et véhicules d'occasion.">
+<meta name="theme-color" content="#0E1113">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --night:#0E1113;--dash:#1B2126;--dash2:#252C32;--paper:#EDEAE2;--paper2:#E2DED3;
+  --amber:#FF9F1C;--red:#E5383B;--mint:#7FD1B9;--ink:#15191C;--muted:#5A6066;--line:#C9C4B7;
+  --display:'Michroma',system-ui,sans-serif;--body:'Barlow',system-ui,sans-serif;--cond:'Barlow Condensed','Barlow',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:16px;top:8px;z-index:99;background:var(--amber);color:var(--ink);padding:8px 12px}
+
+/* banner */
+.mock{background:var(--amber);color:var(--night);font:600 13px/1.3 var(--cond);letter-spacing:.06em;text-transform:uppercase;padding:9px 84px 9px 16px;text-align:center}
+.lang{position:fixed;top:6px;right:12px;z-index:60;font:700 12px/1 var(--display);letter-spacing:.08em;background:var(--night);color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:9px 11px;min-height:34px;cursor:pointer}
+.lang:hover{background:var(--amber);color:var(--night)}
+
+/* split layout */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.panel{position:sticky;top:0;height:100vh;min-height:620px;background:radial-gradient(120% 80% at 50% 30%,#232B31 0,var(--night) 70%);color:var(--paper);overflow:hidden;display:flex;flex-direction:column;padding:28px 28px 24px}
+.panel-top{display:flex;justify-content:space-between;align-items:baseline;font:600 13px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#8B949B;position:relative;z-index:2}
+.panel-top b{color:var(--paper);font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:12px}
+.cluster{position:relative;z-index:2;margin:auto 0;width:100%}
+.cluster svg{display:block;width:100%;height:auto;max-height:46vh}
+.lcd{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:30%;background:#0A1A16;border:1px solid #2F4A42;border-radius:8px;padding:10px 10px 9px;text-align:center;box-shadow:inset 0 0 18px rgba(127,209,185,.15)}
+.lcd-ch{font:400 11px/1.2 var(--display);letter-spacing:.08em;color:var(--mint);text-transform:uppercase;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.lcd-st{margin-top:6px;font:700 15px/1.1 var(--cond);letter-spacing:.1em;color:var(--mint)}
+.lcd-st.closed{color:var(--red)}
+.lcd-sub{font:500 12px/1.2 var(--cond);color:#9FB9B0;letter-spacing:.04em;margin-top:3px}
+.tells{position:relative;z-index:2;display:flex;justify-content:center;gap:clamp(10px,2.2vw,22px);margin:14px 0 6px}
+.tell{width:30px;height:30px;color:#3A434A;transition:color .25s,filter .25s}
+.tell.on{color:var(--amber);filter:drop-shadow(0 0 6px rgba(255,159,28,.8))}
+.tell.on.red{color:var(--red);filter:drop-shadow(0 0 6px rgba(229,56,59,.8))}
+.tell svg{width:100%;height:100%;display:block}
+
+/* Effect adapted from Magic UI retro-grid (MIT) — see /assets/vendor/LICENSE-magicui.txt (CSS fallback version, no WebGL) */
+.road{position:absolute;left:0;right:0;bottom:0;height:42%;perspective:200px;overflow:hidden;opacity:.55;pointer-events:none;z-index:1}
+.road i{position:absolute;inset:0;transform:rotateX(65deg)}
+.road i::before{content:"";position:absolute;left:-200%;width:500%;top:0;height:300%;background-image:linear-gradient(to right,rgba(255,159,28,.55) 1px,transparent 0),linear-gradient(to bottom,rgba(255,159,28,.55) 1px,transparent 0);background-size:56px 56px;animation:road 9s linear infinite;transform:translateY(-50%)}
+.road::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,transparent 0,var(--night) 92%)}
+@keyframes road{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+
+/* gear gate nav */
+.gate-wrap{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:10px}
+.gate{position:relative;display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:56px 56px;row-gap:24px;padding:10px 14px;background:rgba(14,17,19,.8);border:1px solid #333C43;border-radius:14px}
+.gate::before{content:"";position:absolute;left:44px;right:44px;top:50%;height:4px;margin-top:-2px;background:#3A434A;border-radius:2px}
+.gate::after{content:"";position:absolute;inset:38px 42px;background:linear-gradient(#3A434A,#3A434A) 0 0/4px 100% no-repeat,linear-gradient(#3A434A,#3A434A) 50% 0/4px 100% no-repeat,linear-gradient(#3A434A,#3A434A) 100% 0/4px 100% no-repeat;pointer-events:none}
+.gate a{position:relative;z-index:2;display:grid;place-items:center;text-decoration:none;border-radius:50%;width:44px;height:44px;margin:auto;background:#20272D;border:1px solid #3C464D;font:400 14px/1 var(--display);color:#C8CDD1;transition:background .2s,color .2s}
+.gate a small{position:absolute;top:100%;margin-top:3px;font:600 10px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:#8B949B;white-space:nowrap}
+.gate a:nth-child(-n+3) small{top:auto;bottom:100%;margin:0 0 3px}
+.gate a.cur{background:var(--amber);color:var(--night);border-color:var(--amber)}
+.gate a:hover{color:var(--amber)}
+.gate a.cur:hover{color:var(--night)}
+.gate-hint{font:500 13px/1.35 var(--cond);letter-spacing:.06em;color:#8B949B;max-width:19ch;text-align:right}
+.gate-hint b{color:var(--paper);font-weight:600}
+.knob{display:none}
+
+/* right column */
+.pages{min-width:0}
+.ch{position:relative;padding:clamp(56px,11vh,110px) clamp(22px,5vw,72px);border-bottom:1px solid var(--line);min-height:88vh}
+.ch:last-child{border-bottom:0}
+.gear{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.gear .gn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--night);color:var(--amber);font:400 13px/1 var(--display);letter-spacing:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(30px,4.4vw,58px);text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(24px,2.9vw,38px);text-transform:uppercase;max-width:18ch}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:38ch;margin:22px 0 0;color:#2B3035}
+p{max-width:58ch}
+.eyebrow{font:600 14px/1.3 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:6px;text-decoration:none;font:700 16px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--night);cursor:pointer}
+.btn-p{background:var(--night);color:var(--amber)}
+.btn-p:hover{background:#000}
+.btn-s{background:transparent;color:var(--night)}
+.btn-s:hover{background:var(--night);color:var(--paper)}
+.btn svg{width:18px;height:18px;flex:none}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font:600 15px/1.2 var(--cond);letter-spacing:.06em}
+.status i{width:11px;height:11px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(127,209,185,.25)}
+.status.closed i{background:var(--red);box-shadow:0 0 0 4px rgba(229,56,59,.2)}
+
+/* call card with border beam */
+.card{position:relative;margin-top:40px;background:var(--night);color:var(--paper);border-radius:12px;padding:22px 24px;max-width:460px}
+.card h3{color:var(--amber);margin-bottom:6px}
+.card p{margin:0;color:#C8CDD1;font-size:16px}
+.card a{color:var(--amber)}
+/* Effect adapted from Magic UI border-beam (MIT) — see /assets/vendor/LICENSE-magicui.txt */
+.beam{position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.beam::before{content:"";position:absolute;width:90px;aspect-ratio:1;background:linear-gradient(to left,var(--amber),var(--red),transparent);display:none}
+@supports (offset-path:rect(0 auto auto 0 round 1px)){
+  .beam::before{display:block;offset-path:rect(0 auto auto 0 round 90px);animation:beam 7s linear infinite}
+}
+@keyframes beam{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* diagnostic picker */
+.pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;max-width:560px}
+.tt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;background:var(--night);color:#59636B;border:2px solid var(--night);border-radius:10px;cursor:pointer;font:600 14px/1.15 var(--cond);letter-spacing:.04em;transition:color .2s,border-color .2s}
+.tt svg{width:40px;height:40px}
+.tt span{color:#C8CDD1}
+.tt[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
+.tt.red[aria-pressed="true"]{color:var(--red);border-color:var(--red)}
+.tt:hover{color:#9AA3AA}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:620px}
+.chip{min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:600 15px/1 var(--cond);letter-spacing:.04em;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.field{display:block;margin-top:20px;max-width:420px;font:600 14px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input{display:block;width:100%;margin-top:8px;min-height:46px;padding:0 14px;border:1.5px solid var(--ink);border-radius:6px;background:#F7F5F0;font:400 17px/1 var(--body);color:var(--ink)}
+.note{position:relative;margin-top:26px;max-width:560px;background:#F7F5F0;border:1.5px dashed var(--ink);border-radius:10px;padding:18px 20px}
+.note h3{font-size:13px;color:var(--muted);margin-bottom:8px}
+.note output{display:block;font:500 18px/1.45 var(--body);min-height:3em}
+.note .btns{margin-top:16px}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+
+/* work order */
+.wo{margin-top:30px;max-width:620px;border:2px solid var(--ink);border-radius:4px;background:#F7F5F0}
+.wo-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 16px;border-bottom:2px solid var(--ink);font:700 14px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.wo-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.wo-row:last-child{border-bottom:0}
+.box{width:22px;height:22px;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;margin-top:2px}
+.box::after{content:"";width:10px;height:6px;border:solid var(--red);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.box.empty::after{display:none}
+.wo-row b{display:block;font:700 18px/1.2 var(--cond);letter-spacing:.03em}
+.wo-row p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.tag{font:700 11px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border-radius:3px;background:var(--paper2);color:var(--muted);white-space:nowrap}
+.tag.src{background:var(--night);color:var(--mint)}
+
+/* occasions */
+.sticker{margin-top:34px;max-width:420px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0;overflow:hidden;box-shadow:8px 8px 0 var(--night)}
+.sticker-top{background:var(--red);color:#fff;padding:12px 18px;font:400 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.sticker dl{margin:0;padding:8px 18px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px}
+.sticker dt,.sticker dd{padding:9px 0;border-bottom:1px dotted var(--line);margin:0}
+.sticker dt{font:600 14px/1.3 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sticker dd{font:600 17px/1.3 var(--cond)}
+.sticker dt:nth-last-of-type(1),.sticker dd:last-child{border-bottom:0}
+
+/* reviews */
+.score{display:flex;align-items:baseline;gap:14px;margin-top:24px;flex-wrap:wrap}
+.score b{font:400 clamp(44px,6vw,72px)/1 var(--display);color:var(--night)}
+.score span{font:600 16px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.themes{list-style:none;padding:0;margin:30px 0 0;max-width:620px;counter-reset:t}
+.themes li{counter-increment:t;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.themes li::before{content:"0" counter(t);font:400 15px/1.6 var(--display);color:var(--red)}
+.themes b{display:block;font:700 20px/1.25 var(--cond);letter-spacing:.02em}
+.themes p{margin:4px 0 0;color:var(--muted);font-size:16px}
+
+/* hours */
+.week{margin-top:28px;max-width:620px;display:grid;gap:8px}
+.day{display:grid;grid-template-columns:72px minmax(0,1fr) 128px;gap:12px;align-items:center;font:600 16px/1.2 var(--cond);letter-spacing:.04em}
+.day .bar{position:relative;height:16px;background:var(--paper2);border-radius:3px;overflow:hidden}
+.day .bar i{position:absolute;top:0;bottom:0;background:var(--night);border-radius:2px}
+.day.today{color:var(--red)}
+.day.today .bar i{background:var(--amber)}
+.day .t{text-align:right}
+.scale{display:grid;grid-template-columns:72px minmax(0,1fr) 128px;gap:12px;font:500 12px/1 var(--cond);color:var(--muted)}
+.scale div{display:flex;justify-content:space-between}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:start;max-width:720px}
+.addr address{font-style:normal;font:600 19px/1.4 var(--cond);letter-spacing:.02em}
+.mapbox{height:300px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--paper2)}
+
+/* footer plate */
+footer{background:var(--night);color:#9AA3AA;padding:48px 16px 96px;text-align:center;font:500 14px/1.5 var(--cond);letter-spacing:.06em}
+.plate{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#111;border:3px solid #111;border-radius:8px;padding:8px 16px 8px 10px;font:400 clamp(18px,3.4vw,28px)/1 var(--display);letter-spacing:.06em;margin-bottom:18px}
+.plate .ch-flag{width:26px;height:26px;background:var(--red);display:grid;place-items:center;border-radius:2px}
+.plate .ch-flag::before{content:"";width:16px;height:5px;background:#fff;box-shadow:0 0 0 0 #fff}
+.plate .ch-flag{position:relative}
+.plate .ch-flag::after{content:"";position:absolute;width:5px;height:16px;background:#fff}
+.plate small{font:700 13px/1 var(--cond);letter-spacing:.1em}
+footer p{margin:6px auto;max-width:60ch}
+
+/* map consent (from /retouches-et-couture/) */
+.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}
+
+/* ---------- phones & tablets ---------- */
+@media (max-width:979px){
+  .split{display:block}
+  .panel{position:relative;height:auto;min-height:0;padding:22px 16px 26px}
+  .cluster{margin-top:18px}
+  .cluster svg{max-height:none}
+  .lcd{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:280px;margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}
+  .lcd-ch{min-height:0;font-size:10px}
+  .lcd-st{margin:0;font-size:14px}
+  .lcd-sub{margin:0;font-size:12px}
+  .tell{width:24px;height:24px}
+  .gate-hint{display:none}
+  .gate-wrap{position:static;margin:0}
+  .gate{position:fixed;right:16px;bottom:84px;z-index:70;display:none;box-shadow:0 18px 40px rgba(0,0,0,.45);background:var(--night)}
+  .gate.open{display:grid}
+  .knob{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;z-index:71;width:58px;height:58px;border-radius:50%;border:2px solid var(--amber);background:radial-gradient(circle at 35% 30%,#3a434a,#0E1113 70%);color:var(--amber);font:400 15px/1 var(--display);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .knob small{display:block;font:700 9px/1 var(--cond);letter-spacing:.12em;margin-top:2px}
+  .ch{min-height:0;padding:56px 16px}
+  .road{height:38%}
+  .addr{grid-template-columns:minmax(0,1fr)}
+  .pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .day,.scale{grid-template-columns:44px minmax(0,1fr) 104px;gap:8px}
+}
+@media (max-width:420px){
+  .tt{font-size:13px;padding:12px 4px 10px}
+  .tt svg{width:34px;height:34px}
+  .wo-row{grid-template-columns:24px minmax(0,1fr)}
+  .wo-row .tag{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .road i::before,.beam::before{animation:none}
+  .beam::before{display:none}
+  .needle{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#garage"><span data-fr>Aller au contenu</span><span data-en>Skip to content</span></a>
+<div class="mock" role="note"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></div>
+<button class="lang" type="button" id="lang" aria-pressed="false"><span data-fr>EN</span><span data-en>FR</span></button>
+
+<div class="split">
+  <!-- ===== LEFT: the dashboard ===== -->
+  <aside class="panel" aria-label="Tableau de bord">
+    <div class="panel-top"><b>Sévelin 46</b><span>Lausanne · VD</span></div>
+
+    <div class="cluster" aria-hidden="true">
+      <svg viewBox="0 0 640 300" id="clusterSvg">
+        <defs>
+          <radialGradient id="dial" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#1F262B"/><stop offset="1" stop-color="#0B0E10"/></radialGradient>
+        </defs>
+        <!-- speedo -->
+        <circle cx="140" cy="150" r="128" fill="url(#dial)" stroke="#2F383F" stroke-width="3"/>
+        <g id="speedTicks"></g>
+        <text x="140" y="214" text-anchor="middle" fill="#8B949B" font-family="Barlow Condensed" font-weight="600" font-size="13" letter-spacing="3">RAPPORT</text>
+        <g class="needle" id="speedNeedle" style="transform-origin:140px 150px;transform:rotate(-120deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1)">
+          <path d="M137 150 L140 42 L143 150 Z" fill="#E5383B"/>
+        </g>
+        <circle cx="140" cy="150" r="12" fill="#2A3238" stroke="#475158"/>
+        <!-- hours tacho -->
+        <circle cx="500" cy="150" r="128" fill="url(#dial)" stroke="#2F383F" stroke-width="3"/>
+        <g id="hourBands"></g>
+        <g id="hourTicks"></g>
+        <text x="500" y="196" text-anchor="middle" fill="#8B949B" font-family="Barlow Condensed" font-weight="600" font-size="13" letter-spacing="3" id="hourLabel">HEURES</text>
+        <text x="500" y="220" text-anchor="middle" fill="#EDEAE2" font-family="Michroma" font-size="15" id="clockTxt">--:--</text>
+        <g class="needle" id="hourNeedle" style="transform-origin:500px 150px;transform:rotate(-120deg)">
+          <path d="M497 150 L500 42 L503 150 Z" fill="#FF9F1C"/>
+        </g>
+        <circle cx="500" cy="150" r="12" fill="#2A3238" stroke="#475158"/>
+      </svg>
+      <div class="lcd">
+        <div class="lcd-ch" id="lcdCh">1 · Garage</div>
+        <div class="lcd-st" id="lcdSt">—</div>
+        <div class="lcd-sub" id="lcdSub"></div>
+      </div>
+    </div>
+
+    <div class="tells" aria-hidden="true" id="panelTells">
+      <span class="tell" data-l="engine"><svg viewBox="0 0 40 40"><use href="#i-engine"/></svg></span>
+      <span class="tell" data-l="battery"><svg viewBox="0 0 40 40"><use href="#i-battery"/></svg></span>
+      <span class="tell red" data-l="oil"><svg viewBox="0 0 40 40"><use href="#i-oil"/></svg></span>
+      <span class="tell red" data-l="brake"><svg viewBox="0 0 40 40"><use href="#i-brake"/></svg></span>
+      <span class="tell" data-l="tyre"><svg viewBox="0 0 40 40"><use href="#i-tyre"/></svg></span>
+      <span class="tell red" data-l="temp"><svg viewBox="0 0 40 40"><use href="#i-temp"/></svg></span>
+    </div>
+
+    <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (retro-grid) -->
+    <div class="road" aria-hidden="true"><i></i></div>
+
+    <div class="gate-wrap">
+      <nav class="gate" id="gate" aria-label="Chapitres">
+        <a href="#garage" data-g="garage">1<small><span data-fr>Garage</span><span data-en>Garage</span></small></a>
+        <a href="#atelier" data-g="atelier">3<small><span data-fr>Atelier</span><span data-en>Workshop</span></small></a>
+        <a href="#avis" data-g="avis">5<small><span data-fr>Avis</span><span data-en>Reviews</span></small></a>
+        <a href="#diagnostic" data-g="diagnostic">2<small><span data-fr>Diagnostic</span><span data-en>Diagnosis</span></small></a>
+        <a href="#occasions" data-g="occasions">4<small><span data-fr>Occasions</span><span data-en>Used cars</span></small></a>
+        <a href="#acces" data-g="acces">R<small><span data-fr>Route</span><span data-en>Route</span></small></a>
+      </nav>
+      <p class="gate-hint"><span data-fr>Passez les vitesses&nbsp;: <b>1 à 5</b>, puis <b>R</b> pour la route.</span><span data-en>Shift through the gears: <b>1 to 5</b>, then <b>R</b> for the route.</span></p>
+    </div>
+    <button class="knob" type="button" id="knob" aria-controls="gate" aria-expanded="false"><span><span id="knobG">1</span><small><span data-fr>VITESSES</span><span data-en>GEARS</span></small></span></button>
+  </aside>
+
+  <!-- ===== RIGHT: the pages ===== -->
+  <main class="pages" id="main">
+    <section class="ch" id="garage" data-ch="1" data-label-fr="1 · Garage" data-label-en="1 · Garage" data-lights="">
+      <p class="eyebrow"><span data-fr>Mécanique · diagnostic · occasions — quartier de Sévelin</span><span data-en>Mechanics · diagnosis · used cars — Sévelin district</span></p>
+      <h1>Garage de <em>Sévelin</em></h1>
+      <p class="lead"><span data-fr>Entretien, réparations et véhicules d'occasion, au 46 de l'avenue de Sévelin, au centre de Lausanne.</span><span data-en>Servicing, repairs and used cars at Avenue de Sévelin 46, in the centre of Lausanne.</span></p>
+      <div class="status" id="status"><i></i><span id="statusTxt"><span data-fr>Lun–ven 08:30–18:30 · sam 09:00–12:00</span><span data-en>Mon–Fri 08:30–18:30 · Sat 09:00–12:00</span></span></div>
+      <div class="btns">
+        <a class="btn btn-p" href="tel:+41213238013"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>021 323 80 13</a>
+        <a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20S%C3%A9velin%2046%2C%201004%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+      </div>
+      <div class="card">
+        <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (border-beam) -->
+        <span class="beam" aria-hidden="true"></span>
+        <h3><span data-fr>Un témoin allumé&nbsp;?</span><span data-en>A warning light on?</span></h3>
+        <p><span data-fr>Touchez les voyants que vous voyez sur votre tableau de bord&nbsp;: on prépare la note à lire au téléphone. <a href="#diagnostic">Passer la 2<sup>e</sup> →</a></span><span data-en>Tap the lights you see on your dashboard and we'll prepare a note to read out on the phone. <a href="#diagnostic">Shift into 2nd →</a></span></p>
+      </div>
+    </section>
+
+    <section class="ch" id="diagnostic" data-ch="2" data-label-fr="2 · Diagnostic" data-label-en="2 · Diagnosis" data-lights="pick">
+      <p class="gear"><span class="gn">2</span><span data-fr>Diagnostic</span><span data-en>Diagnosis</span></p>
+      <h2><span data-fr>Qu'affiche votre tableau de bord&nbsp;?</span><span data-en>What is your dashboard showing?</span></h2>
+      <p><span data-fr>D'après les avis Google, c'est ici que l'on trouve les pannes que d'autres n'avaient pas trouvées. Décrivez ce que vous voyez — le garage s'occupe du reste au téléphone.</span><span data-en>According to Google reviews, this is where faults other garages missed get found. Describe what you see — the garage takes it from there on the phone.</span></p>
+      <div class="pick-grid" role="group" aria-label="Voyants">
+        <button class="tt" type="button" data-l="engine" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-engine"/></svg><span><span data-fr>Moteur</span><span data-en>Engine</span></span></button>
+        <button class="tt" type="button" data-l="battery" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-battery"/></svg><span><span data-fr>Batterie</span><span data-en>Battery</span></span></button>
+        <button class="tt red" type="button" data-l="oil" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-oil"/></svg><span><span data-fr>Huile</span><span data-en>Oil</span></span></button>
+        <button class="tt red" type="button" data-l="brake" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-brake"/></svg><span><span data-fr>Freins</span><span data-en>Brakes</span></span></button>
+        <button class="tt" type="button" data-l="tyre" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-tyre"/></svg><span><span data-fr>Pneus</span><span data-en>Tyres</span></span></button>
+        <button class="tt red" type="button" data-l="temp" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-temp"/></svg><span><span data-fr>Température</span><span data-en>Temperature</span></span></button>
+      </div>
+      <div class="chips" role="group" aria-label="Symptômes">
+        <button class="chip" type="button" data-s="noise" aria-pressed="false"><span data-fr>Bruit inhabituel</span><span data-en>Strange noise</span></button>
+        <button class="chip" type="button" data-s="vib" aria-pressed="false"><span data-fr>Vibrations</span><span data-en>Vibrations</span></button>
+        <button class="chip" type="button" data-s="start" aria-pressed="false"><span data-fr>Ne démarre pas</span><span data-en>Won't start</span></button>
+        <button class="chip" type="button" data-s="service" aria-pressed="false"><span data-fr>Service / entretien</span><span data-en>Service</span></button>
+        <button class="chip" type="button" data-s="buy" aria-pressed="false"><span data-fr>Acheter une occasion</span><span data-en>Buy a used car</span></button>
+      </div>
+      <label class="field"><span data-fr>Votre véhicule (marque, modèle)</span><span data-en>Your car (make, model)</span><input id="car" type="text" autocomplete="off" maxlength="60"></label>
+      <div class="note">
+        <h3><span data-fr>Note à lire au téléphone</span><span data-en>Note to read out on the phone</span></h3>
+        <output id="noteOut" aria-live="polite"></output>
+        <div class="btns">
+          <a class="btn btn-p" href="tel:+41213238013"><span data-fr>Appeler pour un rendez-vous</span><span data-en>Call for an appointment</span></a>
+          <button class="btn btn-s" type="button" id="copyNote"><span data-fr>Copier la note</span><span data-en>Copy the note</span></button>
+        </div>
+      </div>
+      <p class="small"><span data-fr>Ce site ne pose aucun diagnostic et n'envoie rien&nbsp;: la note reste sur votre téléphone. En cas de voyant rouge, ne roulez pas sans avis d'un professionnel.</span><span data-en>This site makes no diagnosis and sends nothing: the note stays on your phone. With a red warning light, don't drive on without asking a professional.</span></p>
+    </section>
+
+    <section class="ch" id="atelier" data-ch="3" data-label-fr="3 · Atelier" data-label-en="3 · Workshop" data-lights="engine,brake">
+      <p class="gear"><span class="gn">3</span><span data-fr>L'atelier</span><span data-en>The workshop</span></p>
+      <h2><span data-fr>Réparer avant de remplacer</span><span data-en>Repair before replacing</span></h2>
+      <p><span data-fr>Un thème revient souvent dans les avis Google&nbsp;: ici, on cherche d'abord à réparer, sans pousser à des dépenses inutiles.</span><span data-en>A recurring theme in Google reviews: here they try to repair first, without pushing unnecessary costs.</span></p>
+      <div class="wo" role="table" aria-label="Ordre de réparation">
+        <div class="wo-head" role="row"><span role="columnheader"><span data-fr>Ordre de réparation</span><span data-en>Work order</span></span><span role="columnheader">N° 46</span></div>
+        <div class="wo-row" role="row"><i class="box" aria-hidden="true"></i><div role="cell"><b><span data-fr>Entretien &amp; services</span><span data-en>Servicing</span></b><p><span data-fr>Service complet du véhicule.</span><span data-en>Full vehicle service.</span></p></div><span class="tag src" role="cell"><span data-fr>d'après les avis</span><span data-en>from reviews</span></span></div>
+        <div class="wo-row" role="row"><i class="box" aria-hidden="true"></i><div role="cell"><b><span data-fr>Freins</span><span data-en>Brakes</span></b><p><span data-fr>Changement des freins.</span><span data-en>Brake replacement.</span></p></div><span class="tag src" role="cell"><span data-fr>d'après les avis</span><span data-en>from reviews</span></span></div>
+        <div class="wo-row" role="row"><i class="box" aria-hidden="true"></i><div role="cell"><b><span data-fr>Recherche de pannes</span><span data-en>Fault finding</span></b><p><span data-fr>Pannes mécaniques et électroniques difficiles à trouver.</span><span data-en>Hard-to-find mechanical and electronic faults.</span></p></div><span class="tag src" role="cell"><span data-fr>d'après les avis</span><span data-en>from reviews</span></span></div>
+        <div class="wo-row" role="row"><i class="box" aria-hidden="true"></i><div role="cell"><b><span data-fr>Réparations mécaniques</span><span data-en>Mechanical repairs</span></b><p><span data-fr>Petites et grandes réparations, parfois dans la journée.</span><span data-en>Small and large repairs, sometimes the same day.</span></p></div><span class="tag src" role="cell"><span data-fr>d'après les avis</span><span data-en>from reviews</span></span></div>
+        <div class="wo-row" role="row"><i class="box empty" aria-hidden="true"></i><div role="cell"><b><span data-fr>Carrosserie &amp; peinture</span><span data-en>Bodywork &amp; paint</span></b><p><span data-fr>Mentionné dans un avis.</span><span data-en>Mentioned in one review.</span></p></div><span class="tag" role="cell"><span data-fr>À confirmer</span><span data-en>To be confirmed</span></span></div>
+        <div class="wo-row" role="row"><i class="box empty" aria-hidden="true"></i><div role="cell"><b><span data-fr>Marques, délais, tarifs</span><span data-en>Makes, lead times, rates</span></b><p><span data-fr>Sur demande, par téléphone.</span><span data-en>On request, by phone.</span></p></div><span class="tag" role="cell"><span data-fr>À confirmer</span><span data-en>To be confirmed</span></span></div>
+      </div>
+    </section>
+
+    <section class="ch" id="occasions" data-ch="4" data-label-fr="4 · Occasions" data-label-en="4 · Used cars" data-lights="">
+      <p class="gear"><span class="gn">4</span><span data-fr>Occasions</span><span data-en>Used cars</span></p>
+      <h2><span data-fr>Acheter une voiture d'occasion</span><span data-en>Buying a used car</span></h2>
+      <p><span data-fr>Auto-occasion GLSD Sàrl vend aussi des véhicules d'occasion pour les particuliers. Le stock change souvent&nbsp;: le plus simple est d'appeler pour savoir ce qui est disponible.</span><span data-en>Auto-occasion GLSD Sàrl also sells used cars to private buyers. Stock changes often: the easiest way is to call and ask what's available.</span></p>
+      <div class="sticker">
+        <div class="sticker-top"><span data-fr>Fiche véhicule</span><span data-en>Vehicle sheet</span></div>
+        <dl>
+          <dt><span data-fr>Modèles</span><span data-en>Models</span></dt><dd><span data-fr>À confirmer par téléphone</span><span data-en>Ask by phone</span></dd>
+          <dt><span data-fr>Scooters</span><span data-en>Scooters</span></dt><dd><span data-fr>À confirmer</span><span data-en>To be confirmed</span></dd>
+          <dt><span data-fr>Essai</span><span data-en>Test drive</span></dt><dd><span data-fr>À convenir sur place</span><span data-en>Arrange on site</span></dd>
+          <dt><span data-fr>Contact</span><span data-en>Contact</span></dt><dd><a href="tel:+41213238013">021 323 80 13</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="ch" id="avis" data-ch="5" data-label-fr="5 · Avis" data-label-en="5 · Reviews" data-lights="">
+      <p class="gear"><span class="gn">5</span><span data-fr>Avis</span><span data-en>Reviews</span></p>
+      <h2><span data-fr>Ce que disent les clients</span><span data-en>What customers say</span></h2>
+      <div class="score"><b>5,0</b><span><span data-fr>sur 5 · 51 avis Google<br>au 1<sup>er</sup> décembre 2026</span><span data-en>out of 5 · 51 Google reviews<br>as of 1 December 2026</span></span></div>
+      <ul class="themes">
+        <li><div><b><span data-fr>La panne enfin trouvée</span><span data-en>The fault, finally found</span></b><p><span data-fr>Plusieurs clients racontent qu'une panne cherchée ailleurs a été trouvée et réparée ici.</span><span data-en>Several customers say a fault others had searched for was found and fixed here.</span></p></div></li>
+        <li><div><b><span data-fr>Honnêteté</span><span data-en>Honesty</span></b><p><span data-fr>On répare plutôt que de remplacer, sans pousser à la dépense.</span><span data-en>They repair rather than replace, without pushing extra costs.</span></p></div></li>
+        <li><div><b><span data-fr>Des prix corrects</span><span data-en>Fair prices</span></b><p><span data-fr>Le rapport qualité-prix revient dans de nombreux avis.</span><span data-en>Value for money comes up in many reviews.</span></p></div></li>
+        <li><div><b><span data-fr>Réactivité</span><span data-en>Quick to respond</span></b><p><span data-fr>Des voitures prises en charge rapidement, parfois le jour même.</span><span data-en>Cars taken in quickly, sometimes the same day.</span></p></div></li>
+        <li><div><b><span data-fr>Une équipe à l'écoute</span><span data-en>A team that listens</span></b><p><span data-fr>Accueil chaleureux, bons conseils et une vraie passion pour la mécanique.</span><span data-en>Warm welcome, good advice and a real passion for mechanics.</span></p></div></li>
+      </ul>
+      <p class="small"><span data-fr>Thèmes résumés d'après les avis Google — aucune citation.</span><span data-en>Themes summarised from Google reviews — no quotes.</span></p>
+    </section>
+
+    <section class="ch" id="acces" data-ch="R" data-label-fr="R · Route" data-label-en="R · Route" data-lights="">
+      <p class="gear"><span class="gn">R</span><span data-fr>Horaires &amp; accès</span><span data-en>Hours &amp; access</span></p>
+      <h2><span data-fr>Quand passer</span><span data-en>When to come by</span></h2>
+      <div class="week" id="week">
+        <div class="scale" aria-hidden="true"><span></span><div><span>6h</span><span>12h</span><span>20h</span></div><span></span></div>
+        <div class="day" data-d="1"><span><span data-fr>Lun</span><span data-en>Mon</span></span><span class="bar"><i style="left:31.25%;width:62.5%"></i></span><span class="t">08:30–18:30</span></div>
+        <div class="day" data-d="2"><span><span data-fr>Mar</span><span data-en>Tue</span></span><span class="bar"><i style="left:31.25%;width:62.5%"></i></span><span class="t">08:30–18:30</span></div>
+        <div class="day" data-d="3"><span><span data-fr>Mer</span><span data-en>Wed</span></span><span class="bar"><i style="left:31.25%;width:62.5%"></i></span><span class="t">08:30–18:30</span></div>
+        <div class="day" data-d="4"><span><span data-fr>Jeu</span><span data-en>Thu</span></span><span class="bar"><i style="left:31.25%;width:62.5%"></i></span><span class="t">08:30–18:30</span></div>
+        <div class="day" data-d="5"><span><span data-fr>Ven</span><span data-en>Fri</span></span><span class="bar"><i style="left:31.25%;width:62.5%"></i></span><span class="t">08:30–18:30</span></div>
+        <div class="day" data-d="6"><span><span data-fr>Sam</span><span data-en>Sat</span></span><span class="bar"><i style="left:37.5%;width:21.875%"></i></span><span class="t">09:00–12:00</span></div>
+        <div class="day" data-d="0"><span><span data-fr>Dim</span><span data-en>Sun</span></span><span class="bar"></span><span class="t"><span data-fr>Fermé</span><span data-en>Closed</span></span></div>
+      </div>
+      <p class="small"><span data-fr>Horaires d'après local.ch et search.ch. Pause de midi et jours fériés&nbsp;: à confirmer.</span><span data-en>Hours from local.ch and search.ch. Lunch break and public holidays: to be confirmed.</span></p>
+      <div class="addr">
+        <div>
+          <address>Garage de Sévelin<br>Auto-occasion GLSD Sàrl<br>Avenue de Sévelin 46<br>1004 Lausanne</address>
+          <div class="btns">
+            <a class="btn btn-p" href="tel:+41213238013">021 323 80 13</a>
+            <a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20S%C3%A9velin%2046%2C%201004%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+          </div>
+        </div>
+        <div class="mapbox">
+          <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Avenue%20de%20S%C3%A9velin%2046%2C%201004%20Lausanne&amp;output=embed" data-title="Carte"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="plate"><span class="ch-flag" aria-hidden="true"></span>VD · 46 <small>SÉVELIN</small></div>
+  <p>Garage de Sévelin · Auto-occasion GLSD Sàrl · Avenue de Sévelin 46, 1004 Lausanne · <a href="tel:+41213238013">021 323 80 13</a></p>
+  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Illustrations originales, sans photos.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Original illustrations, no photos.</span></p>
+</footer>
+
+<!-- tell-tale symbols (generic, drawn for this page) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-engine" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" d="M6 17v8h3v-3h3l3 5h13l3-4h3v5h2V15h-2v4h-3l-3-4h-6v-3h4V9H18v3h4v3h-7l-3 2H9v-2z"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="12" width="30" height="20" rx="2"/><path d="M10 12V8h5v4M25 12V8h5v4M10 22h6M13 19v6M24 22h6"/></g></symbol>
+  <symbol id="i-oil" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M5 18h6l3-3h5l2 3 13-5-8 13H9z"/><path d="M14 15v-3h5"/></g><path fill="currentColor" d="M35 22c0 2-1 3-2 3s-2-1-2-3l2-4z"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="20" cy="20" r="10"/><path d="M8 11a14 14 0 0 0 0 18M32 11a14 14 0 0 1 0 18"/></g><path fill="currentColor" d="M18.6 13h2.8l-.4 9h-2zM18.5 24.5h3v3h-3z"/></symbol>
+  <symbol id="i-tyre" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.6"><path d="M10 9c-4 7-4 15 0 22h20c4-7 4-15 0-22"/><path d="M8 34h4M16 34h3M23 34h3M30 34h3"/></g><path fill="currentColor" d="M18.6 13h2.8l-.4 9h-2zM18.5 24h3v3h-3z"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6v18"/><circle cx="20" cy="27" r="4"/><path d="M20 11h5M20 16h5M5 33c3-2 5 2 8 0s5 2 8 0 5 2 8 0 5 2 7 0"/></g></symbol>
+</svg>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var en=function(){return document.body.classList.contains('en')};
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function pt(cx,cy,r,deg){var a=(deg-90)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  function arc(cx,cy,r,a0,a1){var p0=pt(cx,cy,r,a0),p1=pt(cx,cy,r,a1);return 'M'+p0[0]+' '+p0[1]+' A'+r+' '+r+' 0 '+((a1-a0)>180?1:0)+' 1 '+p1[0]+' '+p1[1]}
+
+  /* --- hours (local.ch + search.ch) --- */
+  var H={0:[],1:[[8.5,18.5]],2:[[8.5,18.5]],3:[[8.5,18.5]],4:[[8.5,18.5]],5:[[8.5,18.5]],6:[[9,12]]};
+  function now(){
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var o={};f.forEach(function(p){o[p.type]=p.value});
+    var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];var h=parseInt(o.hour,10)%24,m=parseInt(o.minute,10);
+    return {d:d,t:h+m/60,txt:(h<10?'0':'')+h+':'+o.minute};
+  }
+  function fmt(x){var h=Math.floor(x),m=Math.round((x-h)*60);return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+  function state(){
+    var n=now(),slots=H[n.d];
+    for(var i=0;i<slots.length;i++){if(n.t>=slots[i][0]&&n.t<slots[i][1])return {open:true,until:slots[i][1],n:n}}
+    for(var k=0;k<8;k++){var dd=(n.d+k)%7;var s=H[dd];for(var j=0;j<s.length;j++){if(k>0||s[j][0]>n.t)return {open:false,day:dd,at:s[j][0],k:k,n:n}}}
+    return {open:false,n:n};
+  }
+  var DFR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],DEN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  /* --- build gauges --- */
+  var sT=$('#speedTicks'),hT=$('#hourTicks'),hB=$('#hourBands');
+  var gears=['1','2','3','4','5','R'];
+  for(var i=0;i<=30;i++){var a=-120+i*8,big=i%6===0;var p0=pt(140,150,118,a),p1=pt(140,150,big?100:110,a);sT.appendChild(el('line',{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],stroke:big?'#EDEAE2':'#59636B','stroke-width':big?3:1.5}));if(big){var q=pt(140,150,84,a);var t=el('text',{x:q[0],y:q[1]+6,'text-anchor':'middle',fill:gears[i/6]==='R'?'#E5383B':'#EDEAE2','font-family':'Michroma','font-size':17});t.textContent=gears[i/6];sT.appendChild(t)}}
+  for(var h=0;h<=24;h++){var ah=-120+h*10,bg=h%6===0;var r0=pt(500,150,118,ah),r1=pt(500,150,bg?100:110,ah);hT.appendChild(el('line',{x1:r0[0],y1:r0[1],x2:r1[0],y2:r1[1],stroke:bg?'#EDEAE2':'#59636B','stroke-width':bg?3:1.5}));if(bg){var qq=pt(500,150,84,ah);var tt=el('text',{x:qq[0],y:qq[1]+6,'text-anchor':'middle',fill:'#EDEAE2','font-family':'Michroma','font-size':15});tt.textContent=h;hT.appendChild(tt)}}
+
+  function paintHours(){
+    var st=state(),n=st.n;
+    hB.innerHTML='';
+    (H[n.d]||[]).forEach(function(s){hB.appendChild(el('path',{d:arc(500,150,122,-120+s[0]*10,-120+s[1]*10),stroke:'#FF9F1C','stroke-width':8,fill:'none','stroke-linecap':'butt',opacity:.9}))});
+    $('#hourNeedle').style.transform='rotate('+(-120+n.t*10)+'deg)';
+    $('#clockTxt').textContent=n.txt;
+    $('#hourLabel').textContent=en()?'HOURS':'HEURES';
+    var lst=$('#lcdSt'),sub=$('#lcdSub'),s=$('#status'),stx=$('#statusTxt');
+    var line,short;
+    if(st.open){short=en()?'OPEN':'OUVERT';line=(en()?'Open now · until ':'Ouvert maintenant · jusqu’à ')+fmt(st.until);sub.textContent=(en()?'until ':'jusqu’à ')+fmt(st.until)}
+    else{
+      short=en()?'CLOSED':'FERMÉ';
+      var when=st.k===0?(en()?'today':'aujourd’hui'):st.k===1?(en()?'tomorrow':'demain'):(en()?DEN[st.day]:DFR[st.day]);
+      line=(en()?'Closed · opens ':'Fermé · ouvre ')+when+(en()?' at ':' à ')+fmt(st.at);
+      sub.textContent=when+' '+fmt(st.at);
+    }
+    lst.textContent=short;lst.classList.toggle('closed',!st.open);
+    s.classList.toggle('closed',!st.open);stx.textContent=line;
+    $$('.day').forEach(function(d){d.classList.toggle('today',+d.dataset.d===n.d)});
+  }
+  paintHours();setInterval(paintHours,30000);
+
+  /* --- tell-tale picker & note --- */
+  var L={engine:['témoin moteur','engine light'],battery:['témoin batterie','battery light'],oil:['témoin d’huile','oil light'],brake:['témoin de freins','brake light'],tyre:['témoin pression des pneus','tyre pressure light'],temp:['témoin de température','temperature light']};
+  var S={noise:['un bruit inhabituel','a strange noise'],vib:['des vibrations','vibrations'],start:['la voiture ne démarre pas','the car won’t start'],service:['un service / entretien','a service'],buy:['l’achat d’une voiture d’occasion','buying a used car']};
+  var picked={l:[],s:[]};
+  function list(a){if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+(en()?' and ':' et ')+a[a.length-1]}
+  function note(){
+    var e=en()?1:0,car=$('#car').value.trim();
+    var ls=picked.l.map(function(k){return L[k][e]}),ss=picked.s.map(function(k){return S[k][e]});
+    var t;
+    if(!ls.length&&!ss.length){t=e?'Tap a warning light or a symptom above — your note appears here.':'Touchez un voyant ou un symptôme ci-dessus — votre note s’affiche ici.';}
+    else{
+      t=e?'Hello, I’m calling about my car'+(car?' ('+car+')':'')+'.':'Bonjour, je vous appelle pour ma voiture'+(car?' ('+car+')':'')+'.';
+      if(ls.length)t+=e?' On the dashboard: '+list(ls)+'.':' Au tableau de bord : '+list(ls)+'.';
+      if(ss.length)t+=e?' Also: '+list(ss)+'.':' Aussi : '+list(ss)+'.';
+      t+=e?' When could I come by?':' Quand puis-je passer ?';
+    }
+    $('#noteOut').textContent=t;
+  }
+  function lights(keys){$$('.tell').forEach(function(t){t.classList.toggle('on',keys.indexOf(t.dataset.l)>-1)})}
+  var curSec=null;
+  function syncLights(){if(!curSec)return;var d=curSec.dataset.lights;lights(d==='pick'?picked.l:(d?d.split(','):[]))}
+  $$('.tt').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.l,i=picked.l.indexOf(k);if(i>-1)picked.l.splice(i,1);else picked.l.push(k);b.setAttribute('aria-pressed',i>-1?'false':'true');lights(picked.l);note()})});
+  $$('.chip').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.s,i=picked.s.indexOf(k);if(i>-1)picked.s.splice(i,1);else picked.s.push(k);b.setAttribute('aria-pressed',i>-1?'false':'true');note()})});
+  $('#car').addEventListener('input',note);
+  $('#copyNote').addEventListener('click',function(){var b=this,t=$('#noteOut').textContent;var done=function(){var o=b.innerHTML;b.textContent=en()?'Copied ✓':'Copié ✓';setTimeout(function(){b.innerHTML=o},1600)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}});
+  note();
+
+  /* --- chapters: gear gate, needle, LCD --- */
+  var secs=$$('.ch'),gate=$('#gate'),knob=$('#knob');
+  function setGear(sec){
+    if(sec===curSec)return;curSec=sec;
+    $$('.gate a').forEach(function(a){a.classList.toggle('cur',a.dataset.g===sec.id);if(a.dataset.g===sec.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+    $('#lcdCh').textContent=en()?sec.dataset.labelEn:sec.dataset.labelFr;
+    $('#knobG').textContent=sec.dataset.ch;
+    syncLights();
+  }
+  function onScroll(){
+    var mid=window.innerHeight*0.45,cur=secs[0];
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<mid)cur=s});
+    setGear(cur);
+    var max=document.documentElement.scrollHeight-window.innerHeight;var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    $('#speedNeedle').style.transform='rotate('+(-120+p*240)+'deg)';
+  }
+  var ticking=false;window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;onScroll()})}},{passive:true});
+  window.addEventListener('resize',onScroll);onScroll();
+  knob.addEventListener('click',function(){var o=gate.classList.toggle('open');knob.setAttribute('aria-expanded',o?'true':'false')});
+  $$('.gate a').forEach(function(a){a.addEventListener('click',function(){gate.classList.remove('open');knob.setAttribute('aria-expanded','false')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gate.classList.contains('open')){gate.classList.remove('open');knob.setAttribute('aria-expanded','false');knob.focus()}});
+
+  /* --- language --- */
+  $('#lang').addEventListener('click',function(){
+    var on=document.body.classList.toggle('en');this.setAttribute('aria-pressed',on?'true':'false');
+    document.documentElement.lang=on?'en':'fr';
+    if(curSec)$('#lcdCh').textContent=on?curSec.dataset.labelEn:curSec.dataset.labelFr;
+    paintHours();note();
+  });
+})();
+</script>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+</body>
+</html>
