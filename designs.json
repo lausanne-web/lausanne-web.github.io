@@ -156,6 +156,22 @@
         "magicui typing-animation (date-imprint stamp)"
       ],
       "order_button": "WhatsApp appointment picker (service chips + detail + when)"
+    },
+    {
+      "slug": "la-cour-interieure",
+      "date": "2026-12-01",
+      "archetype": "neighbourhood-map",
+      "nav": "cartographic legend key (fixed bottom-right desktop) / compass button opening a legend sheet (mobile); numbered map pins",
+      "hero": "full-bleed illustrated SVG plan of the hidden courtyard (two doors n°8, mats, reformer, mural) with ripple pins + map title cartouche bottom-left",
+      "palette_family": "stucco/ink green/terracotta",
+      "display_font": "Unbounded",
+      "body_font": "Nunito",
+      "signature": "drag the reformer carriage along its rail (springs stretch) to pick a weekly class, builds the WhatsApp booking; bonus: ring the right bell of the two n°8 doors",
+      "effects": [
+        "magicui ripple",
+        "magicui morphing-text"
+      ],
+      "order_button": "WhatsApp class picker (reformer carriage) + initiation request"
     }
   ]
 }

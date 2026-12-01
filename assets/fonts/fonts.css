@@ -31,3 +31,5 @@
 @font-face{font-family:'Syne';font-style:normal;font-display:swap;font-weight:400 800;src:url('/assets/fonts/syne-latin-wght-normal.woff2') format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-display:swap;font-weight:400 900;src:url('/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2')}
 @font-face{font-family:'Reenie Beanie';font-style:normal;font-display:swap;font-weight:400;src:url('/assets/fonts/reenie-beanie-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url('/assets/fonts/unbounded-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:200 1000;src:url('/assets/fonts/nunito-latin-wght-normal.woff2') format('woff2')}
