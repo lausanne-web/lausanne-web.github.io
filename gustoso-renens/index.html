@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gustoso — pizzeria napolitaine, Renens (maquette)</title>
+<meta name="description" content="Maquette de site pour Gustoso, pizzeria napolitaine à emporter, chemin des Côtes 3 à Renens : la carte, les horaires et une commande à préparer sur WhatsApp.">
+<meta name="theme-color" content="#1A1220">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --night:#1A1220;--plum:#2A1F30;--plum2:#352841;--line:#4A3A55;
+  --tomato:#E8442E;--yolk:#F6C445;--burrata:#FFF4E2;--basil:#48B26E;--crust:#E3A857;
+  --text:#F6EEE6;--muted:#C2B3C8;--ink:#2A1F30;--ink-muted:#6C5C72;
+  --display:'Bagel Fat One','Outfit',system-ui,sans-serif;--body:'Outfit',system-ui,sans-serif;
+  --r:22px;--rail:88px;--sheet:392px;
+  --heat:0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3,h4{margin:0;font-weight:400}
+p{margin:0}
+
+/* banner */
+.banner{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 16px;background:var(--yolk);color:var(--ink);font-size:13.5px;font-weight:600;text-align:center;line-height:1.3}
+.banner svg{flex:none}
+
+/* shell */
+.shell{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+.feed{min-width:0;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+.rail{display:none}
+
+/* mobile app bar */
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;margin:0 -16px;padding:10px 16px;background:rgba(26,18,32,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.appbar .mark{width:36px;height:36px;border-radius:12px;background:var(--tomato);display:grid;place-items:center;font:400 22px/1 var(--display);color:var(--burrata);flex:none}
+.appbar .name{font:400 21px/1 var(--display);letter-spacing:.01em}
+.appbar .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13.5px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.pill.open i{background:var(--basil);box-shadow:0 0 0 4px rgba(72,178,110,.22)}
+.pill.closed i{background:var(--tomato)}
+.lang{border:1px solid rgba(255,255,255,.22);background:transparent;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;min-height:36px}
+.lang b{color:var(--yolk)}
+.appbar .pill{display:none}
+@media (min-width:420px){.appbar .pill{display:inline-flex}}
+
+/* section heads (app screen titles) */
+.screen{padding-top:34px}
+.screen-h{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.screen-h h2{font:400 clamp(30px,6vw,40px)/1 var(--display);letter-spacing:.005em}
+.screen-h small{color:var(--muted);font-size:14px;text-align:right}
+
+/* HOME */
+.home{padding-top:16px}
+.home-card{position:relative;border-radius:30px;overflow:hidden;background:
+  radial-gradient(120% 80% at 85% 10%,rgba(246,196,69,.20),transparent 55%),
+  radial-gradient(90% 70% at 10% 100%,rgba(232,68,46,.30),transparent 60%),var(--plum);
+  padding:22px 20px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:1px solid rgba(255,255,255,.07)}
+.greet{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.greet b{color:var(--text);font-weight:700}
+.home h1{font:400 clamp(58px,15vw,104px)/.9 var(--display);color:var(--burrata);letter-spacing:-.01em;margin-top:6px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.home h1 em{font-style:normal;color:var(--tomato)}
+.lead{font-size:18px;max-width:34ch;color:#EDE2EE}
+.orbit-wrap{--w:min(300px,78vw);--R:calc(var(--w)*.427);position:relative;width:var(--w);aspect-ratio:1;margin:8px auto 4px;justify-self:center}
+.orbit-wrap .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.orbit-wrap .hero-pz{position:absolute;left:50%;top:50%;width:58%;height:58%;transform:translate(-50%,-50%) rotate(-12deg);filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));transition:transform .2s}
+.orbits{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:50%;width:0;height:0}
+.orb{--size:46px;position:absolute;left:calc(var(--size)/-2);top:calc(var(--size)/-2);width:var(--size);height:var(--size);border-radius:50%;background:var(--burrata);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.35);
+  transform:rotate(calc(var(--angle)*1deg)) translateY(var(--R)) rotate(calc(var(--angle)*-1deg))}
+.orb svg{width:30px;height:30px}
+/* Effect adapted from Magic UI (MIT) — orbiting-circles — see /assets/vendor/LICENSE-magicui.txt */
+@keyframes orbit{0%{transform:rotate(calc(var(--angle)*1deg)) translateY(var(--R)) rotate(calc(var(--angle)*-1deg))}
+100%{transform:rotate(calc(var(--angle)*1deg + 360deg)) translateY(var(--R)) rotate(calc(var(--angle)*-1deg - 360deg))}}
+.orb{animation:orbit 38s linear infinite}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 20px;border-radius:16px;font-weight:700;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;isolation:isolate}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--basil);color:#0E2416}
+.btn-call{background:rgba(255,255,255,.1);color:var(--text);border:1px solid rgba(255,255,255,.18)}
+.btn-wa:hover{filter:brightness(1.07)} .btn-call:hover{background:rgba(255,255,255,.16)}
+/* Effect adapted from Magic UI (MIT) — shine-border — see /assets/vendor/LICENSE-magicui.txt */
+.shine{position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:1;
+  background-image:radial-gradient(transparent,transparent,#FFF4E2,#F6C445,transparent,transparent);background-size:300% 300%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);
+  animation:shine 7s linear infinite}
+@keyframes shine{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.chips li{padding:7px 12px;border-radius:999px;background:rgba(255,244,226,.09);border:1px solid rgba(255,244,226,.14);font-size:14px;line-height:1.25}
+.chips li b{color:var(--yolk)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.qa a{display:grid;gap:6px;justify-items:center;text-align:center;padding:14px 8px;border-radius:20px;background:var(--plum);border:1px solid rgba(255,255,255,.07);text-decoration:none;font-size:14px;font-weight:600}
+.qa a span.ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(246,196,69,.14)}
+.qa svg{width:22px;height:22px}
+
+/* CARTE */
+.catbar{position:sticky;top:57px;z-index:20;margin:0 -16px 6px;padding:10px 16px;background:linear-gradient(var(--night) 70%,rgba(26,18,32,0));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.catbar a{flex:none;padding:9px 15px;border-radius:999px;background:var(--plum);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.catbar a.on{background:var(--burrata);color:var(--ink);border-color:var(--burrata)}
+.cat{padding-top:10px}
+.cat-h{font:400 22px/1.1 var(--display);color:var(--yolk);margin:12px 0 10px}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 12px 12px 10px;border-radius:var(--r);background:var(--burrata);color:var(--ink)}
+.item-art{width:84px;height:84px;display:grid;place-items:center}
+.item-art .pz{width:84px;height:84px;filter:drop-shadow(0 6px 8px rgba(42,31,48,.25))}
+.item h4{font-weight:700;font-size:17px;line-height:1.2}
+.item p{font-size:14.5px;line-height:1.4;color:var(--ink-muted);margin-top:3px}
+.add{position:relative;width:46px;height:46px;border-radius:15px;border:0;background:var(--tomato);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.add:active{transform:scale(.92)}
+.add .badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--night);color:var(--yolk);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.add .badge[hidden]{display:none}
+.note{font-size:14px;color:var(--muted);margin-top:14px;padding:12px 14px;border-radius:16px;border:1px dashed var(--line)}
+html:not(.js) .add{display:none}
+
+/* AVIS */
+.score{display:flex;align-items:center;gap:16px;padding:18px;border-radius:var(--r);background:var(--plum);border:1px solid rgba(255,255,255,.07)}
+.score .big{font:400 56px/1 var(--display);color:var(--yolk)}
+.stars{color:var(--yolk);letter-spacing:2px;font-size:18px}
+.score p{font-size:14.5px;color:var(--muted)}
+.notifs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.notif{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:20px;background:rgba(255,244,226,.06);border:1px solid rgba(255,244,226,.1)}
+.notif .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tomato)}
+.notif .ic svg{width:24px;height:24px}
+.notif h3{font-weight:700;font-size:16.5px;line-height:1.25}
+.notif p{font-size:15px;color:#E4D7E6;margin-top:2px}
+.notif small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+
+/* INFOS */
+.infos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.card{border-radius:var(--r);background:var(--plum);border:1px solid rgba(255,255,255,.07);padding:18px}
+.card h3{font-weight:700;font-size:17px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:12px;font-size:15.5px}
+.hours li span:last-child{text-align:right}
+.hours li.today{background:var(--burrata);color:var(--ink);font-weight:700}
+.hours li.off span:last-child{color:var(--muted)}
+.hours li.today.off span:last-child{color:var(--ink-muted)}
+.small{font-size:13.5px;color:var(--muted);margin-top:10px}
+.addr{font-size:18px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.mapbox{height:280px;border-radius:18px;overflow:hidden;margin-top:12px;background:var(--plum2)}
+.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}
+
+footer{margin-top:40px;padding:22px 0 10px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:14px;display:grid;gap:6px}
+footer .f-name{font:400 26px/1 var(--display);color:var(--burrata)}
+
+/* ORDER SHEET */
+.sheet{background:var(--burrata);color:var(--ink);display:flex;flex-direction:column}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
+.sheet-head .oven{width:58px;height:50px;flex:none}
+.sheet-head h2{font:400 26px/1 var(--display)}
+.sheet-head p{font-size:13.5px;color:var(--ink-muted)}
+.sheet-head .x{margin-left:auto;width:44px;height:44px;border-radius:14px;border:0;background:rgba(42,31,48,.08);font-size:22px;cursor:pointer;display:none}
+.sheet-body{flex:1;min-height:0;padding:0 18px 18px;overflow:auto;display:grid;gap:14px;align-content:start}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:14px;background:#fff;border:1px solid #EADCC6;font-weight:600;font-size:15px}
+.step{display:flex;align-items:center;gap:2px;background:var(--burrata);border-radius:12px}
+.step button{width:36px;height:36px;border:0;border-radius:10px;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+.step button:hover{background:#F1E1C5}
+.step output{min-width:22px;text-align:center;font-weight:700}
+.empty{padding:16px;border-radius:16px;border:2px dashed #E3CFAE;color:var(--ink-muted);font-size:15px;text-align:center}
+.field{display:grid;gap:6px}
+.field>span,.field legend{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#F1E1C5;border-radius:14px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg label>span{display:block;text-align:center;padding:9px 6px;border-radius:11px;font-weight:600;font-size:14.5px;cursor:pointer;line-height:1.2}
+.seg input:checked+span{background:#fff;box-shadow:0 2px 6px rgba(42,31,48,.15)}
+.seg input:focus-visible+span{outline:3px solid var(--tomato)}
+.in{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #E3CFAE;background:#fff;color:var(--ink);font-size:16px}
+.preview{white-space:pre-wrap;font-size:13.5px;line-height:1.45;padding:12px;border-radius:14px;background:#F6E8D0;color:#4A3A55;max-height:150px;overflow:auto}
+.sheet .btn-wa{width:100%;min-height:54px;font-size:17px}
+.sheet .fine{font-size:13px;color:var(--ink-muted);text-align:center}
+.sheet .call{color:var(--ink);font-weight:700}
+html:not(.js) .sheet .needs-js{display:none}
+
+/* TAB BAR (mobile) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(42,31,48,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.08)}
+.tab{display:grid;justify-items:center;gap:3px;padding:6px 2px;text-decoration:none;font-size:11.5px;font-weight:600;color:var(--muted);background:none;border:0;cursor:pointer;min-height:48px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--burrata)}
+.tab.on svg{color:var(--yolk)}
+.oven-btn{position:relative;justify-self:center;width:72px;height:64px;margin-top:-26px;border-radius:24px;border:3px solid var(--night);background:var(--burrata);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);text-decoration:none;color:var(--ink)}
+.oven-btn .oven{width:52px;height:46px}
+.oven-btn .count{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--tomato);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.oven-btn .count[hidden]{display:none}
+.oven .fire{opacity:calc(.25 + var(--heat)*.75);transform-origin:32px 50px;transform:scale(calc(.7 + var(--heat)*.45));transition:opacity .4s,transform .4s}
+.oven-glow{filter:drop-shadow(0 0 calc(var(--heat)*14px) rgba(246,150,40,calc(var(--heat)*.9)))}
+.oven-btn.bump{animation:bump .45s}
+@keyframes bump{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+
+/* flying peel */
+.fly{position:fixed;left:0;top:0;z-index:80;pointer-events:none;width:120px;height:50px}
+.fly .peel{position:absolute;inset:0}
+.fly .pz{position:absolute;left:8px;top:-6px;width:58px;height:58px}
+
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(10,6,14,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+body.sheet-open .scrim{opacity:1;pointer-events:auto}
+
+/* JS sheet behaviour on small screens */
+html.js .sheet{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:88vh;border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+html.js .sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#E3CFAE;margin:10px auto 0}
+html.js body.sheet-open .sheet{transform:none}
+html.js .sheet-head .x{display:grid;place-items:center}
+html:not(.js) .sheet{margin:30px 0 0;border-radius:26px}
+html:not(.js) .tabbar{display:none}
+
+@media (min-width:700px){
+  .feed{padding:0 28px 60px}
+  .shell{grid-template-columns:var(--rail) minmax(0,1fr)}
+  .tabbar{display:none}
+  .appbar{display:none}
+  html{scroll-padding-top:16px}
+  .catbar{top:0;margin:0 -28px 6px;padding:12px 28px}
+  .rail{display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:0;height:100vh;padding:16px 0;background:var(--plum);border-right:1px solid rgba(255,255,255,.06);z-index:35}
+  .rail .mark{width:52px;height:52px;border-radius:17px;background:var(--tomato);display:grid;place-items:center;font:400 30px/1 var(--display);color:var(--burrata);text-decoration:none;margin-bottom:12px}
+  .rail .tab{width:72px;border-radius:16px;font-size:12px}
+  .rail .tab:hover{background:rgba(255,255,255,.06)}
+  .rail .tab.on{background:rgba(255,244,226,.1)}
+  .rail .oven-btn{margin:8px 0;border-color:var(--plum)}
+  .rail .lang{margin-top:14px;padding:6px 8px;font-size:12px}
+  .home-card{padding:32px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;column-gap:10px}
+  .home-card .txt{grid-column:1}
+  .home-card .orbit-wrap{grid-column:2;grid-row:1 / span 2;--w:min(250px,100%)}
+  .orb{--size:40px}
+  .orb svg{width:26px;height:26px}
+  .items{grid-template-columns:minmax(0,1fr)}
+  .infos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .infos .wide{grid-column:1 / -1}
+  html.js .sheet{left:auto;top:0;bottom:0;width:min(var(--sheet),92vw);max-height:none;border-radius:28px 0 0 28px;transform:translateX(105%)}
+  html.js .sheet::before{display:none}
+}
+@media (min-width:1100px){
+  .shell{grid-template-columns:var(--rail) minmax(0,1fr) var(--sheet)}
+  .feed{max-width:none}
+  .feed>*{max-width:820px;margin-left:auto;margin-right:auto}
+  .home-card{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .home-card .orbit-wrap{--w:280px}
+  .orb{--size:44px}
+  .btn{padding:12px 17px}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.js .sheet,html:not(.js) .sheet{position:sticky;top:0;height:100vh;width:auto;transform:none;border-radius:0;box-shadow:none;margin:0;max-height:none;z-index:10}
+  html.js .sheet-head .x{display:none}
+  .scrim{display:none}
+  .rail .oven-btn{cursor:default}
+}
+@media (min-width:1600px){
+  :root{--sheet:430px}
+  .feed>*{max-width:900px}
+  .orbit-wrap{--w:340px}
+}
+@media (max-width:699px){
+  html:not(.js) .sheet{grid-column:1/-1}
+}
+@media (max-width:380px){
+  .item{grid-template-columns:64px minmax(0,1fr) auto;gap:10px}
+  .item-art,.item-art .pz{width:64px;height:64px}
+  .orb{--size:40px}
+  .orb svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orb,.shine{animation:none}
+  .shine{display:none}
+  html.js .sheet{transition:none}
+  .oven-btn.bump{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="crustG" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#E3A857" stop-opacity="0"/><stop offset=".93" stop-color="#C98536" stop-opacity=".7"/><stop offset="1" stop-color="#9A5B25" stop-opacity=".9"/></radialGradient></defs></svg>
+<div class="banner" role="note">
+  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+  <span><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></span>
+</div>
+
+<div class="shell">
+  <nav class="rail" aria-label="Navigation">
+    <a class="mark" href="#accueil" aria-label="Gustoso — accueil">G</a>
+    <a class="tab" href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-fr>Accueil</span><span data-en>Home</span></a>
+    <a class="tab" href="#carte" data-tab="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c6-3 12-3 18 0L12 21z"/><circle cx="10" cy="9" r="1.3" fill="currentColor"/><circle cx="14" cy="12" r="1.3" fill="currentColor"/></svg><span data-fr>Carte</span><span data-en>Menu</span></a>
+    <a class="oven-btn oven-glow" href="#commande" data-open-sheet aria-label="Ma commande"><svg class="oven" viewBox="0 0 64 56" aria-hidden="true">
+<path d="M4 50V30C4 14 17 4 32 4s28 10 28 26v20z" fill="#B9532F"/>
+<path d="M4 50V30C4 14 17 4 32 4s28 10 28 26v20z" fill="none" stroke="#7E3219" stroke-width="2"/>
+<path d="M10 22h8M22 12h8M36 12h8M46 22h8M8 34h8M48 34h8" stroke="#8E3B1F" stroke-width="2" stroke-linecap="round"/>
+<path d="M18 50V38a14 12 0 0 1 28 0v12z" fill="#1A0E0A"/>
+<g class="fire"><path d="M24 50c-2-6 3-8 3-13 3 3 3 6 5 6 1-3 0-7 2-10 4 5 7 9 6 17z" fill="#F6C445"/><path d="M28 50c0-4 3-5 3-8 2 2 3 4 4 4 1-2 1-3 1-4 3 3 3 6 2 8z" fill="#E8442E"/></g>
+<rect x="2" y="49" width="60" height="5" rx="2" fill="#5A2614"/></svg><b class="count" hidden>0</b></a>
+    <a class="tab" href="#avis" data-tab="avis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-fr>Avis</span><span data-en>Reviews</span></a>
+    <a class="tab" href="#infos" data-tab="infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><span data-fr>Infos</span><span data-en>Info</span></a>
+    <button type="button" class="lang" aria-label="Switch to English / Passer en français"><b>FR</b> · EN</button>
+  </nav>
+
+  <main class="feed" id="top">
+    <header class="appbar">
+      <span class="mark" aria-hidden="true">G</span><span class="name">Gustoso</span><span class="sp"></span>
+      <span class="pill status"><i></i><span class="status-txt">Renens</span></span>
+      <button type="button" class="lang" aria-label="Switch to English / Passer en français"><b>FR</b> · EN</button>
+    </header>
+
+    <section class="home" id="accueil" aria-labelledby="h-home">
+      <div class="home-card">
+        <div class="txt">
+          <p class="greet"><b class="hello">Ciao&nbsp;!</b> <span class="pill status"><i></i><span class="status-txt"><span data-fr>Horaires dans Infos</span><span data-en>Hours under Info</span></span></span></p>
+          <h1 id="h-home">Gusto<em>so</em></h1>
+          <p class="lead"><span data-fr>Pizza napolitaine et panuozzo à emporter, chemin des Côtes à Renens.</span><span data-en>Neapolitan pizza and panuozzo to take away, chemin des Côtes in Renens.</span></p>
+        </div>
+        <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (orbiting-circles) -->
+        <div class="orbit-wrap">
+          <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,244,226,.16)" stroke-width="1.5" stroke-dasharray="4 7"/></svg>
+          <svg class="pz hero-pz" viewBox="0 0 100 100" role="img" aria-label="Illustration : pizza margherita napolitaine"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="29.9" cy="90.2" r="1.8" fill="#6B3A1E" opacity="0.38"/><circle cx="76.3" cy="86.5" r="1.3" fill="#6B3A1E" opacity="0.52"/><circle cx="23.8" cy="13.4" r="2.4" fill="#6B3A1E" opacity="0.40"/><circle cx="90.4" cy="69.8" r="1.5" fill="#6B3A1E" opacity="0.60"/><circle cx="6.1" cy="39.9" r="2.5" fill="#6B3A1E" opacity="0.58"/><circle cx="20.1" cy="83.6" r="1.8" fill="#6B3A1E" opacity="0.74"/><circle cx="92.0" cy="66.0" r="1.3" fill="#6B3A1E" opacity="0.69"/><circle cx="5.0" cy="47.9" r="1.6" fill="#6B3A1E" opacity="0.41"/><circle cx="93.8" cy="60.5" r="1.4" fill="#6B3A1E" opacity="0.47"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><circle cx="55.5" cy="37.6" r="7.9" fill="#FFFDF6"/><circle cx="53.5" cy="35.6" r="2.4" fill="#fff" opacity=".9"/><circle cx="38.7" cy="36.5" r="7.7" fill="#FFFDF6"/><circle cx="36.7" cy="34.5" r="2.4" fill="#fff" opacity=".9"/><circle cx="59.4" cy="53.9" r="7.4" fill="#FFFDF6"/><circle cx="57.4" cy="51.9" r="2.4" fill="#fff" opacity=".9"/><circle cx="42.1" cy="33.1" r="8.2" fill="#FFFDF6"/><circle cx="40.1" cy="31.1" r="2.4" fill="#fff" opacity=".9"/><path d="M45.3 35.9c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(207 45.3 35.9)" fill="#2F8A45"/><path d="M22.3 45.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(263 22.3 45.6)" fill="#2F8A45"/><path d="M43.0 78.9c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(43 43.0 78.9)" fill="#2F8A45"/><path d="M27.3 62.8c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(55 27.3 62.8)" fill="#2F8A45"/><ellipse cx="42" cy="40" rx="12" ry="5" fill="#FFE27A" opacity=".18" transform="rotate(-25 42 40)"/></svg>
+          <ul class="orbits" aria-hidden="true"><li class="orb" style="--angle:0" title="San Marzano"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="13" fill="#E8442E"/><path d="M20 9l3 4 5-1-3 4M20 9l-3 4-5-1 3 4" fill="#2F8A45"/><circle cx="15" cy="18" r="3" fill="#FF8A73"/></svg></li><li class="orb" style="--angle:60" title="Basilic"><svg viewBox="0 0 40 40"><path d="M8 26C10 12 26 8 33 10c-2 13-16 20-25 16z" fill="#48B26E"/><path d="M9 26C16 20 24 15 31 11" stroke="#1F6B35" stroke-width="1.6" fill="none"/></svg></li><li class="orb" style="--angle:120" title="Fior di latte"><svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="13" fill="#FFF8EC"/><circle cx="15" cy="16" r="3.2" fill="#fff"/><path d="M10 25q10 6 20 0" stroke="#E7D9BD" stroke-width="1.6" fill="none"/></svg></li><li class="orb" style="--angle:180" title="Huile d'olive"><svg viewBox="0 0 40 40"><path d="M20 6c6 9 11 14 11 20a11 11 0 0 1-22 0c0-6 5-11 11-20z" fill="#C9B227"/><path d="M15 26a5 5 0 0 0 5 5" stroke="#F2E98B" stroke-width="2" fill="none" stroke-linecap="round"/></svg></li><li class="orb" style="--angle:240" title="Four"><svg viewBox="0 0 40 40"><path d="M20 5c2 8 11 11 11 21a11 11 0 0 1-22 0c0-6 4-8 5-13 2 4 4 4 5 3-1-4 0-8 1-11z" fill="#F6C445"/><path d="M20 20c1 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 1z" fill="#E8442E"/></svg></li><li class="orb" style="--angle:300" title="Pâte"><svg viewBox="0 0 40 40"><path d="M20 34V12" stroke="#E3A857" stroke-width="2"/><ellipse cx="24" cy="14" rx="4" ry="2.4" transform="rotate(35 24 14)" fill="#F2C46B"/><ellipse cx="16" cy="18" rx="4" ry="2.4" transform="rotate(-35 16 18)" fill="#F2C46B"/><ellipse cx="24" cy="22" rx="4" ry="2.4" transform="rotate(35 24 22)" fill="#F2C46B"/><ellipse cx="16" cy="26" rx="4" ry="2.4" transform="rotate(-35 16 26)" fill="#F2C46B"/><ellipse cx="24" cy="30" rx="4" ry="2.4" transform="rotate(35 24 30)" fill="#F2C46B"/></svg></li></ul>
+        </div>
+        <div class="txt">
+          <div class="cta-row">
+            <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (shine-border) -->
+            <a class="btn btn-wa" href="#commande" data-open-sheet><span class="shine" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg><span data-fr>Commander sur WhatsApp</span><span data-en>Order on WhatsApp</span></a>
+            <a class="btn btn-call" href="tel:+41779833223"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></svg><span data-fr>Appeler</span><span data-en>Call</span></a>
+          </div>
+          <ul class="chips">
+            <li><b>5,0&nbsp;★</b> <span data-fr>· 55 avis Google (au 2 déc. 2026)</span><span data-en>· 55 Google reviews (as of 2 Dec 2026)</span></li>
+            <li><span data-fr>À emporter</span><span data-en>Takeaway</span></li>
+            <li><span data-fr>Livraison&nbsp;: à confirmer</span><span data-en>Delivery: to be confirmed</span></li>
+            <li><span data-fr>Viande halal (d'après les avis — à confirmer)</span><span data-en>Halal meat (per reviews — to be confirmed)</span></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="qa" aria-label="Accès rapide">
+        <a href="#carte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F6C445" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c6-3 12-3 18 0L12 21z"/><circle cx="10" cy="9" r="1.3" fill="#F6C445"/><circle cx="14" cy="12" r="1.3" fill="#F6C445"/></svg></span><span data-fr>La carte</span><span data-en>The menu</span></a>
+        <a href="#infos"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F6C445" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-fr>Horaires</span><span data-en>Hours</span></a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chemin%20des%20C%C3%B4tes%203%2C%201020%20Renens" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F6C445" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+      </nav>
+    </section>
+
+    <section class="screen" id="carte" aria-labelledby="h-carte">
+      <div class="screen-h"><h2 id="h-carte"><span data-fr>La carte</span><span data-en>The menu</span></h2><small><span data-fr>Touchez + pour enfourner</span><span data-en>Tap + to put it in the oven</span></small></div>
+      <nav class="catbar" aria-label="Catégories">
+        <a href="#cat-classiques" data-cat="classiques"><span data-fr>Classiques</span><span data-en>Classics</span></a>
+        <a href="#cat-creations" data-cat="creations"><span data-fr>Créations 2.0</span><span data-en>2.0 creations</span></a>
+        <a href="#cat-panuozzo" data-cat="panuozzo">Panuozzo</a>
+        <a href="#cat-desserts" data-cat="desserts">Desserts</a>
+      </nav>
+<div class="cat" id="cat-classiques">
+  <h3 class="cat-h"><span data-fr>Classiques</span><span data-en>Classics</span></h3>
+  <ul class="items"><li class="item" data-key="marinara" data-name="Pizza Marinara">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="35.3" cy="92.5" r="2.0" fill="#6B3A1E" opacity="0.51"/><circle cx="58.4" cy="94.2" r="2.1" fill="#6B3A1E" opacity="0.71"/><circle cx="66.6" cy="8.2" r="2.3" fill="#6B3A1E" opacity="0.41"/><circle cx="15.3" cy="21.4" r="1.3" fill="#6B3A1E" opacity="0.54"/><circle cx="94.9" cy="53.3" r="1.4" fill="#6B3A1E" opacity="0.43"/><circle cx="54.9" cy="94.7" r="1.7" fill="#6B3A1E" opacity="0.75"/><circle cx="26.2" cy="88.2" r="1.6" fill="#6B3A1E" opacity="0.57"/><circle cx="39.5" cy="6.2" r="2.6" fill="#6B3A1E" opacity="0.58"/><circle cx="30.8" cy="90.7" r="1.6" fill="#6B3A1E" opacity="0.48"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><ellipse cx="78.2" cy="45.8" rx="1.8" ry="1.1" transform="rotate(71 78.2 45.8)" fill="#FBF3DC"/><ellipse cx="36.4" cy="56.3" rx="1.8" ry="1.1" transform="rotate(105 36.4 56.3)" fill="#FBF3DC"/><ellipse cx="56.1" cy="78.7" rx="1.8" ry="1.1" transform="rotate(23 56.1 78.7)" fill="#FBF3DC"/><ellipse cx="55.5" cy="43.8" rx="1.8" ry="1.1" transform="rotate(129 55.5 43.8)" fill="#FBF3DC"/><ellipse cx="23.0" cy="49.6" rx="1.8" ry="1.1" transform="rotate(214 23.0 49.6)" fill="#FBF3DC"/><ellipse cx="73.4" cy="52.2" rx="1.8" ry="1.1" transform="rotate(18 73.4 52.2)" fill="#FBF3DC"/><circle cx="21.9" cy="53.6" r=".6" fill="#3E6B2B"/><circle cx="61.5" cy="72.9" r=".6" fill="#3E6B2B"/><circle cx="54.9" cy="55.3" r=".6" fill="#3E6B2B"/><circle cx="40.1" cy="52.6" r=".6" fill="#3E6B2B"/><circle cx="54.5" cy="60.5" r=".6" fill="#3E6B2B"/><circle cx="62.7" cy="77.8" r=".6" fill="#3E6B2B"/><circle cx="55.9" cy="75.2" r=".6" fill="#3E6B2B"/><circle cx="77.9" cy="33.3" r=".6" fill="#3E6B2B"/><circle cx="20.8" cy="36.3" r=".6" fill="#3E6B2B"/><circle cx="45.4" cy="60.0" r=".6" fill="#3E6B2B"/><circle cx="80.9" cy="40.1" r=".6" fill="#3E6B2B"/><circle cx="60.6" cy="37.8" r=".6" fill="#3E6B2B"/><circle cx="74.6" cy="38.1" r=".6" fill="#3E6B2B"/><circle cx="79.9" cy="55.6" r=".6" fill="#3E6B2B"/><circle cx="77.8" cy="64.3" r=".6" fill="#3E6B2B"/><circle cx="68.0" cy="46.4" r=".6" fill="#3E6B2B"/><circle cx="23.6" cy="71.3" r=".6" fill="#3E6B2B"/><circle cx="75.6" cy="64.6" r=".6" fill="#3E6B2B"/><ellipse cx="42" cy="40" rx="12" ry="5" fill="#FFE27A" opacity=".18" transform="rotate(-25 42 40)"/></svg></div>
+  <div class="item-txt"><h4>Pizza Marinara</h4><p><span data-fr>Tomate San Marzano, ail, origan, huile d&#x27;olive extra vierge.</span><span data-en>San Marzano tomato, garlic, oregano, extra-virgin olive oil.</span></p></div>
+  <button type="button" class="add" data-add="marinara" aria-label="Ajouter Pizza Marinara à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="margherita" data-name="Pizza Margherita">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="94.3" cy="42.3" r="2.5" fill="#6B3A1E" opacity="0.55"/><circle cx="5.2" cy="45.9" r="2.3" fill="#6B3A1E" opacity="0.66"/><circle cx="82.1" cy="81.6" r="1.8" fill="#6B3A1E" opacity="0.74"/><circle cx="78.1" cy="85.1" r="2.1" fill="#6B3A1E" opacity="0.42"/><circle cx="73.3" cy="11.5" r="1.6" fill="#6B3A1E" opacity="0.60"/><circle cx="53.6" cy="94.9" r="2.5" fill="#6B3A1E" opacity="0.66"/><circle cx="56.8" cy="94.5" r="2.5" fill="#6B3A1E" opacity="0.51"/><circle cx="11.6" cy="26.6" r="1.7" fill="#6B3A1E" opacity="0.46"/><circle cx="78.3" cy="85.0" r="2.5" fill="#6B3A1E" opacity="0.75"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><ellipse cx="72.9" cy="29.1" rx="6.0" ry="4.9" transform="rotate(293 72.9 29.1)" fill="#FFF8EC"/><ellipse cx="48.7" cy="74.9" rx="4.6" ry="4.2" transform="rotate(293 48.7 74.9)" fill="#FFF8EC"/><ellipse cx="53.9" cy="74.5" rx="5.7" ry="4.1" transform="rotate(18 53.9 74.5)" fill="#FFF8EC"/><ellipse cx="29.1" cy="37.0" rx="4.9" ry="4.6" transform="rotate(63 29.1 37.0)" fill="#FFF8EC"/><ellipse cx="22.3" cy="62.7" rx="5.7" ry="4.2" transform="rotate(27 22.3 62.7)" fill="#FFF8EC"/><ellipse cx="61.2" cy="63.4" rx="5.8" ry="3.8" transform="rotate(19 61.2 63.4)" fill="#FFF8EC"/><ellipse cx="62.3" cy="47.4" rx="5.9" ry="4.3" transform="rotate(310 62.3 47.4)" fill="#FFF8EC"/><path d="M27.3 43.4c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(80 27.3 43.4)" fill="#2F8A45"/><path d="M54.6 22.4c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(124 54.6 22.4)" fill="#2F8A45"/><path d="M53.8 26.4c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(35 53.8 26.4)" fill="#2F8A45"/><path d="M47.1 52.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(185 47.1 52.5)" fill="#2F8A45"/><ellipse cx="42" cy="40" rx="12" ry="5" fill="#FFE27A" opacity=".18" transform="rotate(-25 42 40)"/></svg></div>
+  <div class="item-txt"><h4>Pizza Margherita</h4><p><span data-fr>Tomate San Marzano, fior di latte, basilic, huile d&#x27;olive extra vierge.</span><span data-en>San Marzano tomato, fior di latte, basil, extra-virgin olive oil.</span></p></div>
+  <button type="button" class="add" data-add="margherita" aria-label="Ajouter Pizza Margherita à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="napoli" data-name="Pizza Napoli">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="40.6" cy="6.0" r="2.4" fill="#6B3A1E" opacity="0.67"/><circle cx="5.6" cy="57.6" r="1.5" fill="#6B3A1E" opacity="0.39"/><circle cx="94.3" cy="57.7" r="1.9" fill="#6B3A1E" opacity="0.49"/><circle cx="84.1" cy="79.4" r="2.5" fill="#6B3A1E" opacity="0.38"/><circle cx="20.9" cy="84.4" r="2.2" fill="#6B3A1E" opacity="0.62"/><circle cx="9.3" cy="69.2" r="2.4" fill="#6B3A1E" opacity="0.42"/><circle cx="95.0" cy="49.7" r="2.2" fill="#6B3A1E" opacity="0.48"/><circle cx="11.1" cy="72.6" r="1.3" fill="#6B3A1E" opacity="0.72"/><circle cx="16.4" cy="20.0" r="1.7" fill="#6B3A1E" opacity="0.63"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><rect x="29.8" y="65.3" width="14" height="2.6" rx="1.3" transform="rotate(342 36.8 66.6)" fill="#7E6A5C"/><rect x="66.5" y="34.7" width="14" height="2.6" rx="1.3" transform="rotate(141 73.5 36.0)" fill="#7E6A5C"/><rect x="44.8" y="49.2" width="14" height="2.6" rx="1.3" transform="rotate(274 51.8 50.5)" fill="#7E6A5C"/><rect x="34.9" y="58.1" width="14" height="2.6" rx="1.3" transform="rotate(145 41.9 59.4)" fill="#7E6A5C"/><rect x="64.0" y="57.2" width="14" height="2.6" rx="1.3" transform="rotate(272 71.0 58.5)" fill="#7E6A5C"/><circle cx="65.4" cy="74.3" r="1.7" fill="#6B8E3A"/><circle cx="27.6" cy="31.2" r="1.7" fill="#6B8E3A"/><circle cx="33.5" cy="39.8" r="1.7" fill="#6B8E3A"/><circle cx="20.8" cy="37.4" r="1.7" fill="#6B8E3A"/><circle cx="70.1" cy="59.2" r="1.7" fill="#6B8E3A"/><circle cx="40.2" cy="58.7" r="1.7" fill="#6B8E3A"/><circle cx="73.8" cy="58.7" r="1.7" fill="#6B8E3A"/><circle cx="33.0" cy="24.4" r="1.7" fill="#6B8E3A"/><circle cx="76.9" cy="40.3" r="1.7" fill="#6B8E3A"/><circle cx="52.2" cy="61.5" r="1.7" fill="#6B8E3A"/><ellipse cx="53.2" cy="51.7" rx="1.8" ry="1.1" transform="rotate(277 53.2 51.7)" fill="#FBF3DC"/><ellipse cx="21.3" cy="54.2" rx="1.8" ry="1.1" transform="rotate(231 21.3 54.2)" fill="#FBF3DC"/><ellipse cx="64.8" cy="52.7" rx="1.8" ry="1.1" transform="rotate(326 64.8 52.7)" fill="#FBF3DC"/><ellipse cx="77.3" cy="39.6" rx="1.8" ry="1.1" transform="rotate(251 77.3 39.6)" fill="#FBF3DC"/><ellipse cx="65.2" cy="60.1" rx="1.8" ry="1.1" transform="rotate(251 65.2 60.1)" fill="#FBF3DC"/><ellipse cx="32.5" cy="36.9" rx="1.8" ry="1.1" transform="rotate(215 32.5 36.9)" fill="#FBF3DC"/><circle cx="35.4" cy="68.4" r=".6" fill="#3E6B2B"/><circle cx="62.5" cy="27.3" r=".6" fill="#3E6B2B"/><circle cx="37.1" cy="60.2" r=".6" fill="#3E6B2B"/><circle cx="42.3" cy="72.3" r=".6" fill="#3E6B2B"/><circle cx="63.2" cy="20.4" r=".6" fill="#3E6B2B"/><circle cx="68.6" cy="32.2" r=".6" fill="#3E6B2B"/><circle cx="61.6" cy="52.7" r=".6" fill="#3E6B2B"/><circle cx="25.5" cy="27.2" r=".6" fill="#3E6B2B"/><circle cx="63.4" cy="75.6" r=".6" fill="#3E6B2B"/><circle cx="68.5" cy="43.0" r=".6" fill="#3E6B2B"/><circle cx="57.9" cy="57.0" r=".6" fill="#3E6B2B"/><circle cx="50.6" cy="57.4" r=".6" fill="#3E6B2B"/><circle cx="65.4" cy="47.7" r=".6" fill="#3E6B2B"/><circle cx="35.1" cy="47.6" r=".6" fill="#3E6B2B"/><circle cx="27.8" cy="43.6" r=".6" fill="#3E6B2B"/><circle cx="46.3" cy="21.4" r=".6" fill="#3E6B2B"/><circle cx="59.7" cy="66.5" r=".6" fill="#3E6B2B"/><circle cx="60.4" cy="61.7" r=".6" fill="#3E6B2B"/><path d="M39.9 46.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(282 39.9 46.5)" fill="#2F8A45"/><path d="M41.2 31.7c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(90 41.2 31.7)" fill="#2F8A45"/><path d="M78.8 48.4c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(30 78.8 48.4)" fill="#2F8A45"/><path d="M45.0 38.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(320 45.0 38.5)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Napoli</h4><p><span data-fr>Tomate San Marzano, basilic, ail, origan, anchois, câpres, huile d&#x27;olive.</span><span data-en>San Marzano tomato, basil, garlic, oregano, anchovies, capers, olive oil.</span></p></div>
+  <button type="button" class="add" data-add="napoli" aria-label="Ajouter Pizza Napoli à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="diavola" data-name="Pizza Diavola">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="8.2" cy="66.7" r="1.5" fill="#6B3A1E" opacity="0.36"/><circle cx="38.8" cy="6.4" r="1.4" fill="#6B3A1E" opacity="0.54"/><circle cx="38.0" cy="93.4" r="1.8" fill="#6B3A1E" opacity="0.70"/><circle cx="28.0" cy="89.3" r="1.4" fill="#6B3A1E" opacity="0.68"/><circle cx="5.0" cy="51.0" r="1.8" fill="#6B3A1E" opacity="0.54"/><circle cx="10.2" cy="28.9" r="1.3" fill="#6B3A1E" opacity="0.40"/><circle cx="29.7" cy="9.8" r="1.4" fill="#6B3A1E" opacity="0.47"/><circle cx="7.7" cy="34.7" r="2.4" fill="#6B3A1E" opacity="0.58"/><circle cx="16.7" cy="19.8" r="1.7" fill="#6B3A1E" opacity="0.65"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><ellipse cx="53.2" cy="30.2" rx="6.3" ry="3.6" transform="rotate(152 53.2 30.2)" fill="#FFF8EC"/><ellipse cx="66.6" cy="65.2" rx="5.9" ry="4.2" transform="rotate(218 66.6 65.2)" fill="#FFF8EC"/><ellipse cx="39.9" cy="33.1" rx="5.3" ry="3.9" transform="rotate(277 39.9 33.1)" fill="#FFF8EC"/><ellipse cx="37.0" cy="69.0" rx="5.8" ry="4.3" transform="rotate(107 37.0 69.0)" fill="#FFF8EC"/><ellipse cx="50.2" cy="20.9" rx="4.9" ry="4.0" transform="rotate(93 50.2 20.9)" fill="#FFF8EC"/><ellipse cx="47.9" cy="46.3" rx="5.5" ry="4.5" transform="rotate(146 47.9 46.3)" fill="#FFF8EC"/><ellipse cx="60.1" cy="52.0" rx="6.5" ry="4.0" transform="rotate(91 60.1 52.0)" fill="#FFF8EC"/><circle cx="57.4" cy="71.2" r="5.4" fill="#A3262A"/><circle cx="58.8" cy="70.2" r=".9" fill="#E9A3A0"/><circle cx="55.6" cy="72.4" r=".8" fill="#E9A3A0"/><circle cx="43.0" cy="48.8" r="5.4" fill="#A3262A"/><circle cx="44.4" cy="47.8" r=".9" fill="#E9A3A0"/><circle cx="41.2" cy="50.0" r=".8" fill="#E9A3A0"/><circle cx="57.1" cy="20.5" r="5.4" fill="#A3262A"/><circle cx="58.5" cy="19.5" r=".9" fill="#E9A3A0"/><circle cx="55.3" cy="21.7" r=".8" fill="#E9A3A0"/><circle cx="50.2" cy="79.8" r="5.4" fill="#A3262A"/><circle cx="51.6" cy="78.8" r=".9" fill="#E9A3A0"/><circle cx="48.4" cy="81.0" r=".8" fill="#E9A3A0"/><circle cx="36.6" cy="41.6" r="5.4" fill="#A3262A"/><circle cx="38.0" cy="40.6" r=".9" fill="#E9A3A0"/><circle cx="34.8" cy="42.8" r=".8" fill="#E9A3A0"/><circle cx="66.2" cy="25.7" r="5.4" fill="#A3262A"/><circle cx="67.6" cy="24.7" r=".9" fill="#E9A3A0"/><circle cx="64.4" cy="26.9" r=".8" fill="#E9A3A0"/><circle cx="64.4" cy="24.2" r="5.4" fill="#A3262A"/><circle cx="65.8" cy="23.2" r=".9" fill="#E9A3A0"/><circle cx="62.6" cy="25.4" r=".8" fill="#E9A3A0"/><path d="M58.1 57.3c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(39 58.1 57.3)" fill="#2F8A45"/><path d="M62.3 24.9c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(88 62.3 24.9)" fill="#2F8A45"/><path d="M52.7 79.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(121 52.7 79.6)" fill="#2F8A45"/><path d="M49.2 67.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(231 49.2 67.5)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Diavola</h4><p><span data-fr>Tomate San Marzano, fior di latte, basilic, salami piquant.</span><span data-en>San Marzano tomato, fior di latte, basil, spicy salami.</span></p></div>
+  <button type="button" class="add" data-add="diavola" aria-label="Ajouter Pizza Diavola à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="tunisienne" data-name="Pizza Tunisienne">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="57.8" cy="5.7" r="1.6" fill="#6B3A1E" opacity="0.67"/><circle cx="81.8" cy="81.8" r="1.3" fill="#6B3A1E" opacity="0.58"/><circle cx="88.2" cy="26.2" r="1.4" fill="#6B3A1E" opacity="0.41"/><circle cx="92.1" cy="65.9" r="1.7" fill="#6B3A1E" opacity="0.66"/><circle cx="70.3" cy="9.8" r="1.4" fill="#6B3A1E" opacity="0.46"/><circle cx="12.4" cy="74.8" r="1.7" fill="#6B3A1E" opacity="0.69"/><circle cx="93.2" cy="62.6" r="1.9" fill="#6B3A1E" opacity="0.59"/><circle cx="50.8" cy="95.0" r="1.2" fill="#6B3A1E" opacity="0.49"/><circle cx="5.8" cy="58.5" r="2.0" fill="#6B3A1E" opacity="0.53"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><ellipse cx="41.3" cy="48.5" rx="6.0" ry="4.8" transform="rotate(40 41.3 48.5)" fill="#FFF8EC"/><ellipse cx="56.0" cy="19.4" rx="6.4" ry="4.1" transform="rotate(49 56.0 19.4)" fill="#FFF8EC"/><ellipse cx="24.1" cy="35.7" rx="4.7" ry="4.8" transform="rotate(171 24.1 35.7)" fill="#FFF8EC"/><ellipse cx="53.8" cy="77.2" rx="4.9" ry="4.9" transform="rotate(43 53.8 77.2)" fill="#FFF8EC"/><ellipse cx="61.3" cy="58.4" rx="5.6" ry="4.2" transform="rotate(223 61.3 58.4)" fill="#FFF8EC"/><ellipse cx="52.1" cy="59.5" rx="5.1" ry="4.3" transform="rotate(318 52.1 59.5)" fill="#FFF8EC"/><ellipse cx="76.4" cy="49.9" rx="5.0" ry="4.6" transform="rotate(275 76.4 49.9)" fill="#FFF8EC"/><circle cx="79.0" cy="43.4" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><circle cx="41.4" cy="63.9" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><circle cx="49.4" cy="24.3" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><circle cx="36.8" cy="31.6" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><circle cx="35.0" cy="33.8" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><circle cx="62.4" cy="44.5" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><circle cx="25.5" cy="33.4" r="3.6" fill="#8A3B22" stroke="#5E2414" stroke-width=".8"/><path d="M47.3 47.6q5-3 10 0" transform="rotate(325 52.3 47.6)" fill="none" stroke="#4E9B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M39.8 61.9q5-3 10 0" transform="rotate(41 44.8 61.9)" fill="none" stroke="#D83A2A" stroke-width="2.2" stroke-linecap="round"/><path d="M61.3 36.9q5-3 10 0" transform="rotate(318 66.3 36.9)" fill="none" stroke="#4E9B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M46.1 31.1q5-3 10 0" transform="rotate(245 51.1 31.1)" fill="none" stroke="#D83A2A" stroke-width="2.2" stroke-linecap="round"/><path d="M40.6 63.7q5-3 10 0" transform="rotate(44 45.6 63.7)" fill="none" stroke="#4E9B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M68.6 59.9q5-3 10 0" transform="rotate(82 73.6 59.9)" fill="none" stroke="#D83A2A" stroke-width="2.2" stroke-linecap="round"/><path d="M49.8 61.3q5-3 10 0" transform="rotate(33 54.8 61.3)" fill="none" stroke="#4E9B3A" stroke-width="2.2" stroke-linecap="round"/><path d="M33.2 33.8c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(235 33.2 33.8)" fill="#2F8A45"/><path d="M55.0 42.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(338 55.0 42.5)" fill="#2F8A45"/><path d="M25.4 52.4c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(302 25.4 52.4)" fill="#2F8A45"/><path d="M25.8 53.0c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(226 25.8 53.0)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Tunisienne</h4><p><span data-fr>Tomate San Marzano, fior di latte, merguez, poivrons, basilic.</span><span data-en>San Marzano tomato, fior di latte, merguez, peppers, basil.</span></p></div>
+  <button type="button" class="add" data-add="tunisienne" aria-label="Ajouter Pizza Tunisienne à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="cotto" data-name="Pizza Cotto">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="40.4" cy="94.0" r="1.3" fill="#6B3A1E" opacity="0.38"/><circle cx="37.4" cy="6.8" r="1.4" fill="#6B3A1E" opacity="0.70"/><circle cx="87.8" cy="74.4" r="1.7" fill="#6B3A1E" opacity="0.64"/><circle cx="31.5" cy="91.0" r="2.4" fill="#6B3A1E" opacity="0.66"/><circle cx="24.4" cy="87.0" r="2.4" fill="#6B3A1E" opacity="0.65"/><circle cx="94.6" cy="55.9" r="1.3" fill="#6B3A1E" opacity="0.67"/><circle cx="94.1" cy="59.1" r="1.4" fill="#6B3A1E" opacity="0.45"/><circle cx="92.7" cy="35.7" r="1.2" fill="#6B3A1E" opacity="0.60"/><circle cx="94.8" cy="54.6" r="2.1" fill="#6B3A1E" opacity="0.73"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><ellipse cx="74.6" cy="42.8" rx="6.2" ry="4.7" transform="rotate(150 74.6 42.8)" fill="#FFF8EC"/><ellipse cx="61.6" cy="63.5" rx="5.9" ry="4.0" transform="rotate(343 61.6 63.5)" fill="#FFF8EC"/><ellipse cx="31.2" cy="25.8" rx="5.8" ry="3.9" transform="rotate(127 31.2 25.8)" fill="#FFF8EC"/><ellipse cx="66.0" cy="28.9" rx="6.3" ry="3.8" transform="rotate(189 66.0 28.9)" fill="#FFF8EC"/><ellipse cx="27.1" cy="30.8" rx="6.3" ry="4.1" transform="rotate(282 27.1 30.8)" fill="#FFF8EC"/><ellipse cx="25.3" cy="46.9" rx="5.4" ry="4.1" transform="rotate(70 25.3 46.9)" fill="#FFF8EC"/><ellipse cx="59.7" cy="51.6" rx="6.1" ry="4.7" transform="rotate(313 59.7 51.6)" fill="#FFF8EC"/><rect x="44.1" y="68.3" width="10" height="7" rx="2.5" transform="rotate(147 49.1 71.8)" fill="#EBA3A6"/><rect x="50.0" y="64.3" width="10" height="7" rx="2.5" transform="rotate(331 55.0 67.8)" fill="#EBA3A6"/><rect x="46.0" y="56.4" width="10" height="7" rx="2.5" transform="rotate(263 51.0 59.9)" fill="#EBA3A6"/><rect x="26.9" y="35.5" width="10" height="7" rx="2.5" transform="rotate(39 31.9 39.0)" fill="#EBA3A6"/><rect x="39.4" y="69.3" width="10" height="7" rx="2.5" transform="rotate(267 44.4 72.8)" fill="#EBA3A6"/><rect x="33.8" y="73.4" width="10" height="7" rx="2.5" transform="rotate(68 38.8 76.9)" fill="#EBA3A6"/><path d="M45.5 54.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(251 45.5 54.6)" fill="#2F8A45"/><path d="M53.6 53.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(62 53.6 53.5)" fill="#2F8A45"/><path d="M47.2 24.4c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(50 47.2 24.4)" fill="#2F8A45"/><path d="M33.5 27.9c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(121 33.5 27.9)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Cotto</h4><p><span data-fr>Tomate San Marzano, fior di latte, basilic, jambon cuit.</span><span data-en>San Marzano tomato, fior di latte, basil, cooked ham.</span></p></div>
+  <button type="button" class="add" data-add="cotto" aria-label="Ajouter Pizza Cotto à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="roma" data-name="Pizza Roma">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="39.1" cy="6.3" r="2.6" fill="#6B3A1E" opacity="0.39"/><circle cx="5.9" cy="59.0" r="2.6" fill="#6B3A1E" opacity="0.44"/><circle cx="5.7" cy="57.7" r="2.4" fill="#6B3A1E" opacity="0.66"/><circle cx="92.9" cy="36.4" r="2.5" fill="#6B3A1E" opacity="0.38"/><circle cx="8.9" cy="31.6" r="1.5" fill="#6B3A1E" opacity="0.59"/><circle cx="52.4" cy="94.9" r="2.0" fill="#6B3A1E" opacity="0.60"/><circle cx="19.9" cy="83.5" r="1.3" fill="#6B3A1E" opacity="0.49"/><circle cx="94.9" cy="47.3" r="2.0" fill="#6B3A1E" opacity="0.62"/><circle cx="5.8" cy="41.8" r="1.2" fill="#6B3A1E" opacity="0.39"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><ellipse cx="65.1" cy="62.4" rx="6.0" ry="4.6" transform="rotate(21 65.1 62.4)" fill="#FFF8EC"/><ellipse cx="58.0" cy="55.8" rx="6.0" ry="4.5" transform="rotate(201 58.0 55.8)" fill="#FFF8EC"/><ellipse cx="32.8" cy="30.2" rx="4.9" ry="3.8" transform="rotate(53 32.8 30.2)" fill="#FFF8EC"/><ellipse cx="34.7" cy="61.5" rx="5.7" ry="4.7" transform="rotate(116 34.7 61.5)" fill="#FFF8EC"/><ellipse cx="40.7" cy="77.6" rx="5.3" ry="3.7" transform="rotate(0 40.7 77.6)" fill="#FFF8EC"/><ellipse cx="77.9" cy="40.3" rx="5.5" ry="3.6" transform="rotate(37 77.9 40.3)" fill="#FFF8EC"/><ellipse cx="59.8" cy="29.2" rx="5.0" ry="4.5" transform="rotate(159 59.8 29.2)" fill="#FFF8EC"/><rect x="46.4" y="39.9" width="10" height="7" rx="2.5" transform="rotate(222 51.4 43.4)" fill="#EBA3A6"/><rect x="47.8" y="40.4" width="10" height="7" rx="2.5" transform="rotate(155 52.8 43.9)" fill="#EBA3A6"/><rect x="44.4" y="20.8" width="10" height="7" rx="2.5" transform="rotate(15 49.4 24.3)" fill="#EBA3A6"/><rect x="26.8" y="53.0" width="10" height="7" rx="2.5" transform="rotate(191 31.8 56.5)" fill="#EBA3A6"/><rect x="52.5" y="47.9" width="10" height="7" rx="2.5" transform="rotate(127 57.5 51.4)" fill="#EBA3A6"/><rect x="32.9" y="29.8" width="10" height="7" rx="2.5" transform="rotate(312 37.9 33.3)" fill="#EBA3A6"/><path d="M40.4 43.3a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(360 44.4 43.3)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M29.4 45.4a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(51 33.4 45.4)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M19.0 41.9a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(146 23.0 41.9)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M51.9 64.2a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(107 55.9 64.2)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M60.7 75.7a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(253 64.7 75.7)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M19.8 64.2a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(340 23.8 64.2)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M55.6 62.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(91 55.6 62.6)" fill="#2F8A45"/><path d="M25.7 42.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(302 25.7 42.5)" fill="#2F8A45"/><path d="M65.7 44.8c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(242 65.7 44.8)" fill="#2F8A45"/><path d="M28.8 68.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(89 28.8 68.5)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Roma</h4><p><span data-fr>Tomate San Marzano, fior di latte, basilic, jambon cuit, champignons.</span><span data-en>San Marzano tomato, fior di latte, basil, cooked ham, mushrooms.</span></p></div>
+  <button type="button" class="add" data-add="roma" aria-label="Ajouter Pizza Roma à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="vegetariana" data-name="Pizza Vegetariana">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="7.0" cy="36.6" r="1.6" fill="#6B3A1E" opacity="0.74"/><circle cx="72.5" cy="89.0" r="2.2" fill="#6B3A1E" opacity="0.40"/><circle cx="7.5" cy="64.9" r="2.4" fill="#6B3A1E" opacity="0.42"/><circle cx="38.0" cy="93.4" r="1.6" fill="#6B3A1E" opacity="0.42"/><circle cx="88.7" cy="27.0" r="2.3" fill="#6B3A1E" opacity="0.39"/><circle cx="92.5" cy="64.9" r="2.2" fill="#6B3A1E" opacity="0.48"/><circle cx="43.5" cy="5.5" r="2.6" fill="#6B3A1E" opacity="0.64"/><circle cx="93.5" cy="61.6" r="1.3" fill="#6B3A1E" opacity="0.54"/><circle cx="9.1" cy="68.7" r="2.3" fill="#6B3A1E" opacity="0.40"/><circle cx="50" cy="50" r="40" fill="#F2D8A2"/><ellipse cx="71.0" cy="52.4" rx="6.1" ry="3.7" transform="rotate(36 71.0 52.4)" fill="#FFF8EC"/><ellipse cx="58.8" cy="37.6" rx="5.7" ry="4.7" transform="rotate(108 58.8 37.6)" fill="#FFF8EC"/><ellipse cx="56.5" cy="43.8" rx="5.9" ry="3.8" transform="rotate(180 56.5 43.8)" fill="#FFF8EC"/><ellipse cx="62.7" cy="35.3" rx="5.1" ry="4.0" transform="rotate(334 62.7 35.3)" fill="#FFF8EC"/><ellipse cx="35.6" cy="53.1" rx="4.9" ry="4.1" transform="rotate(119 35.6 53.1)" fill="#FFF8EC"/><ellipse cx="40.4" cy="75.3" rx="5.5" ry="3.8" transform="rotate(285 40.4 75.3)" fill="#FFF8EC"/><ellipse cx="53.9" cy="24.3" rx="4.7" ry="4.2" transform="rotate(246 53.9 24.3)" fill="#FFF8EC"/><circle cx="58.7" cy="22.7" r="4.2" fill="#E9EBB8" stroke="#3E7D35" stroke-width="1.4"/><circle cx="66.4" cy="38.8" r="4.2" fill="#E9EBB8" stroke="#3E7D35" stroke-width="1.4"/><circle cx="40.3" cy="23.8" r="4.2" fill="#E9EBB8" stroke="#3E7D35" stroke-width="1.4"/><circle cx="73.5" cy="43.4" r="4.2" fill="#E9EBB8" stroke="#3E7D35" stroke-width="1.4"/><circle cx="55.4" cy="59.7" r="4.2" fill="#E9EBB8" stroke="#3E7D35" stroke-width="1.4"/><ellipse cx="40.7" cy="70.2" rx="5.5" ry="4" transform="rotate(117 40.7 70.2)" fill="#E8D9B0" stroke="#5B2A5E" stroke-width="1.4"/><ellipse cx="64.4" cy="53.8" rx="5.5" ry="4" transform="rotate(89 64.4 53.8)" fill="#E8D9B0" stroke="#5B2A5E" stroke-width="1.4"/><ellipse cx="57.1" cy="63.6" rx="5.5" ry="4" transform="rotate(90 57.1 63.6)" fill="#E8D9B0" stroke="#5B2A5E" stroke-width="1.4"/><ellipse cx="49.9" cy="63.9" rx="5.5" ry="4" transform="rotate(309 49.9 63.9)" fill="#E8D9B0" stroke="#5B2A5E" stroke-width="1.4"/><circle cx="69.5" cy="34.2" r="3.6" fill="#F6C445"/><circle cx="68.5" cy="33.2" r="1" fill="#FFF1B0"/><circle cx="48.7" cy="72.4" r="3.6" fill="#F6C445"/><circle cx="47.7" cy="71.4" r="1" fill="#FFF1B0"/><circle cx="76.2" cy="36.9" r="3.6" fill="#F6C445"/><circle cx="75.2" cy="35.9" r="1" fill="#FFF1B0"/><circle cx="46.3" cy="36.4" r="3.6" fill="#F6C445"/><circle cx="45.3" cy="35.4" r="1" fill="#FFF1B0"/><circle cx="41.2" cy="59.3" r="3.6" fill="#F6C445"/><circle cx="40.2" cy="58.3" r="1" fill="#FFF1B0"/><circle cx="31.3" cy="74.3" r="3.6" fill="#F6C445"/><circle cx="30.3" cy="73.3" r="1" fill="#FFF1B0"/><path d="M44.9 36.8l3-2 2 2 2-2 2 2 3-2" transform="rotate(39 50.9 36.8)" fill="none" stroke="#4C9A3A" stroke-width="1.6" stroke-linecap="round"/><path d="M46.5 47.0l3-2 2 2 2-2 2 2 3-2" transform="rotate(171 52.5 47.0)" fill="none" stroke="#4C9A3A" stroke-width="1.6" stroke-linecap="round"/><path d="M48.1 58.5l3-2 2 2 2-2 2 2 3-2" transform="rotate(224 54.1 58.5)" fill="none" stroke="#4C9A3A" stroke-width="1.6" stroke-linecap="round"/><path d="M48.5 57.6l3-2 2 2 2-2 2 2 3-2" transform="rotate(135 54.5 57.6)" fill="none" stroke="#4C9A3A" stroke-width="1.6" stroke-linecap="round"/><path d="M19.8 46.3l3-2 2 2 2-2 2 2 3-2" transform="rotate(340 25.8 46.3)" fill="none" stroke="#4C9A3A" stroke-width="1.6" stroke-linecap="round"/><path d="M64.5 69.1l3-2 2 2 2-2 2 2 3-2" transform="rotate(94 70.5 69.1)" fill="none" stroke="#4C9A3A" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+  <div class="item-txt"><h4>Pizza Vegetariana</h4><p><span data-fr>Fior di latte, basilic, courgettes, aubergines à la parmigiana, tomates cerises jaunes, roquette.</span><span data-en>Fior di latte, basil, courgettes, aubergine parmigiana, yellow cherry tomatoes, rocket.</span></p></div>
+  <button type="button" class="add" data-add="vegetariana" aria-label="Ajouter Pizza Vegetariana à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li></ul>
+</div>
+<div class="cat" id="cat-creations">
+  <h3 class="cat-h"><span data-fr>Créations 2.0</span><span data-en>2.0 creations</span></h3>
+  <ul class="items"><li class="item" data-key="margherita2" data-name="Pizza Margherita 2.0">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="57.4" cy="94.4" r="1.5" fill="#6B3A1E" opacity="0.72"/><circle cx="82.5" cy="18.8" r="2.5" fill="#6B3A1E" opacity="0.62"/><circle cx="46.1" cy="5.2" r="2.3" fill="#6B3A1E" opacity="0.40"/><circle cx="8.3" cy="66.9" r="1.9" fill="#6B3A1E" opacity="0.42"/><circle cx="91.7" cy="33.1" r="2.5" fill="#6B3A1E" opacity="0.63"/><circle cx="79.9" cy="83.7" r="1.6" fill="#6B3A1E" opacity="0.42"/><circle cx="37.9" cy="93.3" r="2.3" fill="#6B3A1E" opacity="0.72"/><circle cx="88.9" cy="27.4" r="1.4" fill="#6B3A1E" opacity="0.49"/><circle cx="90.2" cy="70.2" r="2.2" fill="#6B3A1E" opacity="0.61"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><circle cx="45.2" cy="31.3" r="8.1" fill="#FFFDF6"/><circle cx="43.2" cy="29.3" r="2.4" fill="#fff" opacity=".9"/><circle cx="59.3" cy="45.3" r="7.1" fill="#FFFDF6"/><circle cx="57.3" cy="43.3" r="2.4" fill="#fff" opacity=".9"/><circle cx="50.5" cy="24.9" r="8.3" fill="#FFFDF6"/><circle cx="48.5" cy="22.9" r="2.4" fill="#fff" opacity=".9"/><circle cx="41.7" cy="67.7" r="7.7" fill="#FFFDF6"/><circle cx="39.7" cy="65.7" r="2.4" fill="#fff" opacity=".9"/><path d="M70.7 38.8c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(113 70.7 38.8)" fill="#2F8A45"/><path d="M77.4 50.1c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(280 77.4 50.1)" fill="#2F8A45"/><path d="M70.6 37.1c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(145 70.6 37.1)" fill="#2F8A45"/><path d="M44.9 72.9c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(154 44.9 72.9)" fill="#2F8A45"/><ellipse cx="42" cy="40" rx="12" ry="5" fill="#FFE27A" opacity=".18" transform="rotate(-25 42 40)"/></svg></div>
+  <div class="item-txt"><h4>Pizza Margherita 2.0</h4><p><span data-fr>Tomates pelées San Marzano, mozzarella di bufala, basilic, huile d&#x27;olive.</span><span data-en>Peeled San Marzano tomatoes, buffalo mozzarella, basil, olive oil.</span></p></div>
+  <button type="button" class="add" data-add="margherita2" aria-label="Ajouter Pizza Margherita 2.0 à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="marinara2" data-name="Pizza Marinara 2.0">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="36.8" cy="93.0" r="2.1" fill="#6B3A1E" opacity="0.66"/><circle cx="61.5" cy="6.5" r="2.4" fill="#6B3A1E" opacity="0.56"/><circle cx="10.4" cy="71.3" r="2.0" fill="#6B3A1E" opacity="0.55"/><circle cx="87.5" cy="74.8" r="2.5" fill="#6B3A1E" opacity="0.74"/><circle cx="91.4" cy="32.4" r="2.3" fill="#6B3A1E" opacity="0.71"/><circle cx="21.4" cy="15.2" r="2.4" fill="#6B3A1E" opacity="0.71"/><circle cx="5.0" cy="49.4" r="1.5" fill="#6B3A1E" opacity="0.54"/><circle cx="8.0" cy="33.8" r="1.5" fill="#6B3A1E" opacity="0.45"/><circle cx="82.1" cy="18.5" r="1.8" fill="#6B3A1E" opacity="0.74"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><path d="M61.9 49.8q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(192 65.9 49.8)" fill="#B5321F"/><path d="M59.8 40.1q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(95 63.8 40.1)" fill="#B5321F"/><path d="M50.3 29.5q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(126 54.3 29.5)" fill="#B5321F"/><path d="M62.5 28.6q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(106 66.5 28.6)" fill="#B5321F"/><path d="M35.0 51.5q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(84 39.0 51.5)" fill="#B5321F"/><path d="M59.1 71.5q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(0 63.1 71.5)" fill="#B5321F"/><circle cx="63.3" cy="43.3" r=".7" fill="#2B2320"/><circle cx="41.9" cy="73.8" r=".7" fill="#2B2320"/><circle cx="29.8" cy="74.2" r=".7" fill="#2B2320"/><circle cx="46.3" cy="39.7" r=".7" fill="#2B2320"/><circle cx="60.4" cy="61.2" r=".7" fill="#2B2320"/><circle cx="59.6" cy="45.4" r=".7" fill="#2B2320"/><circle cx="52.9" cy="26.0" r=".7" fill="#2B2320"/><circle cx="51.0" cy="57.1" r=".7" fill="#2B2320"/><circle cx="37.7" cy="71.0" r=".7" fill="#2B2320"/><circle cx="78.6" cy="43.9" r=".7" fill="#2B2320"/><circle cx="51.4" cy="34.9" r=".7" fill="#2B2320"/><circle cx="36.0" cy="19.5" r=".7" fill="#2B2320"/><circle cx="58.8" cy="35.7" r=".7" fill="#2B2320"/><circle cx="36.8" cy="35.6" r=".7" fill="#2B2320"/><circle cx="54.0" cy="48.7" r=".7" fill="#2B2320"/><circle cx="33.5" cy="63.9" r=".7" fill="#2B2320"/><circle cx="61.0" cy="73.2" r=".7" fill="#2B2320"/><circle cx="30.2" cy="31.9" r=".7" fill="#2B2320"/><circle cx="61.0" cy="79.8" r=".7" fill="#2B2320"/><circle cx="57.9" cy="77.5" r=".7" fill="#2B2320"/><circle cx="76.8" cy="63.3" r=".7" fill="#2B2320"/><circle cx="63.2" cy="19.0" r=".7" fill="#2B2320"/><ellipse cx="44.8" cy="48.2" rx="1.8" ry="1.1" transform="rotate(20 44.8 48.2)" fill="#FBF3DC"/><ellipse cx="21.9" cy="42.3" rx="1.8" ry="1.1" transform="rotate(275 21.9 42.3)" fill="#FBF3DC"/><ellipse cx="41.8" cy="77.1" rx="1.8" ry="1.1" transform="rotate(293 41.8 77.1)" fill="#FBF3DC"/><ellipse cx="39.7" cy="56.0" rx="1.8" ry="1.1" transform="rotate(204 39.7 56.0)" fill="#FBF3DC"/><ellipse cx="33.0" cy="49.5" rx="1.8" ry="1.1" transform="rotate(192 33.0 49.5)" fill="#FBF3DC"/><ellipse cx="32.6" cy="44.1" rx="1.8" ry="1.1" transform="rotate(181 32.6 44.1)" fill="#FBF3DC"/><path d="M38.8 31.5h6" transform="rotate(313 41.8 31.5)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M65.0 26.1h6" transform="rotate(163 68.0 26.1)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M21.7 55.9h6" transform="rotate(151 24.7 55.9)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M65.2 71.4h6" transform="rotate(180 68.2 71.4)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M73.2 40.5h6" transform="rotate(304 76.2 40.5)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M49.7 46.6h6" transform="rotate(247 52.7 46.6)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M16.1 50.8h6" transform="rotate(105 19.1 50.8)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M23.1 37.3h6" transform="rotate(341 26.1 37.3)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M19.2 58.4h6" transform="rotate(153 22.2 58.4)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><path d="M37.8 56.8h6" transform="rotate(329 40.8 56.8)" stroke="#C81E1E" stroke-width=".8" stroke-linecap="round"/><circle cx="49.4" cy="83.4" r=".6" fill="#3E6B2B"/><circle cx="56.4" cy="37.1" r=".6" fill="#3E6B2B"/><circle cx="55.9" cy="19.2" r=".6" fill="#3E6B2B"/><circle cx="54.2" cy="21.8" r=".6" fill="#3E6B2B"/><circle cx="52.8" cy="42.3" r=".6" fill="#3E6B2B"/><circle cx="51.4" cy="39.9" r=".6" fill="#3E6B2B"/><circle cx="72.6" cy="61.8" r=".6" fill="#3E6B2B"/><circle cx="35.2" cy="68.7" r=".6" fill="#3E6B2B"/><circle cx="74.6" cy="30.3" r=".6" fill="#3E6B2B"/><circle cx="20.1" cy="63.6" r=".6" fill="#3E6B2B"/><circle cx="71.0" cy="48.7" r=".6" fill="#3E6B2B"/><circle cx="28.6" cy="67.5" r=".6" fill="#3E6B2B"/><circle cx="28.9" cy="44.0" r=".6" fill="#3E6B2B"/><circle cx="48.4" cy="52.4" r=".6" fill="#3E6B2B"/><circle cx="74.1" cy="60.6" r=".6" fill="#3E6B2B"/><circle cx="20.7" cy="52.0" r=".6" fill="#3E6B2B"/><circle cx="61.4" cy="44.8" r=".6" fill="#3E6B2B"/><circle cx="70.9" cy="32.9" r=".6" fill="#3E6B2B"/></svg></div>
+  <div class="item-txt"><h4>Pizza Marinara 2.0</h4><p><span data-fr>San Marzano, tomate cerise mi-séchée, poudre d&#x27;olive, ail, origan, pistils de piment.</span><span data-en>San Marzano, semi-dried cherry tomato, olive powder, garlic, oregano, chilli threads.</span></p></div>
+  <button type="button" class="add" data-add="marinara2" aria-label="Ajouter Pizza Marinara 2.0 à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="italia2" data-name="Pizza Italia 2.0">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="72.2" cy="10.8" r="2.4" fill="#6B3A1E" opacity="0.46"/><circle cx="7.0" cy="63.2" r="1.5" fill="#6B3A1E" opacity="0.57"/><circle cx="5.0" cy="49.8" r="2.0" fill="#6B3A1E" opacity="0.54"/><circle cx="21.4" cy="84.7" r="2.0" fill="#6B3A1E" opacity="0.47"/><circle cx="65.3" cy="7.7" r="1.3" fill="#6B3A1E" opacity="0.52"/><circle cx="6.8" cy="62.4" r="1.7" fill="#6B3A1E" opacity="0.49"/><circle cx="48.5" cy="5.0" r="1.5" fill="#6B3A1E" opacity="0.67"/><circle cx="83.7" cy="79.8" r="1.7" fill="#6B3A1E" opacity="0.66"/><circle cx="12.6" cy="75.0" r="1.6" fill="#6B3A1E" opacity="0.59"/><circle cx="50" cy="50" r="40" fill="#D9402B"/><circle cx="29.5" cy="57.2" r="7.7" fill="#FFFDF6"/><circle cx="27.5" cy="55.2" r="2.4" fill="#fff" opacity=".9"/><circle cx="55.1" cy="70.7" r="8.1" fill="#FFFDF6"/><circle cx="53.1" cy="68.7" r="2.4" fill="#fff" opacity=".9"/><circle cx="41.8" cy="59.8" r="8.1" fill="#FFFDF6"/><circle cx="39.8" cy="57.8" r="2.4" fill="#fff" opacity=".9"/><circle cx="63.3" cy="43.0" r="7.1" fill="#FFFDF6"/><circle cx="61.3" cy="41.0" r="2.4" fill="#fff" opacity=".9"/><path d="M75.8 46.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(80 75.8 46.6)" fill="#2F8A45"/><path d="M32.4 31.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(206 32.4 31.6)" fill="#2F8A45"/><path d="M65.1 25.7c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(329 65.1 25.7)" fill="#2F8A45"/><path d="M74.3 51.5c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(262 74.3 51.5)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Italia 2.0</h4><p><span data-fr>Sauce tomate, mozzarella di bufala, basilic, huile.</span><span data-en>Tomato sauce, buffalo mozzarella, basil, oil.</span></p></div>
+  <button type="button" class="add" data-add="italia2" aria-label="Ajouter Pizza Italia 2.0 à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="formaggi2" data-name="Pizza 4 Formaggi 2.0">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="34.5" cy="92.2" r="1.9" fill="#6B3A1E" opacity="0.37"/><circle cx="87.8" cy="74.5" r="1.6" fill="#6B3A1E" opacity="0.40"/><circle cx="15.9" cy="20.7" r="1.2" fill="#6B3A1E" opacity="0.70"/><circle cx="14.7" cy="22.1" r="1.5" fill="#6B3A1E" opacity="0.42"/><circle cx="7.3" cy="64.1" r="1.6" fill="#6B3A1E" opacity="0.49"/><circle cx="10.2" cy="71.0" r="2.5" fill="#6B3A1E" opacity="0.38"/><circle cx="20.3" cy="83.8" r="2.5" fill="#6B3A1E" opacity="0.62"/><circle cx="75.8" cy="13.2" r="2.2" fill="#6B3A1E" opacity="0.48"/><circle cx="29.0" cy="89.8" r="1.4" fill="#6B3A1E" opacity="0.46"/><circle cx="50" cy="50" r="40" fill="#F1E2C0"/><ellipse cx="54.6" cy="38.9" rx="4.6" ry="4.8" transform="rotate(258 54.6 38.9)" fill="#FFF8EC"/><ellipse cx="41.7" cy="41.2" rx="5.6" ry="4.5" transform="rotate(54 41.7 41.2)" fill="#FFF8EC"/><ellipse cx="35.6" cy="37.3" rx="6.0" ry="4.9" transform="rotate(144 35.6 37.3)" fill="#FFF8EC"/><ellipse cx="62.3" cy="64.0" rx="5.7" ry="4.4" transform="rotate(77 62.3 64.0)" fill="#FFF8EC"/><ellipse cx="23.0" cy="53.9" rx="6.2" ry="4.9" transform="rotate(68 23.0 53.9)" fill="#FFF8EC"/><ellipse cx="53.6" cy="31.5" rx="5.7" ry="4.5" transform="rotate(191 53.6 31.5)" fill="#FFF8EC"/><ellipse cx="66.6" cy="44.9" rx="4.8" ry="4.3" transform="rotate(98 66.6 44.9)" fill="#FFF8EC"/><circle cx="58.5" cy="24.7" r="3" fill="#EFEBDD"/><circle cx="59.1" cy="24.7" r=".9" fill="#6E8597"/><circle cx="61.9" cy="60.5" r="3" fill="#EFEBDD"/><circle cx="62.5" cy="60.5" r=".9" fill="#6E8597"/><circle cx="45.0" cy="40.2" r="3" fill="#EFEBDD"/><circle cx="45.6" cy="40.2" r=".9" fill="#6E8597"/><circle cx="63.4" cy="26.1" r="3" fill="#EFEBDD"/><circle cx="64.0" cy="26.1" r=".9" fill="#6E8597"/><circle cx="51.3" cy="29.2" r="3" fill="#EFEBDD"/><circle cx="51.9" cy="29.2" r=".9" fill="#6E8597"/><circle cx="71.4" cy="49.0" r="3" fill="#EFEBDD"/><circle cx="72.0" cy="49.0" r=".9" fill="#6E8597"/><circle cx="56.3" cy="30.4" r="3" fill="#EFEBDD"/><circle cx="56.9" cy="30.4" r=".9" fill="#6E8597"/><circle cx="46.0" cy="66.2" r="3" fill="#EFEBDD"/><circle cx="46.6" cy="66.2" r=".9" fill="#6E8597"/><path d="M24 40q10 8 20-2t22 4 12 12" fill="none" stroke="#E7A72A" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></svg></div>
+  <div class="item-txt"><h4>Pizza 4 Formaggi 2.0</h4><p><span data-fr>Crème de Grana Padano, fior di latte, gorgonzola, poudre de citron, miel.</span><span data-en>Grana Padano cream, fior di latte, gorgonzola, lemon powder, honey.</span></p></div>
+  <button type="button" class="add" data-add="formaggi2" aria-label="Ajouter Pizza 4 Formaggi 2.0 à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="capricciosa" data-name="Pizza Capricciosa">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="6.0" cy="59.3" r="2.3" fill="#6B3A1E" opacity="0.39"/><circle cx="73.2" cy="11.4" r="1.5" fill="#6B3A1E" opacity="0.36"/><circle cx="22.8" cy="85.9" r="2.3" fill="#6B3A1E" opacity="0.55"/><circle cx="68.5" cy="91.0" r="2.2" fill="#6B3A1E" opacity="0.63"/><circle cx="6.2" cy="60.4" r="1.8" fill="#6B3A1E" opacity="0.46"/><circle cx="19.5" cy="83.1" r="1.2" fill="#6B3A1E" opacity="0.56"/><circle cx="9.9" cy="29.6" r="2.4" fill="#6B3A1E" opacity="0.51"/><circle cx="91.0" cy="68.5" r="2.0" fill="#6B3A1E" opacity="0.46"/><circle cx="59.2" cy="5.9" r="1.6" fill="#6B3A1E" opacity="0.74"/><circle cx="50" cy="50" r="40" fill="#F0B530"/><ellipse cx="64.8" cy="31.8" rx="6.5" ry="3.7" transform="rotate(46 64.8 31.8)" fill="#FFF8EC"/><ellipse cx="53.4" cy="20.3" rx="5.8" ry="4.4" transform="rotate(358 53.4 20.3)" fill="#FFF8EC"/><ellipse cx="44.0" cy="72.7" rx="4.9" ry="3.9" transform="rotate(317 44.0 72.7)" fill="#FFF8EC"/><ellipse cx="35.3" cy="34.7" rx="5.5" ry="3.8" transform="rotate(328 35.3 34.7)" fill="#FFF8EC"/><ellipse cx="32.3" cy="31.4" rx="6.2" ry="3.8" transform="rotate(152 32.3 31.4)" fill="#FFF8EC"/><ellipse cx="79.8" cy="45.3" rx="6.1" ry="3.8" transform="rotate(232 79.8 45.3)" fill="#FFF8EC"/><ellipse cx="62.9" cy="50.9" rx="4.9" ry="4.6" transform="rotate(119 62.9 50.9)" fill="#FFF8EC"/><rect x="39.4" y="27.5" width="10" height="7" rx="2.5" transform="rotate(212 44.4 31.0)" fill="#EBA3A6"/><rect x="40.4" y="54.9" width="10" height="7" rx="2.5" transform="rotate(267 45.4 58.4)" fill="#EBA3A6"/><rect x="55.6" y="60.9" width="10" height="7" rx="2.5" transform="rotate(355 60.6 64.4)" fill="#EBA3A6"/><rect x="49.3" y="62.1" width="10" height="7" rx="2.5" transform="rotate(186 54.3 65.6)" fill="#EBA3A6"/><rect x="58.7" y="42.8" width="10" height="7" rx="2.5" transform="rotate(119 63.7 46.3)" fill="#EBA3A6"/><rect x="63.5" y="25.8" width="10" height="7" rx="2.5" transform="rotate(267 68.5 29.3)" fill="#EBA3A6"/><path d="M57.9 49.6l4 9h-8z" transform="rotate(93 57.9 54.6)" fill="#8FA36A"/><path d="M33.0 48.3l4 9h-8z" transform="rotate(316 33.0 53.3)" fill="#8FA36A"/><path d="M69.6 29.0l4 9h-8z" transform="rotate(199 69.6 34.0)" fill="#8FA36A"/><path d="M38.3 61.3l4 9h-8z" transform="rotate(156 38.3 66.3)" fill="#8FA36A"/><path d="M48.1 40.3a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(20 52.1 40.3)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M45.1 78.1a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(17 49.1 78.1)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M37.3 43.8a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(202 41.3 43.8)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M64.4 36.0a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(117 68.4 36.0)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M62.2 43.6a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(167 66.2 43.6)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><path d="M30.7 61.6a4 3.4 0 0 1 8 0h-2.6v3h-2.8v-3z" transform="rotate(319 34.7 61.6)" fill="#CDB797" stroke="#9C8462" stroke-width=".6"/><circle cx="70.6" cy="55.2" r=".7" fill="#2B2320"/><circle cx="40.8" cy="64.8" r=".7" fill="#2B2320"/><circle cx="56.7" cy="22.4" r=".7" fill="#2B2320"/><circle cx="47.8" cy="34.0" r=".7" fill="#2B2320"/><circle cx="34.4" cy="48.5" r=".7" fill="#2B2320"/><circle cx="61.1" cy="33.5" r=".7" fill="#2B2320"/><circle cx="54.6" cy="70.5" r=".7" fill="#2B2320"/><circle cx="76.8" cy="55.1" r=".7" fill="#2B2320"/><circle cx="29.7" cy="59.1" r=".7" fill="#2B2320"/><circle cx="45.9" cy="70.7" r=".7" fill="#2B2320"/><circle cx="48.7" cy="43.0" r=".7" fill="#2B2320"/><circle cx="37.8" cy="35.5" r=".7" fill="#2B2320"/><circle cx="54.2" cy="42.7" r=".7" fill="#2B2320"/><circle cx="58.7" cy="69.4" r=".7" fill="#2B2320"/><circle cx="59.1" cy="60.1" r=".7" fill="#2B2320"/><circle cx="29.2" cy="46.4" r=".7" fill="#2B2320"/><circle cx="62.8" cy="66.8" r=".7" fill="#2B2320"/><circle cx="33.4" cy="66.5" r=".7" fill="#2B2320"/><circle cx="47.2" cy="30.5" r=".7" fill="#2B2320"/><circle cx="55.7" cy="28.8" r=".7" fill="#2B2320"/><circle cx="50.2" cy="16.3" r=".7" fill="#2B2320"/><circle cx="52.0" cy="48.0" r=".7" fill="#2B2320"/><path d="M43.3 29.0c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(37 43.3 29.0)" fill="#2F8A45"/><path d="M58.4 60.9c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(63 58.4 60.9)" fill="#2F8A45"/><path d="M52.2 74.6c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(34 52.2 74.6)" fill="#2F8A45"/><path d="M40.1 30.3c3-5 9-5 11 0c-3 4-8 4-11 0z" transform="rotate(249 40.1 30.3)" fill="#2F8A45"/></svg></div>
+  <div class="item-txt"><h4>Pizza Capricciosa</h4><p><span data-fr>Tomate jaune, fior di latte, basilic, jambon cuit, artichauts, champignons, poudre d&#x27;olives.</span><span data-en>Yellow tomato, fior di latte, basil, cooked ham, artichokes, mushrooms, olive powder.</span></p></div>
+  <button type="button" class="add" data-add="capricciosa" aria-label="Ajouter Pizza Capricciosa à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="truffana" data-name="Pizza Truffana">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="81.6" cy="18.0" r="2.4" fill="#6B3A1E" opacity="0.46"/><circle cx="94.0" cy="59.4" r="2.4" fill="#6B3A1E" opacity="0.39"/><circle cx="89.4" cy="71.7" r="1.9" fill="#6B3A1E" opacity="0.57"/><circle cx="15.7" cy="79.1" r="2.3" fill="#6B3A1E" opacity="0.74"/><circle cx="5.1" cy="47.6" r="2.3" fill="#6B3A1E" opacity="0.56"/><circle cx="94.4" cy="57.1" r="1.3" fill="#6B3A1E" opacity="0.52"/><circle cx="20.5" cy="16.0" r="2.5" fill="#6B3A1E" opacity="0.50"/><circle cx="88.5" cy="73.3" r="2.4" fill="#6B3A1E" opacity="0.57"/><circle cx="79.8" cy="16.3" r="1.6" fill="#6B3A1E" opacity="0.45"/><circle cx="50" cy="50" r="40" fill="#D8C49A"/><path d="M48.9 61.8q2-5 6-2q4-3 4 2q-2 4-5 2q-3 0-5-2z" fill="#FFFFFF" opacity=".95"/><path d="M54.2 50.0q2-5 6-2q4-3 4 2q-2 4-5 2q-3 0-5-2z" fill="#FFFFFF" opacity=".95"/><path d="M33.7 49.2q2-5 6-2q4-3 4 2q-2 4-5 2q-3 0-5-2z" fill="#FFFFFF" opacity=".95"/><path d="M48.9 35.8q2-5 6-2q4-3 4 2q-2 4-5 2q-3 0-5-2z" fill="#FFFFFF" opacity=".95"/><path d="M50.3 41.4q2-5 6-2q4-3 4 2q-2 4-5 2q-3 0-5-2z" fill="#FFFFFF" opacity=".95"/><path d="M54.8 61.8q2-5 6-2q4-3 4 2q-2 4-5 2q-3 0-5-2z" fill="#FFFFFF" opacity=".95"/><circle cx="51.3" cy="42.9" r="1.1" fill="#3A2A20"/><circle cx="39.9" cy="64.0" r="0.9" fill="#3A2A20"/><circle cx="42.8" cy="74.8" r="0.8" fill="#3A2A20"/><circle cx="49.1" cy="42.1" r="1.2" fill="#3A2A20"/><circle cx="40.4" cy="17.7" r="1.6" fill="#3A2A20"/><circle cx="28.3" cy="45.4" r="0.8" fill="#3A2A20"/><circle cx="53.4" cy="42.4" r="1.4" fill="#3A2A20"/><circle cx="45.9" cy="16.7" r="1.1" fill="#3A2A20"/><circle cx="28.2" cy="69.6" r="1.1" fill="#3A2A20"/><circle cx="61.9" cy="44.7" r="1.2" fill="#3A2A20"/><circle cx="51.2" cy="70.6" r="1.1" fill="#3A2A20"/><circle cx="45.0" cy="20.3" r="1.6" fill="#3A2A20"/><circle cx="51.0" cy="35.5" r="1.2" fill="#3A2A20"/><circle cx="50.1" cy="30.4" r="1.4" fill="#3A2A20"/><circle cx="68.4" cy="39.1" r="1.0" fill="#3A2A20"/><circle cx="81.5" cy="55.0" r="0.9" fill="#3A2A20"/><path d="M50 37c9 0 14 6 13 13s-7 12-14 11-12-5-11-12 4-12 12-12z" fill="#FFFDF6"/><circle cx="50" cy="50" r="6" fill="#F5B400"/><circle cx="48" cy="48" r="1.6" fill="#FFE07A"/></svg></div>
+  <div class="item-txt"><h4>Pizza Truffana</h4><p><span data-fr>Crème de truffe, stracciatella de burrata, œuf.</span><span data-en>Truffle cream, burrata stracciatella, egg.</span></p></div>
+  <button type="button" class="add" data-add="truffana" aria-label="Ajouter Pizza Truffana à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="gustoso" data-name="Pizza Gustoso">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="18.1" cy="81.7" r="2.2" fill="#6B3A1E" opacity="0.64"/><circle cx="23.8" cy="13.4" r="1.7" fill="#6B3A1E" opacity="0.58"/><circle cx="94.4" cy="42.5" r="2.2" fill="#6B3A1E" opacity="0.36"/><circle cx="56.5" cy="5.5" r="1.9" fill="#6B3A1E" opacity="0.74"/><circle cx="56.3" cy="5.4" r="1.5" fill="#6B3A1E" opacity="0.60"/><circle cx="70.9" cy="10.1" r="1.2" fill="#6B3A1E" opacity="0.68"/><circle cx="86.5" cy="23.6" r="1.5" fill="#6B3A1E" opacity="0.52"/><circle cx="8.2" cy="33.3" r="2.0" fill="#6B3A1E" opacity="0.40"/><circle cx="61.0" cy="6.4" r="1.7" fill="#6B3A1E" opacity="0.63"/><circle cx="50" cy="50" r="40" fill="#5E9B3C"/><ellipse cx="44.2" cy="47.1" rx="5.5" ry="4.0" transform="rotate(115 44.2 47.1)" fill="#FFF8EC"/><ellipse cx="72.0" cy="49.0" rx="6.3" ry="4.2" transform="rotate(338 72.0 49.0)" fill="#FFF8EC"/><ellipse cx="68.3" cy="35.1" rx="5.6" ry="4.6" transform="rotate(253 68.3 35.1)" fill="#FFF8EC"/><ellipse cx="61.6" cy="48.2" rx="5.5" ry="3.8" transform="rotate(303 61.6 48.2)" fill="#FFF8EC"/><ellipse cx="72.8" cy="39.1" rx="5.4" ry="3.9" transform="rotate(150 72.8 39.1)" fill="#FFF8EC"/><ellipse cx="28.2" cy="38.9" rx="5.2" ry="4.1" transform="rotate(75 28.2 38.9)" fill="#FFF8EC"/><ellipse cx="19.6" cy="42.0" rx="4.7" ry="4.7" transform="rotate(259 19.6 42.0)" fill="#FFF8EC"/><path d="M39.5 78.9q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(148 43.5 78.9)" fill="#B5321F"/><path d="M23.7 54.2q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(10 27.7 54.2)" fill="#B5321F"/><path d="M48.0 50.3q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(335 52.0 50.3)" fill="#B5321F"/><path d="M60.7 46.5q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(261 64.7 46.5)" fill="#B5321F"/><path d="M31.7 74.1q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(89 35.7 74.1)" fill="#B5321F"/><path d="M23.9 42.8q2-4 5-2 4 0 3 3-3 3-5 2-4-1-3-3z" transform="rotate(190 27.9 42.8)" fill="#B5321F"/><path d="M67.9 66.9l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M74.4 50.9l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M68.0 30.9l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M48.7 21.0l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M26.9 29.9l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M34.9 42.0l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M36.1 62.4l4-2 3 2-4 2z" fill="#F5E3A3"/><path d="M40.8 22.4q3-2 6 0 1 3-1 4-4 1-5-1-1-3 0-3z" fill="#8B5A2B"/><path d="M51.0 74.2q3-2 6 0 1 3-1 4-4 1-5-1-1-3 0-3z" fill="#8B5A2B"/><path d="M63.1 43.7q3-2 6 0 1 3-1 4-4 1-5-1-1-3 0-3z" fill="#8B5A2B"/><path d="M23.7 36.1q3-2 6 0 1 3-1 4-4 1-5-1-1-3 0-3z" fill="#8B5A2B"/><path d="M29.9 63.6q3-2 6 0 1 3-1 4-4 1-5-1-1-3 0-3z" fill="#8B5A2B"/><path d="M50.3 60.2q3-2 6 0 1 3-1 4-4 1-5-1-1-3 0-3z" fill="#8B5A2B"/></svg></div>
+  <div class="item-txt"><h4>Pizza Gustoso</h4><p><span data-fr>Fior di latte, pesto de basilic, tomates cerises mi-séchées, copeaux de Grana Padano, noix.</span><span data-en>Fior di latte, basil pesto, semi-dried cherry tomatoes, Grana Padano shavings, walnuts.</span></p></div>
+  <button type="button" class="add" data-add="gustoso" aria-label="Ajouter Pizza Gustoso à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li></ul>
+</div>
+<div class="cat" id="cat-panuozzo">
+  <h3 class="cat-h"><span data-fr>Panuozzo</span><span data-en>Panuozzo</span></h3>
+  <ul class="items"><li class="item" data-key="pan_pastrami" data-name="Panuozzo Pastrami">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="76" rx="44" ry="6" fill="#000" opacity=".18"/><path d="M8 56q0-8 10-8h64q10 0 10 8v8q0 10-12 10H20Q8 74 8 64z" fill="#E3A857"/><path d="M16 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M29 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M42 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M55 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M68 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M81 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M18 47q4 -5 9 0" fill="#9C3B3B"/><path d="M34 47q4 -5 9 0" fill="#9C3B3B"/><path d="M50 47q4 -5 9 0" fill="#9C3B3B"/><path d="M66 47q4 -5 9 0" fill="#9C3B3B"/><path d="M82 47q4 -5 9 0" fill="#9C3B3B"/><circle cx="19.4" cy="49.0" r="3" fill="#fff"/><circle cx="34.7" cy="48.9" r="3" fill="#fff"/><circle cx="49.6" cy="49.3" r="3" fill="#fff"/><circle cx="64.0" cy="49.3" r="3" fill="#fff"/><circle cx="78.0" cy="48.6" r="3" fill="#fff"/><path d="M8 48q0-22 42-22t42 22q0 3-6 3H14q-6 0-6-3z" fill="#E8B062"/><path d="M20 36q8-6 18-4M58 32q10 0 16 5" stroke="#F6D594" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="1.6" fill="#6B3A1E" opacity=".5"/><circle cx="70" cy="38" r="2" fill="#6B3A1E" opacity=".45"/></svg></div>
+  <div class="item-txt"><h4>Panuozzo Pastrami</h4><p><span data-fr>Roquette, pesto, pastrami, stracciatella de burrata, crème balsamique à la fraise, tomates séchées.</span><span data-en>Rocket, pesto, pastrami, burrata stracciatella, strawberry balsamic cream, dried tomatoes.</span></p></div>
+  <button type="button" class="add" data-add="pan_pastrami" aria-label="Ajouter Panuozzo Pastrami à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="pan_salami" data-name="Panuozzo Salami piquant">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="76" rx="44" ry="6" fill="#000" opacity=".18"/><path d="M8 56q0-8 10-8h64q10 0 10 8v8q0 10-12 10H20Q8 74 8 64z" fill="#E3A857"/><path d="M16 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M29 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M42 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M55 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M68 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M81 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M18 47q4 -5 9 0" fill="#A3262A"/><path d="M34 47q4 -5 9 0" fill="#A3262A"/><path d="M50 47q4 -5 9 0" fill="#A3262A"/><path d="M66 47q4 -5 9 0" fill="#A3262A"/><path d="M82 47q4 -5 9 0" fill="#A3262A"/><circle cx="20.1" cy="49.6" r="3" fill="#fff"/><circle cx="36.8" cy="48.6" r="3" fill="#fff"/><circle cx="51.1" cy="49.4" r="3" fill="#fff"/><circle cx="65.6" cy="48.2" r="3" fill="#fff"/><circle cx="78.1" cy="48.8" r="3" fill="#fff"/><path d="M8 48q0-22 42-22t42 22q0 3-6 3H14q-6 0-6-3z" fill="#E8B062"/><path d="M20 36q8-6 18-4M58 32q10 0 16 5" stroke="#F6D594" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="1.6" fill="#6B3A1E" opacity=".5"/><circle cx="70" cy="38" r="2" fill="#6B3A1E" opacity=".45"/></svg></div>
+  <div class="item-txt"><h4>Panuozzo Salami piquant</h4><p><span data-fr>Roquette, pesto, salami piquant, stracciatella de burrata, crème balsamique, tomates séchées.</span><span data-en>Rocket, pesto, spicy salami, burrata stracciatella, balsamic cream, dried tomatoes.</span></p></div>
+  <button type="button" class="add" data-add="pan_salami" aria-label="Ajouter Panuozzo Salami piquant à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="pan_speck" data-name="Panuozzo Speck">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="76" rx="44" ry="6" fill="#000" opacity=".18"/><path d="M8 56q0-8 10-8h64q10 0 10 8v8q0 10-12 10H20Q8 74 8 64z" fill="#E3A857"/><path d="M16 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M29 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M42 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M55 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M68 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M81 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M18 47q4 -5 9 0" fill="#B4554B"/><path d="M34 47q4 -5 9 0" fill="#B4554B"/><path d="M50 47q4 -5 9 0" fill="#B4554B"/><path d="M66 47q4 -5 9 0" fill="#B4554B"/><path d="M82 47q4 -5 9 0" fill="#B4554B"/><circle cx="18.7" cy="49.3" r="3" fill="#fff"/><circle cx="34.3" cy="48.4" r="3" fill="#fff"/><circle cx="50.0" cy="49.0" r="3" fill="#fff"/><circle cx="64.9" cy="48.9" r="3" fill="#fff"/><circle cx="79.1" cy="48.5" r="3" fill="#fff"/><path d="M8 48q0-22 42-22t42 22q0 3-6 3H14q-6 0-6-3z" fill="#E8B062"/><path d="M20 36q8-6 18-4M58 32q10 0 16 5" stroke="#F6D594" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="1.6" fill="#6B3A1E" opacity=".5"/><circle cx="70" cy="38" r="2" fill="#6B3A1E" opacity=".45"/></svg></div>
+  <div class="item-txt"><h4>Panuozzo Speck</h4><p><span data-fr>Roquette, pesto, speck, stracciatella de burrata, crème balsamique, tomates séchées.</span><span data-en>Rocket, pesto, speck, burrata stracciatella, balsamic cream, dried tomatoes.</span></p></div>
+  <button type="button" class="add" data-add="pan_speck" aria-label="Ajouter Panuozzo Speck à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="pan_jambon" data-name="Panuozzo Jambon">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="76" rx="44" ry="6" fill="#000" opacity=".18"/><path d="M8 56q0-8 10-8h64q10 0 10 8v8q0 10-12 10H20Q8 74 8 64z" fill="#E3A857"/><path d="M16 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M29 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M42 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M55 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M68 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M81 44l3-3 2 2 2-2 3 3" fill="none" stroke="#4C9A3A" stroke-width="1.8" stroke-linecap="round"/><path d="M18 47q4 -5 9 0" fill="#EBA3A6"/><path d="M34 47q4 -5 9 0" fill="#EBA3A6"/><path d="M50 47q4 -5 9 0" fill="#EBA3A6"/><path d="M66 47q4 -5 9 0" fill="#EBA3A6"/><path d="M82 47q4 -5 9 0" fill="#EBA3A6"/><circle cx="20.7" cy="49.6" r="3" fill="#fff"/><circle cx="35.1" cy="49.0" r="3" fill="#fff"/><circle cx="49.6" cy="50.0" r="3" fill="#fff"/><circle cx="64.2" cy="48.3" r="3" fill="#fff"/><circle cx="79.0" cy="48.5" r="3" fill="#fff"/><path d="M8 48q0-22 42-22t42 22q0 3-6 3H14q-6 0-6-3z" fill="#E8B062"/><path d="M20 36q8-6 18-4M58 32q10 0 16 5" stroke="#F6D594" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="28" cy="40" r="1.6" fill="#6B3A1E" opacity=".5"/><circle cx="70" cy="38" r="2" fill="#6B3A1E" opacity=".45"/></svg></div>
+  <div class="item-txt"><h4>Panuozzo Jambon</h4><p><span data-fr>Roquette, pesto, jambon, stracciatella de burrata, crème balsamique, tomates séchées.</span><span data-en>Rocket, pesto, ham, burrata stracciatella, balsamic cream, dried tomatoes.</span></p></div>
+  <button type="button" class="add" data-add="pan_jambon" aria-label="Ajouter Panuozzo Jambon à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li></ul>
+</div>
+<div class="cat" id="cat-desserts">
+  <h3 class="cat-h"><span data-fr>Desserts</span><span data-en>Desserts</span></h3>
+  <ul class="items"><li class="item" data-key="tiramisu" data-name="Tiramisu classique">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="82" rx="40" ry="6" fill="#000" opacity=".18"/><rect x="16" y="30" width="68" height="50" rx="6" fill="#F6EAD2"/><rect x="16" y="44" width="68" height="8" fill="#B07A4A"/><rect x="16" y="62" width="68" height="8" fill="#B07A4A"/><rect x="16" y="28" width="68" height="9" rx="4" fill="#6B4024"/><path d="M16 37h68" stroke="#4A2A16" stroke-width="1" opacity=".3"/></svg></div>
+  <div class="item-txt"><h4>Tiramisu classique</h4><p><span data-fr>La recette maison, sans œuf.</span><span data-en>The house recipe, egg-free.</span></p></div>
+  <button type="button" class="add" data-add="tiramisu" aria-label="Ajouter Tiramisu classique à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="tiramisu_spec" data-name="Tiramisu spéculos">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="82" rx="40" ry="6" fill="#000" opacity=".18"/><rect x="16" y="30" width="68" height="50" rx="6" fill="#F6EAD2"/><rect x="16" y="44" width="68" height="8" fill="#B07A4A"/><rect x="16" y="62" width="68" height="8" fill="#B07A4A"/><rect x="16" y="28" width="68" height="9" rx="4" fill="#A8672F"/><path d="M26 34l4-2 3 2M48 31l5-2 2 3M66 34l4-3 3 3" stroke="#7A4A22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M16 37h68" stroke="#4A2A16" stroke-width="1" opacity=".3"/></svg></div>
+  <div class="item-txt"><h4>Tiramisu spéculos</h4><p><span data-fr>Version spéculos.</span><span data-en>Speculoos version.</span></p></div>
+  <button type="button" class="add" data-add="tiramisu_spec" aria-label="Ajouter Tiramisu spéculos à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li><li class="item" data-key="nutella" data-name="Pizza Nutella">
+  <div class="item-art"><svg class="pz" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#E3A857"/><circle cx="50" cy="50" r="48" fill="url(#crustG)"/><circle cx="52.6" cy="5.1" r="1.5" fill="#6B3A1E" opacity="0.46"/><circle cx="11.5" cy="73.2" r="2.2" fill="#6B3A1E" opacity="0.70"/><circle cx="87.3" cy="75.2" r="1.8" fill="#6B3A1E" opacity="0.50"/><circle cx="94.6" cy="44.0" r="1.8" fill="#6B3A1E" opacity="0.64"/><circle cx="13.9" cy="76.9" r="1.9" fill="#6B3A1E" opacity="0.42"/><circle cx="80.4" cy="83.2" r="2.3" fill="#6B3A1E" opacity="0.50"/><circle cx="57.3" cy="5.6" r="1.8" fill="#6B3A1E" opacity="0.60"/><circle cx="10.3" cy="71.1" r="1.3" fill="#6B3A1E" opacity="0.75"/><circle cx="68.1" cy="8.8" r="1.6" fill="#6B3A1E" opacity="0.51"/><circle cx="50" cy="50" r="40" fill="#5B3320"/><circle cx="31.9" cy="59.8" r=".8" fill="#FFF"/><circle cx="27.4" cy="59.0" r=".8" fill="#FFF"/><circle cx="72.5" cy="58.2" r=".8" fill="#FFF"/><circle cx="42.3" cy="66.0" r=".8" fill="#FFF"/><circle cx="58.7" cy="28.8" r=".8" fill="#FFF"/><circle cx="77.1" cy="40.2" r=".8" fill="#FFF"/><circle cx="58.7" cy="17.0" r=".8" fill="#FFF"/><circle cx="78.6" cy="71.8" r=".8" fill="#FFF"/><circle cx="73.9" cy="62.0" r=".8" fill="#FFF"/><circle cx="27.1" cy="35.0" r=".8" fill="#FFF"/><circle cx="62.4" cy="69.4" r=".8" fill="#FFF"/><circle cx="37.0" cy="39.1" r=".8" fill="#FFF"/><circle cx="31.3" cy="23.3" r=".8" fill="#FFF"/><circle cx="34.8" cy="59.1" r=".8" fill="#FFF"/><circle cx="66.4" cy="19.1" r=".8" fill="#FFF"/><circle cx="30.6" cy="77.8" r=".8" fill="#FFF"/><circle cx="35.9" cy="59.3" r=".8" fill="#FFF"/><circle cx="18.9" cy="51.1" r=".8" fill="#FFF"/><circle cx="53.1" cy="25.8" r=".8" fill="#FFF"/><circle cx="51.9" cy="82.1" r=".8" fill="#FFF"/><circle cx="46.2" cy="40.9" r=".8" fill="#FFF"/><circle cx="35.7" cy="75.3" r=".8" fill="#FFF"/><circle cx="20.2" cy="56.8" r=".8" fill="#FFF"/><circle cx="39.5" cy="18.5" r=".8" fill="#FFF"/></svg></div>
+  <div class="item-txt"><h4>Pizza Nutella</h4><p><span data-fr>Pâte à pizza et pâte à tartiner.</span><span data-en>Pizza dough with chocolate-hazelnut spread.</span></p></div>
+  <button type="button" class="add" data-add="nutella" aria-label="Ajouter Pizza Nutella à la commande"><span aria-hidden="true">+</span><b class="badge" hidden>0</b></button>
+</li></ul>
+</div>
+      <p class="note"><span data-fr>Carte reprise de leur page de livraison (décembre 2026)&nbsp;; disponibilités et prix à confirmer sur place. Allergies&nbsp;: demandez directement à l'équipe.</span><span data-en>Menu taken from their delivery page (December 2026); availability and prices to be confirmed in store. Allergies: ask the team directly.</span></p>
+    </section>
+
+    <section class="screen" id="avis" aria-labelledby="h-avis">
+      <div class="screen-h"><h2 id="h-avis"><span data-fr>Avis</span><span data-en>Reviews</span></h2><small><span data-fr>Thèmes résumés, pas de citations</span><span data-en>Summarised themes, no quotes</span></small></div>
+      <div class="score">
+        <span class="big">5,0</span>
+        <div><div class="stars" aria-hidden="true">★★★★★</div><p><span data-fr>55 avis Google au 2 décembre 2026 — une pizzeria ouverte cet automne.</span><span data-en>55 Google reviews as of 2 December 2026 — a pizzeria that opened this autumn.</span></p></div>
+      </div>
+      <ul class="notifs">
+        <li class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF4E2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21V8M12 9c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4zm0 5c-3 0-4-2-4-4 3 0 4 2 4 4zm0 0c3 0 4-2 4-4-3 0-4 2-4 4z"/></svg></span><div><h3><span data-fr>La pâte, avant tout</span><span data-en>The dough comes first</span></h3><p><span data-fr>Légère, aérée, bien cuite&nbsp;: on en parle dans presque chaque avis, et on ne se sent pas lourd après.</span><span data-en>Light, airy, well baked: it comes up in almost every review, and it doesn't leave you feeling heavy.</span></p><small><span data-fr>d'après les avis Google</span><span data-en>from Google reviews</span></small></div></li>
+        <li class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF4E2" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 12 5 20 4c0 9-5 15-15 15zM5 19l8-8"/></svg></span><div><h3><span data-fr>De bons produits, bien garnis</span><span data-en>Good produce, generous toppings</span></h3><p><span data-fr>Les clients relèvent la qualité des ingrédients et des pizzas généreuses, pleines de goût.</span><span data-en>Customers point to quality ingredients and generous, flavourful pizzas.</span></p><small><span data-fr>d'après les avis Google</span><span data-en>from Google reviews</span></small></div></li>
+        <li class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF4E2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.3 2 4 2s3-.5 4-2M9 9.5h.01M15 9.5h.01"/></svg></span><div><h3><span data-fr>Une équipe qui conseille</span><span data-en>A team that helps you choose</span></h3><p><span data-fr>Accueil souriant, personnel aimable, de bons conseils quand on hésite entre deux pizzas.</span><span data-en>A smiling welcome, kind staff and good advice when you can't decide.</span></p><small><span data-fr>d'après les avis Google</span><span data-en>from Google reviews</span></small></div></li>
+        <li class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF4E2" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><div><h3><span data-fr>Rapide, et ça arrive chaud</span><span data-en>Quick, and it arrives hot</span></h3><p><span data-fr>Préparation rapide&nbsp;; les commandes livrées arrivent encore bien chaudes.</span><span data-en>Fast preparation; delivered orders still arrive piping hot.</span></p><small><span data-fr>d'après les avis Google</span><span data-en>from Google reviews</span></small></div></li>
+        <li class="notif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF4E2" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><h3><span data-fr>Les panuozzi et le tiramisu</span><span data-en>The panuozzi and the tiramisu</span></h3><p><span data-fr>Au-delà des pizzas, ce sont les deux spécialités qu'on cite le plus souvent.</span><span data-en>Beyond the pizzas, these are the two specialities people mention most.</span></p><small><span data-fr>d'après les avis Google</span><span data-en>from Google reviews</span></small></div></li>
+      </ul>
+    </section>
+
+    <section class="screen" id="infos" aria-labelledby="h-infos">
+      <div class="screen-h"><h2 id="h-infos"><span data-fr>Infos</span><span data-en>Info</span></h2><small class="status-small"></small></div>
+      <div class="infos">
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F6C445" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-fr>Horaires</span><span data-en>Opening hours</span></h3>
+          <ul class="hours">
+            <li data-day="2"><span data-fr>Mardi</span><span data-en>Tuesday</span><span>11:00–14:00 · 18:00–00:00</span></li>
+            <li data-day="3"><span data-fr>Mercredi</span><span data-en>Wednesday</span><span>11:00–14:00 · 18:00–00:00</span></li>
+            <li data-day="4"><span data-fr>Jeudi</span><span data-en>Thursday</span><span>11:00–14:00 · 18:00–00:00</span></li>
+            <li data-day="5"><span data-fr>Vendredi</span><span data-en>Friday</span><span>11:00–14:00 · 18:00–00:00</span></li>
+            <li data-day="6"><span data-fr>Samedi</span><span data-en>Saturday</span><span>18:00–01:00</span></li>
+            <li data-day="0"><span data-fr>Dimanche</span><span data-en>Sunday</span><span>18:00–01:00</span></li>
+            <li data-day="1" class="off"><span data-fr>Lundi</span><span data-en>Monday</span><span><span data-fr>Fermé</span><span data-en>Closed</span></span></li>
+          </ul>
+          <p class="small"><span data-fr>D'après Google (décembre 2026). Leur Instagram indique aussi un service de midi le week-end — à confirmer.</span><span data-en>From Google (December 2026). Their Instagram also mentions weekend lunch service — to be confirmed.</span></p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F6C445" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-fr>Adresse</span><span data-en>Address</span></h3>
+          <p class="addr">Chemin des Côtes 3<br>1020 Renens VD</p>
+          <div class="links">
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chemin%20des%20C%C3%B4tes%203%2C%201020%20Renens" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span> ↗</a>
+            <a href="tel:+41779833223">077 983 32 23</a>
+          </div>
+          <div class="mapbox">
+            <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Chemin%20des%20C%C3%B4tes%203%2C%201020%20Renens&amp;output=embed" data-title="Carte : Chemin des Côtes 3, Renens"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+          </div>
+        </div>
+        <div class="card wide">
+          <h3><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F6C445" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-fr>Contact</span><span data-en>Contact</span></h3>
+          <div class="links">
+            <a href="tel:+41779833223"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></svg><span data-fr>Appeler</span><span data-en>Call</span></a>
+            <a href="https://wa.me/41779833223?text=Bonjour%20Gustoso%2C%20je%20voudrais%20passer%20une%20commande%20%C3%A0%20emporter%20%28vu%20sur%20votre%20site%29.%20Merci%20%21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>WhatsApp</a>
+            <a href="https://www.instagram.com/gustoso_italianfood/" target="_blank" rel="noopener">Instagram @gustoso_italianfood</a>
+          </div>
+          <p class="small"><span data-fr>À emporter. Livraison&nbsp;: zone et conditions à confirmer. Moyens de paiement&nbsp;: à confirmer.</span><span data-en>Takeaway. Delivery: area and terms to be confirmed. Payment methods: to be confirmed.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="f-name">Gustoso</span>
+      <span>Chemin des Côtes 3 · 1020 Renens · 077 983 32 23</span>
+      <span><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Carte d'après leur page de livraison, avis résumés d'après Google (décembre 2026). Illustrations originales.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Menu from their delivery page, reviews summarised from Google (December 2026). Original illustrations.</span></span>
+    </footer>
+  </main>
+
+  <aside class="sheet" id="commande" aria-labelledby="h-order">
+    <div class="sheet-head">
+      <span class="oven-glow"><svg class="oven" viewBox="0 0 64 56" aria-hidden="true">
+<path d="M4 50V30C4 14 17 4 32 4s28 10 28 26v20z" fill="#B9532F"/>
+<path d="M4 50V30C4 14 17 4 32 4s28 10 28 26v20z" fill="none" stroke="#7E3219" stroke-width="2"/>
+<path d="M10 22h8M22 12h8M36 12h8M46 22h8M8 34h8M48 34h8" stroke="#8E3B1F" stroke-width="2" stroke-linecap="round"/>
+<path d="M18 50V38a14 12 0 0 1 28 0v12z" fill="#1A0E0A"/>
+<g class="fire"><path d="M24 50c-2-6 3-8 3-13 3 3 3 6 5 6 1-3 0-7 2-10 4 5 7 9 6 17z" fill="#F6C445"/><path d="M28 50c0-4 3-5 3-8 2 2 3 4 4 4 1-2 1-3 1-4 3 3 3 6 2 8z" fill="#E8442E"/></g>
+<rect x="2" y="49" width="60" height="5" rx="2" fill="#5A2614"/></svg></span>
+      <div><h2 id="h-order"><span data-fr>Ma commande</span><span data-en>My order</span></h2><p><span data-fr>Préparée ici, envoyée par WhatsApp</span><span data-en>Built here, sent via WhatsApp</span></p></div>
+      <button type="button" class="x" data-close-sheet aria-label="Fermer">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="needs-js">
+        <ul class="lines" aria-live="polite"></ul>
+        <p class="empty"><span data-fr>Le four est vide. Touchez + sur une pizza de la carte pour l'enfourner.</span><span data-en>The oven is empty. Tap + on a pizza in the menu to put it in.</span></p>
+      </div>
+      <fieldset class="field needs-js">
+        <legend><span data-fr>Comment&nbsp;?</span><span data-en>How?</span></legend>
+        <div class="seg">
+          <label><input type="radio" name="mode" value="emporter" checked><span><span data-fr>À emporter</span><span data-en>Takeaway</span></span></label>
+          <label><input type="radio" name="mode" value="livraison"><span><span data-fr>Livraison (à confirmer)</span><span data-en>Delivery (tbc)</span></span></label>
+        </div>
+      </fieldset>
+      <label class="field needs-js addr-field" hidden><span><span data-fr>Adresse de livraison</span><span data-en>Delivery address</span></span><input class="in" id="o-addr" autocomplete="street-address"></label>
+      <label class="field needs-js"><span><span data-fr>Pour quand&nbsp;?</span><span data-en>When?</span></span>
+        <select class="in" id="o-time">
+          <option value="dès que possible">Dès que possible / ASAP</option>
+          <option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
+          <option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+        </select>
+      </label>
+      <label class="field needs-js"><span><span data-fr>Votre prénom</span><span data-en>Your first name</span></span><input class="in" id="o-name" autocomplete="given-name"></label>
+      <label class="field needs-js"><span><span data-fr>Remarque (optionnel)</span><span data-en>Note (optional)</span></span><input class="in" id="o-note"></label>
+      <div class="field needs-js"><span><span data-fr>Aperçu du message</span><span data-en>Message preview</span></span><div class="preview" id="o-preview"></div></div>
+      <a class="btn btn-wa" id="o-send" href="https://wa.me/41779833223?text=Bonjour%20Gustoso%2C%20je%20voudrais%20passer%20une%20commande%20%C3%A0%20emporter%20%28vu%20sur%20votre%20site%29.%20Merci%20%21" target="_blank" rel="noopener"><span class="shine" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg><span data-fr>Commander / réserver sur WhatsApp</span><span data-en>Order / reserve on WhatsApp</span></a>
+      <p class="fine"><span data-fr>Paiement sur place. Rien n'est envoyé tant que vous n'appuyez pas sur «&nbsp;Envoyer&nbsp;» dans WhatsApp.</span><span data-en>Pay in store. Nothing is sent until you press "Send" in WhatsApp.</span></p>
+      <p class="fine"><span data-fr>Pas WhatsApp&nbsp;?</span><span data-en>No WhatsApp?</span> <a class="call" href="tel:+41779833223"><span data-fr>Appeler pour commander</span><span data-en>Call to order</span> · 077 983 32 23</a></p>
+    </div>
+  </aside>
+</div>
+
+<nav class="tabbar" aria-label="Navigation">
+  <a class="tab" href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-fr>Accueil</span><span data-en>Home</span></a>
+  <a class="tab" href="#carte" data-tab="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c6-3 12-3 18 0L12 21z"/><circle cx="10" cy="9" r="1.3" fill="currentColor"/><circle cx="14" cy="12" r="1.3" fill="currentColor"/></svg><span data-fr>Carte</span><span data-en>Menu</span></a>
+  <a class="oven-btn oven-glow" href="#commande" data-open-sheet aria-label="Ma commande"><svg class="oven" viewBox="0 0 64 56" aria-hidden="true">
+<path d="M4 50V30C4 14 17 4 32 4s28 10 28 26v20z" fill="#B9532F"/>
+<path d="M4 50V30C4 14 17 4 32 4s28 10 28 26v20z" fill="none" stroke="#7E3219" stroke-width="2"/>
+<path d="M10 22h8M22 12h8M36 12h8M46 22h8M8 34h8M48 34h8" stroke="#8E3B1F" stroke-width="2" stroke-linecap="round"/>
+<path d="M18 50V38a14 12 0 0 1 28 0v12z" fill="#1A0E0A"/>
+<g class="fire"><path d="M24 50c-2-6 3-8 3-13 3 3 3 6 5 6 1-3 0-7 2-10 4 5 7 9 6 17z" fill="#F6C445"/><path d="M28 50c0-4 3-5 3-8 2 2 3 4 4 4 1-2 1-3 1-4 3 3 3 6 2 8z" fill="#E8442E"/></g>
+<rect x="2" y="49" width="60" height="5" rx="2" fill="#5A2614"/></svg><b class="count" hidden>0</b></a>
+  <a class="tab" href="#avis" data-tab="avis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span data-fr>Avis</span><span data-en>Reviews</span></a>
+  <a class="tab" href="#infos" data-tab="infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><span data-fr>Infos</span><span data-en>Info</span></a>
+</nav>
+<div class="scrim" data-close-sheet></div>
+<template id="peel-tpl"><div class="fly"><div class="peel"><svg viewBox="0 0 120 50" aria-hidden="true"><rect x="64" y="21" width="54" height="8" rx="4" fill="#A66B37"/><ellipse cx="36" cy="25" rx="34" ry="23" fill="#D39A5C"/><ellipse cx="36" cy="25" rx="34" ry="23" fill="none" stroke="#A66B37" stroke-width="2"/></svg></div></div></template>
+
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+<script>
+(function(){
+  var WA='41779833223';
+  var body=document.body, root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function isEN(){return body.classList.contains('en')}
+
+  /* language */
+  function setLang(en){
+    body.classList.toggle('en',en); root.lang=en?'en':'fr';
+    document.querySelectorAll('.lang').forEach(function(b){b.innerHTML=en?'FR · <b>EN</b>':'<b>FR</b> · EN'});
+    try{localStorage.setItem('gustoso-lang',en?'en':'fr')}catch(e){}
+    status(); render();
+  }
+  document.querySelectorAll('.lang').forEach(function(b){b.addEventListener('click',function(){setLang(!isEN())})});
+
+  /* live status (Europe/Zurich) — Google hours */
+  var S={0:[[1080,1500]],1:[],2:[[660,840],[1080,1440]],3:[[660,840],[1080,1440]],4:[[660,840],[1080,1440]],5:[[660,840],[1080,1440]],6:[[1080,1500]]};
+  var DFR=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], DEN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function now(){
+    var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour)*60+(+p.minute)};
+  }
+  function hm(m){m=m%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+  function status(){
+    var n=now(),en=isEN(),open=null;
+    S[n.d].forEach(function(iv){if(n.m>=iv[0]&&n.m<iv[1])open=iv[1]});
+    var y=(n.d+6)%7;S[y].forEach(function(iv){if(iv[1]>1440&&n.m<iv[1]-1440)open=iv[1]});
+    var txt;
+    if(open!==null){txt=(en?'Open · until ':'Ouvert · jusqu’à ')+hm(open)}
+    else{
+      var found=null;
+      for(var k=0;k<8&&!found;k++){var d=(n.d+k)%7;S[d].forEach(function(iv){if(!found&&(k>0||iv[0]>n.m))found={d:d,k:k,t:iv[0]}})}
+      var when=found.k===0?(en?'today':'aujourd’hui'):found.k===1?(en?'tomorrow':'demain'):(en?DEN[found.d]:DFR[found.d]);
+      txt=(en?'Closed · opens ':'Fermé · ouvre ')+when+(en?' at ':' à ')+hm(found.t);
+    }
+    document.querySelectorAll('.pill.status').forEach(function(p){p.classList.toggle('open',open!==null);p.classList.toggle('closed',open===null);p.querySelector('.status-txt').textContent=txt});
+    var h=n.m<660?'Buongiorno !':n.m<1080?'Buon pomeriggio !':'Buonasera !';
+    document.querySelectorAll('.hello').forEach(function(e){e.textContent=h.replace(' !',' !')});
+    var today=n.m<180?(n.d+6)%7:n.d;
+    document.querySelectorAll('.hours li').forEach(function(li){li.classList.toggle('today',+li.dataset.day===today)});
+  }
+
+  /* order state */
+  var order={}, ordKeys=[];
+  var items={};
+  document.querySelectorAll('.item').forEach(function(li){items[li.dataset.key]={name:li.dataset.name,el:li}});
+  var linesEl=document.querySelector('.lines'), emptyEl=document.querySelector('.empty');
+  function count(){var c=0;for(var k in order)c+=order[k];return c}
+  function msg(){
+    var L=['Bonjour Gustoso, je voudrais commander (vu sur votre site) :'];
+    var any=false;
+    ordKeys.forEach(function(k){if(order[k]){any=true;L.push('- '+order[k]+' × '+items[k].name)}});
+    if(!any)L.push('- (à compléter)');
+    var mode=document.querySelector('input[name=mode]:checked').value;
+    var t=document.getElementById('o-time').value;
+    var when=t==='dès que possible'?'dès que possible':'pour '+t;
+    if(mode==='livraison'){var a=document.getElementById('o-addr').value.trim();L.push('En livraison (si possible), '+when+'.'+(a?' Adresse : '+a:''))}
+    else L.push('À emporter, '+when+'.');
+    var nm=document.getElementById('o-name').value.trim(); if(nm)L.push('Nom : '+nm);
+    var nt=document.getElementById('o-note').value.trim(); if(nt)L.push('Remarque : '+nt);
+    L.push('Paiement sur place. Merci !');
+    return L.join('\n');
+  }
+  function render(){
+    linesEl.innerHTML='';
+    ordKeys.forEach(function(k){
+      if(!order[k])return;
+      var li=document.createElement('li');
+      li.innerHTML='<span></span><span class="step"><button type="button" data-d="-1"></button><output></output><button type="button" data-d="1"></button></span>';
+      li.firstChild.textContent=items[k].name;
+      var b=li.querySelectorAll('button');
+      b[0].textContent='−';b[0].setAttribute('aria-label',(isEN()?'Remove one ':'Retirer une ')+items[k].name);
+      b[1].textContent='+';b[1].setAttribute('aria-label',(isEN()?'Add one ':'Ajouter une ')+items[k].name);
+      li.querySelector('output').textContent=order[k];
+      b[0].onclick=function(){change(k,-1)};b[1].onclick=function(){change(k,1)};
+      linesEl.appendChild(li);
+    });
+    var c=count();
+    emptyEl.hidden=c>0;
+    document.querySelectorAll('.count').forEach(function(e){e.hidden=c===0;e.textContent=c});
+    root.style.setProperty('--heat',Math.min(c,6)/6);
+    for(var k in items){var bd=items[k].el.querySelector('.badge');bd.hidden=!order[k];bd.textContent=order[k]||0}
+    var m=msg();
+    document.getElementById('o-preview').textContent=m;
+    document.getElementById('o-send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+  }
+  function change(k,d){
+    order[k]=Math.max(0,(order[k]||0)+d);
+    if(order[k]&&ordKeys.indexOf(k)<0)ordKeys.push(k);
+    render();
+  }
+  function visibleOven(){
+    var o=[].slice.call(document.querySelectorAll('.oven-btn')).filter(function(e){return e.offsetParent!==null});
+    if(window.innerWidth>=1100)return document.querySelector('.sheet-head .oven-glow');
+    return o[0];
+  }
+  /* signature: the pizza rides a wooden peel into the oven */
+  function fly(fromSvg,done){
+    var target=visibleOven();
+    if(reduce.matches||!target||!fromSvg||!fromSvg.animate){done();return}
+    var a=fromSvg.getBoundingClientRect(), b=target.getBoundingClientRect();
+    var f=document.getElementById('peel-tpl').content.firstElementChild.cloneNode(true);
+    var pz=fromSvg.cloneNode(true);pz.removeAttribute('role');pz.setAttribute('aria-hidden','true');f.appendChild(pz);
+    document.body.appendChild(f);
+    var x0=a.left+a.width/2-37,y0=a.top+a.height/2-20,x1=b.left+b.width/2-37,y1=b.top+b.height/2-22;
+    var anim=f.animate([
+      {transform:'translate('+x0+'px,'+y0+'px) scale(1)',opacity:0},
+      {transform:'translate('+(x0-12)+'px,'+(y0-8)+'px) scale(1)',opacity:1,offset:.15},
+      {transform:'translate('+((x0+x1)/2)+'px,'+(Math.min(y0,y1)-60)+'px) scale(.8)',opacity:1,offset:.6},
+      {transform:'translate('+x1+'px,'+y1+'px) scale(.3)',opacity:0}
+    ],{duration:720,easing:'cubic-bezier(.5,0,.3,1)'});
+    anim.onfinish=function(){f.remove();done();var ob=target.closest('.oven-btn')||target;ob.classList.remove('bump');void ob.offsetWidth;ob.classList.add('bump')};
+  }
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var k=btn.dataset.add, svg=items[k].el.querySelector('.item-art svg');
+      fly(svg,function(){change(k,1)});
+    });
+  });
+  document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){
+    document.querySelector('.addr-field').hidden=document.querySelector('input[name=mode]:checked').value!=='livraison';render()})});
+  ['o-time','o-name','o-note','o-addr'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
+
+  /* sheet */
+  var sheet=document.getElementById('commande'), lastFocus=null;
+  function sheetMode(){return window.innerWidth<1100}
+  function openSheet(e){
+    if(!sheetMode()){ if(e&&e.currentTarget.classList.contains('btn-wa')){e.preventDefault();sheet.querySelector('#o-send').focus()} else if(e)e.preventDefault(); return}
+    if(e)e.preventDefault();
+    lastFocus=document.activeElement;body.classList.add('sheet-open');sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
+    setTimeout(function(){sheet.querySelector('.x').focus()},50);
+  }
+  function closeSheet(){body.classList.remove('sheet-open');sheet.removeAttribute('role');sheet.removeAttribute('aria-modal');if(lastFocus)lastFocus.focus()}
+  document.querySelectorAll('[data-open-sheet]').forEach(function(a){a.addEventListener('click',openSheet)});
+  document.querySelectorAll('[data-close-sheet]').forEach(function(a){a.addEventListener('click',closeSheet)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&body.classList.contains('sheet-open'))closeSheet()});
+
+  /* active tab + category */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id;
+      document.querySelectorAll('[data-tab]').forEach(function(t){t.classList.toggle('on',t.dataset.tab===id);if(t.dataset.tab===id)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['accueil','carte','avis','infos'].forEach(function(id){io.observe(document.getElementById(id))});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var c=en.target.id.replace('cat-','');
+      document.querySelectorAll('[data-cat]').forEach(function(a){a.classList.toggle('on',a.dataset.cat===c)})}})},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.cat').forEach(function(c){io2.observe(c)});
+  }
+
+  var saved=null;try{saved=localStorage.getItem('gustoso-lang')}catch(e){}
+  setLang(saved==='en');
+  setInterval(status,60000);
+})();
+</script>
+</body>
+</html>

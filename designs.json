@@ -190,6 +190,23 @@
       ],
       "order_button": "Call for an appointment (landline tel:) + warning-light note builder",
       "photos": "5 Unsplash (labelled): night dashboard backdrop, workshop lift, cluster close-up, two mechanics, SUV in garage"
+    },
+    {
+      "slug": "gustoso-renens",
+      "date": "2026-12-02",
+      "archetype": "app",
+      "nav": "phone-app bottom tab bar with raised wood-oven button (mobile) / left icon rail with oven button (tablet+desktop); order lives in a bottom sheet / right drawer / sticky third pane",
+      "hero": "app home card: Italian greeting by time, live open/closed pill, giant Bagel Fat One wordmark, SVG Neapolitan pizza with ingredient chips orbiting it, WhatsApp + call buttons, fact chips",
+      "palette_family": "night aubergine/San Marzano/yellow tomato/burrata",
+      "display_font": "Bagel Fat One",
+      "body_font": "Outfit",
+      "signature": "tap + on an SVG pizza drawn from its real ingredients: it rides a wooden peel into the domed oven in the tab bar/rail, the oven fire glows hotter per pizza, and the sheet builds the French WhatsApp order",
+      "effects": [
+        "magicui orbiting-circles (ingredients around hero pizza)",
+        "magicui shine-border (WhatsApp buttons)"
+      ],
+      "order_button": "WhatsApp order sheet (wa.me/41779833223), takeaway / delivery tbc, time, name; pay in store",
+      "photos": "none — original SVG illustrations"
     }
   ]
 }
