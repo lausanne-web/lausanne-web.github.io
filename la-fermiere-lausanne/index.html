@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>La Fermière — fromagerie & crèmerie, Béthusy, Lausanne (maquette)</title>
+<meta name="description" content="Maquette de site pour La Fermière, fromagerie et crèmerie de l'avenue de Béthusy 86 à Lausanne : fromages suisses, crème, yaourts, fondue, horaires et commande par téléphone.">
+<meta name="theme-color" content="#F4EEDF">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --paper:#F4EEDF;--paper2:#EBE2CB;--ink:#1A1714;--muted:#5E554A;--green:#1F3B2D;--red:#C8102E;--rind:#8A5A2B;--butter:#F2C75C;--rule:#CFC3A6;
+  --display:'Abril Fatface','Newsreader',Georgia,serif;--body:'Newsreader',Georgia,serif;--label:'Work Sans',system-ui,sans-serif;
+  --gut:clamp(16px,4vw,48px);--folio:58px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(var(--folio) + env(safe-area-inset-bottom))}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,h4,p,figure,ol,ul{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.label{font:600 12px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase}
+
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(rgba(90,70,40,.10) 1px,transparent 1.2px);background-size:5px 5px}
+main,.banner{position:relative;z-index:1}
+
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:8px 16px;background:var(--green);color:var(--paper);font:500 13px/1.35 var(--label);text-align:center}
+.banner b{font-weight:700;letter-spacing:.04em}
+
+.page{max-width:1240px;margin:0 auto;padding:clamp(28px,6vh,64px) var(--gut) clamp(40px,9vh,96px);position:relative}
+.runhead{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:clamp(22px,4vh,40px);font:500 12px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.runhead b{color:var(--ink)}
+.kicker{display:inline-block;background:var(--red);color:#fff;padding:4px 10px;margin-bottom:14px}
+.h-sec{font:400 clamp(40px,7vw,92px)/.95 var(--display);letter-spacing:-.01em}
+.standfirst{font:italic 400 clamp(19px,2.2vw,25px)/1.4 var(--body);color:var(--muted);max-width:52ch;margin-top:16px}
+
+/* ===== COVER ===== */
+.cover{padding-top:clamp(14px,3vh,28px)}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 12px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;padding:6px 12px;font:700 12px/1 var(--label);letter-spacing:.1em;cursor:pointer;min-height:34px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.masthead{font:400 clamp(64px,17.2vw,232px)/.82 var(--display);letter-spacing:-.025em;margin:10px 0 0;color:var(--green);white-space:nowrap;text-align:center}
+.masthead .acc{color:var(--red)}
+.issue{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin-top:12px;font:600 12px/1.3 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.cover-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.coverlines{display:grid;gap:18px}
+.cl{border-top:1px solid var(--ink);padding-top:10px}
+.cl .label{color:var(--red)}
+.cl h2{font:400 clamp(26px,3vw,36px)/1.02 var(--display);margin-top:4px}
+.cl p{font-size:16px;color:var(--muted);margin-top:4px}
+.cl a{text-decoration:none}
+.cl a:hover h2{text-decoration:underline;text-decoration-thickness:2px}
+.still{position:relative;background:var(--paper2);border:1px solid var(--rule)}
+.still svg{display:block;width:100%;height:auto}
+.still figcaption{font:italic 15px/1.35 var(--body);color:var(--muted);padding:8px 12px;border-top:1px solid var(--rule)}
+.roundel{position:absolute;top:-14px;right:-6px;width:104px;height:104px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(9deg);font:400 15px/1.05 var(--display);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.roundel b{display:block;font-size:30px}
+.cover-side{display:grid;gap:16px;align-content:start}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 18px;background:var(--red);color:#fff;text-decoration:none;font:700 15px/1.2 var(--label);letter-spacing:.04em;border:2px solid var(--red)}
+.cta.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.cta:hover{filter:brightness(1.06)}
+.openpill{display:flex;align-items:center;gap:8px;font:600 14px/1.3 var(--label)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.dot.on{background:#2E8B57;box-shadow:0 0 0 4px rgba(46,139,87,.18)}
+.dot.off{background:var(--red)}
+.barcode{display:grid;gap:4px;justify-items:start}
+.bars{width:150px;height:46px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px,var(--ink) 12px 13px,transparent 13px 16px)}
+.barcode small{font:500 12px/1 var(--label);letter-spacing:.3em}
+
+/* ===== EDITO ===== */
+.edito-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;margin-top:28px}
+.cols p+p{margin-top:14px}
+.cols p:first-child::first-letter{float:left;font:400 5.2em/.8 var(--display);color:var(--red);padding:6px 10px 0 0}
+.pull{border-top:4px solid var(--green);border-bottom:1px solid var(--green);padding:18px 0;font:400 clamp(28px,3.4vw,42px)/1.08 var(--display);color:var(--green)}
+.pull small{display:block;margin-top:12px;font:italic 15px/1.4 var(--body);color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.facts div{background:var(--paper);padding:12px}
+.facts b{display:block;font:400 30px/1 var(--display);color:var(--red)}
+.facts span{font-size:14px;color:var(--muted)}
+
+/* ===== MEULES ===== */
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:28px;list-style:none;padding:0}
+.plate{border:1px solid var(--rule);background:#FBF7EC;display:grid;grid-template-rows:auto 1fr}
+.plate svg{display:block;width:100%;height:auto;background:var(--paper2)}
+.plate figcaption{padding:10px 12px 12px;border-top:1px solid var(--rule)}
+.plate h3{font:400 22px/1.05 var(--display)}
+.plate p{font:italic 15px/1.35 var(--body);color:var(--muted);margin-top:4px}
+.note{font:italic 15px/1.45 var(--body);color:var(--muted);margin-top:16px;max-width:70ch}
+
+/* ===== AFFINAGE spread ===== */
+.spread{background:var(--green);color:var(--paper);max-width:none}
+.spread .inner{max-width:1240px;margin:0 auto}
+.spread .runhead{border-color:var(--paper);color:#C9D3C4}
+.spread .runhead b{color:var(--paper)}
+.spread .h-sec{color:var(--butter)}
+.spread .standfirst{color:#D9DFD3}
+.aff{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+.wedgebox{position:relative;background:#173024;border:1px solid #3B5A49;padding:10px}
+.wedgebox svg{display:block;width:100%;height:auto}
+.age{position:absolute;left:16px;top:12px;font:400 clamp(42px,6vw,72px)/1 var(--display);color:var(--butter)}
+.age small{font:500 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;display:block;color:#C9D3C4;margin-top:4px}
+.sparkle-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sparkle{position:absolute;width:18px;height:18px;opacity:0;animation:spark 1.1s ease-in-out infinite}
+@keyframes spark{0%{opacity:0;transform:scale(0) rotate(75deg)}50%{opacity:1;transform:scale(var(--s,1)) rotate(120deg)}100%{opacity:0;transform:scale(0) rotate(150deg)}}
+.wire{margin-top:8px}
+.wire label{display:block;font:600 13px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase;color:#C9D3C4;margin-bottom:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:grab;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(#cfd6d2,#8e9a94)}
+input[type=range]::-moz-range-track{height:3px;background:#b9c2bd}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:40px;margin-top:-19px;border-radius:9px;background:linear-gradient(90deg,#6b4220,#a8743f 45%,#6b4220);border:2px solid #2b1a0c;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:20px;height:38px;border-radius:9px;background:#a8743f;border:2px solid #2b1a0c}
+.ticks{position:relative;height:14px;margin:0 11px;font:500 12px/1 var(--label);color:#C9D3C4}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.taste{border-top:1px solid #3B5A49;padding-top:14px;margin-top:14px}
+.taste h3{font:400 clamp(28px,3vw,38px)/1.05 var(--display);color:var(--paper)}
+.taste p{color:#D9DFD3;margin-top:6px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;border:0;padding:0}
+.sizes legend{font:600 13px/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase;color:#C9D3C4;margin-bottom:8px;padding:0}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0}
+.sizes label>span{display:inline-block;padding:10px 14px;border:1.5px solid #6E8A79;cursor:pointer;font:600 14px/1.2 var(--label)}
+.sizes input:checked+span{background:var(--butter);color:var(--ink);border-color:var(--butter)}
+.sizes input:focus-visible+span{outline:3px solid var(--butter);outline-offset:2px}
+.addbtn{margin-top:16px;min-height:48px;padding:12px 18px;background:var(--paper);color:var(--ink);border:0;font:700 15px/1.2 var(--label);cursor:pointer}
+.list{background:var(--paper);color:var(--ink);padding:18px;border-top:6px double var(--red)}
+.list h3{font:400 26px/1.1 var(--display)}
+.list ol{margin:12px 0 0;padding-left:22px;min-height:24px}
+.list li{padding:4px 0;border-bottom:1px dotted var(--rule)}
+.list li button{background:none;border:0;color:var(--red);cursor:pointer;font:600 13px var(--label);margin-left:6px;padding:4px}
+.list .empty{font-style:italic;color:var(--muted);margin-top:10px}
+.list .cta{margin-top:14px}
+.list small{display:block;margin-top:8px;font:500 13px/1.4 var(--label);color:var(--muted)}
+.disclaim{font:italic 14px/1.45 var(--body);color:#C9D3C4;margin-top:18px;max-width:80ch}
+
+/* ===== CREMERIE classifieds ===== */
+.ads{columns:1;column-gap:24px;margin-top:28px}
+.ad{break-inside:avoid;border:1.5px solid var(--ink);padding:14px 16px;margin-bottom:18px;background:#FBF7EC}
+.ad h3{font:400 28px/1 var(--display)}
+.ad.green h3{color:var(--green)} .ad.red h3{color:var(--red)}
+.ad p{margin-top:6px;font-size:17px}
+.ad .src{font:italic 14px/1.4 var(--body);color:var(--muted);margin-top:6px}
+.ad .chip{margin-top:10px;background:none;border:1.5px solid var(--ink);padding:8px 12px;font:600 13px/1.2 var(--label);cursor:pointer;min-height:40px}
+.ad .chip:hover{background:var(--butter)}
+.ad.big{background:var(--butter);border-width:3px}
+.ad.big h3{font-size:38px}
+
+/* ===== COURRIER ===== */
+.letters{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px;align-items:start}
+.letter{border-left:4px solid var(--red);padding:4px 0 4px 16px}
+.letter .score{font:400 54px/1 var(--display);color:var(--green)}
+.letter .score small{font-size:24px}
+.letter p{margin-top:6px}
+.letter .label{color:var(--muted)}
+
+/* ===== PRATIQUE (back cover) ===== */
+.back{background:var(--ink);color:var(--paper);max-width:none}
+.back .inner{max-width:1240px;margin:0 auto}
+.back .runhead{border-color:var(--paper);color:#BDB4A6}
+.back .runhead b{color:var(--paper)}
+.back .h-sec{color:var(--paper)}
+.shops{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}
+.shop{border:1px solid #4A443C;padding:18px}
+.shop h3{font:400 30px/1.05 var(--display);color:var(--butter)}
+.shop address{font-style:normal;margin-top:8px}
+.shop a.tel{display:inline-block;margin-top:6px;font:700 20px/1.3 var(--label);color:var(--paper)}
+.hours{width:100%;border-collapse:collapse;margin-top:14px;font:500 15px/1.35 var(--label)}
+.hours th,.hours td{text-align:left;padding:7px 0;border-bottom:1px solid #3A352F;vertical-align:top}
+.hours td{text-align:right}
+.hours tr.today th,.hours tr.today td{color:var(--butter)}
+.shop .cta{margin-top:14px}
+.shop .cta.ghost{color:var(--paper);border-color:var(--paper)}
+.mapbox{height:320px;border:1px solid #4A443C;margin-top:14px;background:#24201B}
+.colophon{margin-top:34px;border-top:1px solid #4A443C;padding-top:14px;font:500 13px/1.5 var(--label);color:#BDB4A6;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* ===== FOLIO NAV ===== */
+.folio{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--folio) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:3px double var(--ink)}
+.folio ol{list-style:none;padding:0 var(--gut);margin:0 auto;max-width:1240px;height:var(--folio);display:none;align-items:stretch;justify-content:space-between}
+.folio ol a{display:flex;align-items:center;gap:8px;text-decoration:none;font:500 13px/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 4px;border-top:4px solid transparent;margin-top:-3px}
+.folio ol a b{font:400 22px/1 var(--display);color:var(--ink)}
+.folio ol a[aria-current="true"]{color:var(--ink);border-top-color:var(--red)}
+.folio ol a[aria-current="true"] b{color:var(--red)}
+.fmob{display:flex;align-items:center;justify-content:space-between;gap:8px;height:var(--folio);padding:0 12px}
+.fmob button,.fmob a{min-width:44px;min-height:44px;border:1.5px solid var(--ink);background:none;display:grid;place-items:center;cursor:pointer;text-decoration:none;font:700 18px/1 var(--label)}
+.fmob .where{flex:1;min-width:0;border:0;display:flex;justify-content:center;gap:8px;align-items:baseline;font:500 13px/1.2 var(--label);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
+.fmob .where b{font:400 20px/1 var(--display);color:var(--red)}
+.fmob .call{background:var(--red);color:#fff;border-color:var(--red)}
+.sommaire{position:fixed;left:12px;right:12px;bottom:calc(var(--folio) + env(safe-area-inset-bottom) + 10px);z-index:21;background:var(--paper);border:2px solid var(--ink);padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sommaire[hidden]{display:none}
+.sommaire h2{font:400 26px/1 var(--display);margin-bottom:6px}
+.sommaire a{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule);text-decoration:none}
+.sommaire a b{font:400 20px/1 var(--display);color:var(--red);width:22px}
+
+/* Effect adapted from Magic UI (MIT) — progressive-blur — see /assets/vendor/LICENSE-magicui.txt */
+.pblur{position:fixed;left:0;right:0;bottom:calc(var(--folio) + env(safe-area-inset-bottom));height:40px;z-index:19;pointer-events:none}
+.pblur i{position:absolute;inset:0}
+.pblur i:nth-child(1){backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px);mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 50%,transparent 75%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 25%,#000 50%,transparent 75%)}
+.pblur i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);mask-image:linear-gradient(to bottom,transparent 25%,#000 50%,#000 75%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 25%,#000 50%,#000 75%,transparent 100%)}
+.pblur i:nth-child(3){backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);mask-image:linear-gradient(to bottom,transparent 50%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 50%,#000 100%)}
+
+@media (min-width:700px){
+  .plates{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ads{columns:2}
+  .letters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shops{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:960px){
+  .cover-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr) minmax(0,.62fr)}
+  .edito-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .cols{columns:2;column-gap:32px}
+  .cols p:first-child::first-letter{font-size:4.6em}
+  .aff{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .ads{columns:3}
+  .letters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .folio ol{display:flex}
+  .fmob{display:none}
+  .sommaire{display:none!important}
+}
+@media (max-width:959px){ .cover-grid .still{order:-1} .cover-grid .cover-side{order:0} .cover-grid .coverlines{order:1} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sparkle{animation:none;opacity:.9;transform:scale(var(--s,1)) rotate(120deg)}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="banner" role="note"><b><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></b></div>
+
+<main>
+<!-- ============ P1 COVER ============ -->
+<section class="page cover" id="une" aria-labelledby="mast" data-folio="1">
+  <div class="cover-top">
+    <span><span data-fr>Fromagerie · crèmerie · Lausanne</span><span data-en>Cheese shop · dairy · Lausanne</span></span>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <h1 class="masthead" id="mast">La Fermi<span class="acc">è</span>re</h1>
+  <div class="issue">
+    <span><span data-fr>Le journal du comptoir</span><span data-en>The counter journal</span></span>
+    <span>N° 86 · Av. de Béthusy</span>
+    <span><span data-fr>Décembre 2026</span><span data-en>December 2026</span></span>
+    <span><span data-fr>Gratuit</span><span data-en>Free</span></span>
+  </div>
+
+  <div class="cover-grid">
+    <div class="coverlines">
+      <div class="cl"><a href="#meules"><span class="label"><span data-fr>Grand tour</span><span data-en>Grand tour</span></span><h2><span data-fr>La Suisse en&nbsp;meules</span><span data-en>Switzerland in wheels</span></h2><p><span data-fr>Gruyère, Appenzeller, L’Etivaz, Tête de Moine…</span><span data-en>Gruyère, Appenzeller, L’Etivaz, Tête de Moine…</span></p></a></div>
+      <div class="cl"><a href="#affinage"><span class="label"><span data-fr>Cahier central</span><span data-en>Centre spread</span></span><h2><span data-fr>Quel âge pour votre fromage&nbsp;?</span><span data-en>How old should your cheese be?</span></h2><p><span data-fr>Faites glisser le fil à couper.</span><span data-en>Slide the cheese wire.</span></p></a></div>
+      <div class="cl"><a href="#cremerie"><span class="label"><span data-fr>Petites annonces</span><span data-en>Classifieds</span></span><h2><span data-fr>Crème, yaourts &amp; fondue</span><span data-en>Cream, yoghurt &amp; fondue</span></h2></a></div>
+    </div>
+
+    <figure class="still">
+      <svg viewBox="0 0 600 440" role="img" aria-labelledby="stillT">
+        <title id="stillT">Illustration : une meule entamée, un morceau, un bocal de yaourt et un pot à crème sur une planche</title>
+        <defs>
+          <pattern id="ging" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#C8102E" opacity=".55"/><rect width="14" height="7" fill="#C8102E" opacity=".55"/></pattern>
+          <linearGradient id="rindG" x1="0" x2="1"><stop offset="0" stop-color="#9C6A33"/><stop offset=".5" stop-color="#C08A4C"/><stop offset="1" stop-color="#83552A"/></linearGradient>
+        </defs>
+        <rect width="600" height="440" fill="#EBE2CB"/>
+        <rect x="0" y="300" width="600" height="140" fill="#E1D5B6"/>
+        <!-- board -->
+        <rect x="40" y="300" width="470" height="46" rx="10" fill="#8A5A2B"/>
+        <ellipse cx="275" cy="300" rx="235" ry="56" fill="#B07A43"/>
+        <rect x="500" y="290" width="70" height="20" rx="10" fill="#8A5A2B"/>
+        <circle cx="552" cy="300" r="5" fill="#E1D5B6"/>
+        <!-- wheel side -->
+        <path d="M80 230 v60 a160 50 0 0 0 320 0 v-60 z" fill="url(#rindG)"/>
+        <!-- wheel top with cut -->
+        <path d="M240 230 L400 230 A160 50 0 1 1 300 184 Z" fill="#E3C27A"/>
+        <path d="M240 230 L300 184 L300 244 L240 290 Z" fill="#F0D88F"/>
+        <path d="M240 230 L400 230 L400 290 L240 290 Z" fill="#F3DC97"/>
+        <circle cx="290" cy="262" r="7" fill="#D6B566"/><circle cx="350" cy="252" r="5" fill="#D6B566"/><circle cx="265" cy="240" r="4" fill="#D6B566"/>
+        <!-- wedge piece -->
+        <path d="M395 315 L520 300 L470 262 Z" fill="#F0D88F"/>
+        <path d="M395 315 L395 338 L520 323 L520 300 Z" fill="#F3DC97"/>
+        <path d="M470 262 L520 300 L520 323 L470 285 Z" fill="#9C6A33"/>
+        <circle cx="440" cy="326" r="4" fill="#D6B566"/>
+        <!-- cheese wire -->
+        <line x1="90" y1="352" x2="300" y2="372" stroke="#8E9A94" stroke-width="2"/>
+        <rect x="64" y="342" width="34" height="14" rx="7" fill="#5E3A1A" transform="rotate(5 81 349)"/>
+        <rect x="296" y="364" width="34" height="14" rx="7" fill="#5E3A1A" transform="rotate(5 313 371)"/>
+        <!-- yoghurt jar -->
+        <rect x="438" y="150" width="96" height="132" rx="16" fill="#F8F6EF" stroke="#BFB8A6" stroke-width="3"/>
+        <rect x="446" y="176" width="80" height="98" rx="10" fill="#FFFDF7"/>
+        <rect x="430" y="132" width="112" height="28" rx="6" fill="url(#ging)" stroke="#9E1B2E" stroke-width="2"/>
+        <rect x="452" y="206" width="68" height="34" fill="#F4EEDF" stroke="#1F3B2D" stroke-width="1.5"/>
+        <text x="486" y="228" text-anchor="middle" font-family="Abril Fatface, serif" font-size="15" fill="#1F3B2D">yaourt</text>
+        <!-- cream jug -->
+        <path d="M30 186 q-4 -24 18 -28 h58 q14 0 14 14 v88 q0 18 -18 18 h-48 q-18 0 -18 -18 z" fill="#FFFDF7" stroke="#BFB8A6" stroke-width="3"/>
+        <path d="M120 186 q30 6 22 40 q-6 20 -22 22" fill="none" stroke="#BFB8A6" stroke-width="6"/>
+        <path d="M34 160 l-14 -10" stroke="#BFB8A6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="28" y="214" width="92" height="12" fill="#1F3B2D"/>
+        <!-- little flag pick -->
+        <line x1="330" y1="246" x2="330" y2="176" stroke="#5E3A1A" stroke-width="3"/>
+        <path d="M330 176 h38 v26 h-38 z" fill="#C8102E"/>
+        <path d="M346 182 h6 v6 h6 v6 h-6 v6 h-6 v-6 h-6 v-6 h6 z" fill="#fff"/>
+      </svg>
+      <figcaption><span data-fr>Illustration — à remplacer par vos propres photos du comptoir.</span><span data-en>Illustration — to be replaced by your own photos of the counter.</span></figcaption>
+      <div class="roundel" aria-hidden="true"><span><span data-fr>depuis</span><span data-en>since</span><b>2001</b></span></div>
+    </figure>
+
+    <aside class="cover-side" aria-label="Contact">
+      <p class="openpill"><span class="dot" id="dot1"></span><span id="open1"><span data-fr>Lun–sam, fermé le dimanche</span><span data-en>Mon–Sat, closed Sunday</span></span></p>
+      <a class="cta" href="tel:+41216524329"><span data-fr>Appeler pour commander</span><span data-en>Call to order</span></a>
+      <a class="cta ghost" href="#pratique"><span data-fr>Adresse &amp; horaires</span><span data-en>Address &amp; hours</span></a>
+      <p style="font-size:16px;color:var(--muted)"><span data-fr>Avenue de Béthusy 86, 1012 Lausanne — et une seconde boutique à Épalinges.</span><span data-en>Avenue de Béthusy 86, 1012 Lausanne — plus a second shop in Épalinges.</span></p>
+      <div class="barcode" aria-hidden="true"><div class="bars"></div><small>021 652 43 29</small></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ P2 EDITO ============ -->
+<section class="page" id="edito" aria-labelledby="edT" data-folio="2">
+  <div class="runhead"><span><b>La Fermière</b> · <span data-fr>Journal du comptoir</span><span data-en>Counter journal</span></span><span>p. 2</span></div>
+  <span class="label kicker"><span data-fr>Édito</span><span data-en>Editorial</span></span>
+  <h2 class="h-sec" id="edT"><span data-fr>Le comptoir du&nbsp;quartier</span><span data-en>The neighbourhood counter</span></h2>
+  <p class="standfirst"><span data-fr>Sur l’avenue de Béthusy, une crèmerie-fromagerie comme on en trouve de moins en moins : du lait sous toutes ses formes, coupé et servi au comptoir.</span><span data-en>On Avenue de Béthusy, a dairy and cheese shop of a kind that is getting rare: milk in every form, cut and served over the counter.</span></p>
+  <div class="edito-grid">
+    <div class="cols">
+      <p><span data-fr>La Fermière se présente comme la destination des produits laitiers : crème, desserts, yaourts, fromages frais et, bien sûr, des fromages à la coupe. La société tient boutique à Lausanne depuis 2001, et une deuxième adresse attend les clients sur la place de la Croix-Blanche, à Épalinges.</span><span data-en>La Fermière describes itself as the place for dairy: cream, desserts, yoghurts, fresh cheeses and, of course, cheese cut to order. The company has run its shop in Lausanne since 2001, and a second address welcomes customers on Place de la Croix-Blanche in Épalinges.</span></p>
+      <p><span data-fr>Au comptoir, on vient pour une tranche, une meule entamée devant soi, un conseil pour la fondue du week-end ou un bocal de yaourt. Un site simple permettrait aux habitants du quartier — et aux nouveaux venus — de trouver d’un coup d’œil les horaires, les deux adresses et le numéro pour commander.</span><span data-en>People come for a slice cut from the wheel in front of them, advice for the weekend fondue, or a jar of yoghurt. A simple website would let neighbours — and newcomers — find the hours, both addresses and the number to order at a glance.</span></p>
+      <p><span data-fr>Ce numéro du « journal » est une maquette : textes, sélection et photos sont à compléter avec l’équipe.</span><span data-en>This “issue” is a mock-up: texts, selection and photos are to be completed with the team.</span></p>
+    </div>
+    <div>
+      <blockquote class="pull"><span data-fr>« Un tour de Suisse des fromages fermiers, et un accueil charmant. »</span><span data-en>“A tour of Switzerland’s farmhouse cheeses, and a charming welcome.”</span>
+        <small><span data-fr>Résumé de l’article du critique gastronomique Gilles Pudlowski (2018).</span><span data-en>Summary of food critic Gilles Pudlowski’s article (2018).</span></small></blockquote>
+      <div class="facts">
+        <div><b>2001</b><span data-fr>inscription de la société</span><span data-en>company registered</span></div>
+        <div><b>2</b><span data-fr>boutiques : Béthusy &amp; Épalinges</span><span data-en>shops: Béthusy &amp; Épalinges</span></div>
+        <div><b>4,5</b><span data-fr>sur 5 — 82 avis Google</span><span data-en>out of 5 — 82 Google reviews</span></div>
+        <div><b>6/7</b><span data-fr>jours ouverts</span><span data-en>days open</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ P3 MEULES ============ -->
+<section class="page" id="meules" aria-labelledby="meT" data-folio="3">
+  <div class="runhead"><span><b>La Fermière</b> · <span data-fr>Grand tour</span><span data-en>Grand tour</span></span><span>p. 3</span></div>
+  <span class="label kicker"><span data-fr>Reportage</span><span data-en>Feature</span></span>
+  <h2 class="h-sec" id="meT"><span data-fr>La Suisse en&nbsp;meules</span><span data-en>Switzerland in wheels</span></h2>
+  <p class="standfirst"><span data-fr>Huit portraits de fromages relevés au comptoir, du Jura à l’Appenzell.</span><span data-en>Eight cheese portraits spotted at the counter, from the Jura to Appenzell.</span></p>
+  <ul class="plates">
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="70" rx="78" ry="26" fill="#E8C877"/><path d="M22 70 v34 a78 26 0 0 0 156 0 v-34 a78 26 0 0 1 -156 0z" fill="#9C6A33"/><path d="M100 70 L178 70 L178 104 L100 104z" fill="#F0D88F" opacity=".0"/></svg><figcaption><h3>Gruyère</h3><p><span data-fr>Fribourg — cité affiné 24 mois</span><span data-en>Fribourg — noted aged 24 months</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="66" rx="84" ry="28" fill="#F3E2A6"/><path d="M16 66 v40 a84 28 0 0 0 168 0 v-40 a84 28 0 0 1 -168 0z" fill="#D9B46A"/><circle cx="70" cy="62" r="9" fill="#E2CB86"/><circle cx="118" cy="70" r="12" fill="#E2CB86"/><circle cx="140" cy="56" r="6" fill="#E2CB86"/></svg><figcaption><h3>Emmental</h3><p><span data-fr>Berne — les fameux trous</span><span data-en>Bern — the famous holes</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="68" rx="76" ry="25" fill="#EFD58C"/><path d="M24 68 v32 a76 25 0 0 0 152 0 v-32 a76 25 0 0 1 -152 0z" fill="#B8833C"/><text x="100" y="74" text-anchor="middle" font-family="Abril Fatface,serif" font-size="14" fill="#1F3B2D">APPENZELLER</text></svg><figcaption><h3>Appenzeller</h3><p><span data-fr>Appenzell — croûte frottée aux herbes</span><span data-en>Appenzell — herb-brined rind</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="66" rx="80" ry="27" fill="#E3BF6C"/><path d="M20 66 v36 a80 27 0 0 0 160 0 v-36 a80 27 0 0 1 -160 0z" fill="#7C4E24"/><path d="M60 58 q40 -20 80 0" stroke="#C8102E" stroke-width="3" fill="none"/></svg><figcaption><h3>L’Etivaz</h3><p><span data-fr>Vaud — fromage d’alpage</span><span data-en>Vaud — alpine pasture cheese</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="36" width="76" height="76" rx="10" fill="#8A5A2B"/><ellipse cx="100" cy="38" rx="38" ry="12" fill="#F2DC9A"/><path d="M100 38 m-22 0 q22 -16 44 0 q-22 16 -44 0" fill="#F7E8B8"/><path d="M100 30 v16 M88 38 h24" stroke="#E5C97E" stroke-width="2"/></svg><figcaption><h3>Tête de Moine</h3><p><span data-fr>Jura — en rosettes</span><span data-en>Jura — shaved in rosettes</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="66" rx="66" ry="22" fill="#FAF3DE"/><path d="M34 66 v26 a66 22 0 0 0 132 0 v-26 a66 22 0 0 1 -132 0z" fill="#C9A77A"/><path d="M34 80 a66 22 0 0 0 132 0" stroke="#7C4E24" stroke-width="4" fill="none"/></svg><figcaption><h3><span data-fr>Vacherin de chèvre</span><span data-en>Goat’s vacherin</span></h3><p><span data-fr>pâte crémeuse, cerclée d’épicéa</span><span data-en>creamy, banded in spruce</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="68" rx="74" ry="24" fill="#EAD08A"/><path d="M26 68 v30 a74 24 0 0 0 148 0 v-30 a74 24 0 0 1 -148 0z" fill="#A56F35"/><circle cx="100" cy="68" r="10" fill="#1F3B2D"/></svg><figcaption><h3>Chaux d’Abel</h3><p><span data-fr>Jura bernois — pâte dure</span><span data-en>Bernese Jura — hard cheese</span></p></figcaption></figure></li>
+    <li><figure class="plate"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M40 60 L160 60 L160 104 L40 104z" fill="#F0DC9C"/><path d="M40 60 L64 44 L184 44 L160 60z" fill="#B23A2B"/><path d="M160 60 L184 44 L184 88 L160 104z" fill="#8E2A1F"/><circle cx="80" cy="82" r="4" fill="#D9C27C"/><circle cx="120" cy="90" r="3" fill="#D9C27C"/></svg><figcaption><h3><span data-fr>Tilsiter rouge</span><span data-en>Red Tilsiter</span></h3><p><span data-fr>Suisse orientale</span><span data-en>Eastern Switzerland</span></p></figcaption></figure></li>
+  </ul>
+  <p class="note"><span data-fr>Sélection citée lors de la visite de Gilles Pudlowski en 2018 — l’assortiment actuel change avec les arrivages : à confirmer au comptoir.</span><span data-en>Selection noted during Gilles Pudlowski’s visit in 2018 — the current range changes with deliveries: to be confirmed at the counter.</span></p>
+</section>
+
+<!-- ============ P4 AFFINAGE ============ -->
+<section class="page spread" id="affinage" aria-labelledby="afT" data-folio="4">
+ <div class="inner">
+  <div class="runhead"><span><b>La Fermière</b> · <span data-fr>Cahier central</span><span data-en>Centre spread</span></span><span>p. 4–5</span></div>
+  <h2 class="h-sec" id="afT"><span data-fr>La frise d’affinage</span><span data-en>The ageing timeline</span></h2>
+  <p class="standfirst"><span data-fr>Faites glisser le fil à couper le long des mois : la pâte se raffermit, le goût se corse et les <span class="crys">cristaux</span> apparaissent.</span><span data-en>Slide the cheese wire along the months: the paste firms up, the taste deepens and <span class="crys">crystals</span> appear.</span></p>
+  <div class="aff">
+    <div>
+      <div class="wedgebox">
+        <svg viewBox="0 0 520 330" aria-hidden="true">
+          <path id="wTop" d="M60 150 L470 112 L300 54 Z" fill="#F7E8B0"/>
+          <path id="wFront" d="M60 150 L60 270 L470 232 L470 112 Z" fill="#F4E2A0"/>
+          <path id="wRind" d="M470 112 L300 54 L300 174 L470 232 Z" fill="#C49650"/>
+          <g id="holes" fill="#000" opacity=".08"><ellipse cx="160" cy="205" rx="12" ry="9"/><ellipse cx="300" cy="196" rx="9" ry="7"/><ellipse cx="390" cy="180" rx="7" ry="6"/><ellipse cx="230" cy="150" rx="6" ry="4"/></g>
+          <g id="crystals" fill="#FFFDF2" opacity="0"><circle cx="120" cy="190" r="2.6"/><circle cx="182" cy="232" r="2.2"/><circle cx="250" cy="215" r="2.8"/><circle cx="330" cy="222" r="2"/><circle cx="410" cy="200" r="2.6"/><circle cx="210" cy="178" r="2"/><circle cx="360" cy="150" r="2.2"/><circle cx="280" cy="120" r="2.4"/><circle cx="140" cy="140" r="1.8"/><circle cx="430" cy="150" r="2"/></g>
+          <line id="wireLine" x1="265" y1="20" x2="265" y2="310" stroke="#C9D3C4" stroke-width="2" stroke-dasharray="4 5"/>
+        </svg>
+        <div class="age" aria-hidden="true"><span id="ageNum">12</span><small><span data-fr>mois</span><span data-en>months</span></small></div>
+        <!-- Effect adapted from Magic UI (MIT) — sparkles-text — see /assets/vendor/LICENSE-magicui.txt -->
+        <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
+      </div>
+      <div class="wire">
+        <label for="months"><span data-fr>Le fil à couper — âge de l’affinage</span><span data-en>The cheese wire — age</span></label>
+        <input type="range" id="months" min="4" max="30" step="1" value="12" aria-describedby="tasteText">
+        <div class="ticks" aria-hidden="true"><span style="left:0.00%">4</span><span style="left:15.38%">8</span><span style="left:30.77%">12</span><span style="left:53.85%">18</span><span style="left:76.92%">24</span><span style="left:100.00%">30+</span></div>
+      </div>
+      <div class="taste" aria-live="polite">
+        <h3 id="tasteTitle"><span data-fr>Affiné</span><span data-en>Matured</span></h3>
+        <p id="tasteText"><span data-fr>Pâte plus ferme, goût plus corsé et fruité.</span><span data-en>Firmer paste, a fuller, fruitier taste.</span></p>
+      </div>
+      <fieldset class="sizes">
+        <legend><span data-fr>Taille du morceau</span><span data-en>Size of the piece</span></legend>
+        <label><input type="radio" name="size" value="s"><span><span data-fr>petit</span><span data-en>small</span></span></label>
+        <label><input type="radio" name="size" value="m" checked><span><span data-fr>moyen</span><span data-en>medium</span></span></label>
+        <label><input type="radio" name="size" value="l"><span><span data-fr>gros</span><span data-en>large</span></span></label>
+      </fieldset>
+      <button type="button" class="addbtn" id="addCheese"><span data-fr>Noter ce morceau sur ma liste</span><span data-en>Add this piece to my list</span></button>
+    </div>
+    <aside class="list" aria-labelledby="listT">
+      <h3 id="listT"><span data-fr>Ma liste à dicter au téléphone</span><span data-en>My list to read out on the phone</span></h3>
+      <ol id="items"></ol>
+      <p class="empty" id="emptyMsg"><span data-fr>Rien pour l’instant — choisissez un âge, puis « Noter ».</span><span data-en>Nothing yet — pick an age, then “Add”.</span></p>
+      <a class="cta" href="tel:+41216524329"><span data-fr>Appeler pour commander · 021 652 43 29</span><span data-en>Call to order · 021 652 43 29</span></a>
+      <small><span data-fr>Rien n’est envoyé : la liste reste sur votre écran. Paiement sur place.</span><span data-en>Nothing is sent: the list stays on your screen. Pay in store.</span></small>
+    </aside>
+  </div>
+  <p class="disclaim"><span data-fr>Repères généraux sur l’affinage des pâtes dures, pas une carte : les âges disponibles sont à demander au comptoir. Prix non indiqués — à confirmer.</span><span data-en>General notes on how hard cheeses age, not a price list: available ages to be asked at the counter. Prices not shown — to be confirmed.</span></p>
+ </div>
+</section>
+
+<!-- ============ P5 CREMERIE ============ -->
+<section class="page" id="cremerie" aria-labelledby="crT" data-folio="5">
+  <div class="runhead"><span><b>La Fermière</b> · <span data-fr>Petites annonces</span><span data-en>Classifieds</span></span><span>p. 6</span></div>
+  <span class="label kicker"><span data-fr>Crèmerie</span><span data-en>Dairy</span></span>
+  <h2 class="h-sec" id="crT"><span data-fr>Tout ce qui vient du&nbsp;lait</span><span data-en>Everything made from milk</span></h2>
+  <div class="ads">
+    <article class="ad big"><h3><span data-fr>Fondue</span><span data-en>Fondue</span></h3><p><span data-fr>Fromage à fondue au comptoir — demandez le mélange et la quantité pour votre tablée.</span><span data-en>Fondue cheese at the counter — ask for the blend and the amount for your table.</span></p><p class="src"><span data-fr>Mentionné dans la liste « circuits courts » d’Épalinges. Mélanges : à confirmer.</span><span data-en>Listed in Épalinges’ local-produce guide. Blends: to be confirmed.</span></p><button type="button" class="chip" data-item-fr="Fromage à fondue (pour … personnes)" data-item-en="Fondue cheese (for … people)">+ <span data-fr>sur ma liste</span><span data-en>to my list</span></button></article>
+    <article class="ad green"><h3><span data-fr>Yaourts</span><span data-en>Yoghurts</span></h3><p><span data-fr>Dont un yaourt bio vendu en bocal consigné.</span><span data-en>Including an organic yoghurt sold in a returnable jar.</span></p><p class="src"><span data-fr>Recommandé par un blog de cuisine lausannois. Parfums : à confirmer.</span><span data-en>Recommended by a Lausanne cooking blog. Flavours: to be confirmed.</span></p><button type="button" class="chip" data-item-fr="Yaourt bio en bocal consigné" data-item-en="Organic yoghurt in a returnable jar">+ <span data-fr>sur ma liste</span><span data-en>to my list</span></button></article>
+    <article class="ad red"><h3><span data-fr>Crème</span><span data-en>Cream</span></h3><p><span data-fr>La crème, pour la cuisine comme pour le dessert.</span><span data-en>Cream, for cooking and for dessert.</span></p><button type="button" class="chip" data-item-fr="Crème" data-item-en="Cream">+ <span data-fr>sur ma liste</span><span data-en>to my list</span></button></article>
+    <article class="ad"><h3><span data-fr>Fromages frais</span><span data-en>Fresh cheeses</span></h3><p><span data-fr>Fromages frais et desserts lactés au rayon frais.</span><span data-en>Fresh cheeses and dairy desserts in the chiller.</span></p><button type="button" class="chip" data-item-fr="Fromage frais" data-item-en="Fresh cheese">+ <span data-fr>sur ma liste</span><span data-en>to my list</span></button></article>
+    <article class="ad green"><h3><span data-fr>Plateau de fromages</span><span data-en>Cheese board</span></h3><p><span data-fr>Pour un repas ou une fête : demandez conseil au comptoir. Disponibilité et formules : à confirmer.</span><span data-en>For a dinner or a party: ask at the counter. Availability and formats: to be confirmed.</span></p><button type="button" class="chip" data-item-fr="Plateau de fromages (pour … personnes, le …)" data-item-en="Cheese board (for … people, on …)">+ <span data-fr>sur ma liste</span><span data-en>to my list</span></button></article>
+    <article class="ad"><h3><span data-fr>Commandes</span><span data-en>Orders</span></h3><p><span data-fr>Un coup de fil la veille, et c’est prêt au comptoir. Paiement sur place.</span><span data-en>One call the day before, and it’s ready at the counter. Pay in store.</span></p><p class="src"><span data-fr>Délai à confirmer.</span><span data-en>Lead time to be confirmed.</span></p><a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="tel:+41216524329">021 652 43 29</a></article>
+  </div>
+</section>
+
+<!-- ============ P6 COURRIER ============ -->
+<section class="page" id="courrier" aria-labelledby="coT" data-folio="6">
+  <div class="runhead"><span><b>La Fermière</b> · <span data-fr>Courrier des lecteurs</span><span data-en>Letters</span></span><span>p. 7</span></div>
+  <span class="label kicker"><span data-fr>Ils en parlent</span><span data-en>What people say</span></span>
+  <h2 class="h-sec" id="coT"><span data-fr>Courrier des lecteurs</span><span data-en>Letters to the editor</span></h2>
+  <div class="letters">
+    <div class="letter"><p class="label">Google</p><p class="score">4,5<small>/5</small></p><p><span data-fr>Note moyenne sur 82 avis Google (décembre 2026).</span><span data-en>Average rating from 82 Google reviews (December 2026).</span></p></div>
+    <div class="letter"><p class="label">local.ch</p><p class="score">5<small>/5</small></p><p><span data-fr>Huit évaluations, toutes à cinq étoiles.</span><span data-en>Eight ratings, all five stars.</span></p></div>
+    <div class="letter"><p class="label"><span data-fr>Presse · 2018</span><span data-en>Press · 2018</span></p><p><span data-fr>Le critique Gilles Pudlowski y a salué un accueil charmant et un vrai tour de Suisse des fromages fermiers.</span><span data-en>Critic Gilles Pudlowski praised a charming welcome and a true tour of Swiss farmhouse cheeses.</span></p></div>
+    <div class="letter"><p class="label"><span data-fr>Blog · cuisine</span><span data-en>Blog · cooking</span></p><p><span data-fr>Un blog lausannois sur la fermentation conseille leur yaourt bio en bocal consigné.</span><span data-en>A Lausanne fermentation blog recommends their organic yoghurt in a returnable jar.</span></p></div>
+  </div>
+  <p class="note"><span data-fr>Les thèmes des avis Google, d’après les avis Google, seront résumés ici avec vous — aucun avis n’est cité mot pour mot.</span><span data-en>Themes from Google reviews will be summarised here with you — no review is quoted word for word.</span></p>
+</section>
+
+<!-- ============ P7 PRATIQUE ============ -->
+<section class="page back" id="pratique" aria-labelledby="prT" data-folio="7">
+ <div class="inner">
+  <div class="runhead"><span><b>La Fermière</b> · <span data-fr>4ᵉ de couverture</span><span data-en>Back cover</span></span><span>p. 8</span></div>
+  <h2 class="h-sec" id="prT"><span data-fr>Pratique</span><span data-en>Practical</span></h2>
+  <div class="shops">
+    <div class="shop">
+      <h3>Béthusy</h3>
+      <address>Avenue de Béthusy 86<br>1012 Lausanne</address>
+      <a class="tel" href="tel:+41216524329">021 652 43 29</a>
+      <p class="openpill" style="margin-top:8px"><span class="dot" id="dot2"></span><span id="open2"><span data-fr>Fermé le dimanche</span><span data-en>Closed on Sunday</span></span></p>
+      <table class="hours" id="hoursB">
+        <tbody>
+          <tr data-d="1"><th><span data-fr>Lundi</span><span data-en>Monday</span></th><td>8:30–12:30 · 14:00–18:45</td></tr>
+          <tr data-d="2"><th><span data-fr>Mardi</span><span data-en>Tuesday</span></th><td>8:30–12:30 · 14:00–18:45</td></tr>
+          <tr data-d="3"><th><span data-fr>Mercredi</span><span data-en>Wednesday</span></th><td>8:30–12:30 · 14:00–18:45</td></tr>
+          <tr data-d="4"><th><span data-fr>Jeudi</span><span data-en>Thursday</span></th><td>8:30–12:30 · 14:00–18:45</td></tr>
+          <tr data-d="5"><th><span data-fr>Vendredi</span><span data-en>Friday</span></th><td>8:30–18:45</td></tr>
+          <tr data-d="6"><th><span data-fr>Samedi</span><span data-en>Saturday</span></th><td>8:00–17:00*</td></tr>
+          <tr data-d="0"><th><span data-fr>Dimanche</span><span data-en>Sunday</span></th><td><span data-fr>fermé</span><span data-en>closed</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font:italic 14px/1.4 var(--body);color:#BDB4A6;margin-top:8px"><span data-fr>* Une source indique 18:00 le samedi — à confirmer.</span><span data-en>* One source says 18:00 on Saturday — to be confirmed.</span></p>
+      <a class="cta" href="tel:+41216524329"><span data-fr>Appeler pour commander</span><span data-en>Call to order</span></a>
+      <a class="cta ghost" style="margin-top:10px" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20B%C3%A9thusy%2086%2C%201012%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+      <div class="mapbox">
+        <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Avenue%20de%20B%C3%A9thusy%2086%2C%201012%20Lausanne&amp;output=embed" data-title="Carte : Avenue de Béthusy 86, Lausanne"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+      </div>
+    </div>
+    <div class="shop">
+      <h3>Épalinges</h3>
+      <address>Place de la Croix-Blanche 9<br>1066 Épalinges</address>
+      <a class="tel" href="tel:+41217841025">021 784 10 25</a>
+      <table class="hours">
+        <tbody>
+          <tr><th><span data-fr>Lundi – vendredi</span><span data-en>Monday – Friday</span></th><td>8:30–12:30 · 14:00–18:30</td></tr>
+          <tr><th><span data-fr>Samedi</span><span data-en>Saturday</span></th><td>8:30–12:30 · 13:30–17:00</td></tr>
+          <tr><th><span data-fr>Dimanche</span><span data-en>Sunday</span></th><td><span data-fr>fermé</span><span data-en>closed</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font:italic 14px/1.4 var(--body);color:#BDB4A6;margin-top:8px"><span data-fr>Horaires d’après l’annuaire local.ch — à confirmer.</span><span data-en>Hours from the local.ch directory — to be confirmed.</span></p>
+      <a class="cta ghost" style="margin-top:14px" href="https://www.google.com/maps/dir/?api=1&amp;destination=Place%20de%20la%20Croix-Blanche%209%2C%201066%20%C3%89palinges" target="_blank" rel="noopener"><span data-fr>Itinéraire Épalinges</span><span data-en>Directions to Épalinges</span></a>
+    </div>
+  </div>
+  <div class="colophon">
+    <span>La Fermière · Lausanne &amp; Épalinges</span>
+    <span><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Illustrations sans photos.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Illustrations, no photos.</span></span>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="pblur" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="folio" aria-label="Sommaire">
+  <ol>
+    <li><a href="#une"><b>1</b><span data-fr>Une</span><span data-en>Cover</span></a></li>
+    <li><a href="#edito"><b>2</b><span data-fr>Édito</span><span data-en>Editorial</span></a></li>
+    <li><a href="#meules"><b>3</b><span data-fr>Meules</span><span data-en>Wheels</span></a></li>
+    <li><a href="#affinage"><b>4</b><span data-fr>Affinage</span><span data-en>Ageing</span></a></li>
+    <li><a href="#cremerie"><b>5</b><span data-fr>Crèmerie</span><span data-en>Dairy</span></a></li>
+    <li><a href="#courrier"><b>6</b><span data-fr>Courrier</span><span data-en>Letters</span></a></li>
+    <li><a href="#pratique"><b>7</b><span data-fr>Pratique</span><span data-en>Practical</span></a></li>
+  </ol>
+  <div class="fmob">
+    <a href="#une" id="fPrev" aria-label="Page précédente">‹</a>
+    <button type="button" class="where" id="fWhere" aria-expanded="false" aria-controls="somm"><b id="fNum">1</b><span>/7 · <span id="fName">Une</span></span></button>
+    <a href="#edito" id="fNext" aria-label="Page suivante">›</a>
+    <a href="tel:+41216524329" class="call" aria-label="Appeler La Fermière"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
+  </div>
+</nav>
+<div class="sommaire" id="somm" hidden>
+  <h2><span data-fr>Sommaire</span><span data-en>Contents</span></h2>
+  <a href="#une"><b>1</b><span data-fr>Une</span><span data-en>Cover</span></a>
+  <a href="#edito"><b>2</b><span data-fr>Édito</span><span data-en>Editorial</span></a>
+  <a href="#meules"><b>3</b><span data-fr>La Suisse en meules</span><span data-en>Switzerland in wheels</span></a>
+  <a href="#affinage"><b>4</b><span data-fr>La frise d’affinage</span><span data-en>The ageing timeline</span></a>
+  <a href="#cremerie"><b>5</b><span data-fr>Crèmerie</span><span data-en>Dairy</span></a>
+  <a href="#courrier"><b>6</b><span data-fr>Courrier des lecteurs</span><span data-en>Letters</span></a>
+  <a href="#pratique"><b>7</b><span data-fr>Pratique</span><span data-en>Practical</span></a>
+</div>
+
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+<script>
+(function(){
+  var body=document.body, en=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function T(fr,e){return en?e:fr}
+
+  /* language */
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){
+      en=b.dataset.lang==='en'; body.classList.toggle('en',en);
+      document.documentElement.lang=en?'en':'fr';
+      document.querySelectorAll('[data-lang]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+      renderList(); updateAge(); updateOpen(); updateFolio(current);
+    });
+  });
+
+  /* open / closed (Europe/Zurich) */
+  var H={1:[[510,750],[840,1125]],2:[[510,750],[840,1125]],3:[[510,750],[840,1125]],4:[[510,750],[840,1125]],5:[[510,1125]],6:[[480,1020]],0:[]};
+  function zurichNow(){
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    var d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+    return {d:d,m:(+o.hour%24)*60+(+o.minute)};
+  }
+  function fmt(m){return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+  function updateOpen(){
+    var n=zurichNow(), slots=H[n.d], txt, on=false;
+    for(var i=0;i<slots.length;i++){ if(n.m>=slots[i][0]&&n.m<slots[i][1]){on=true;txt=T('Ouvert maintenant · jusqu’à ','Open now · until ')+fmt(slots[i][1]);} }
+    if(!on){
+      var next=null;
+      for(var k=0;k<slots.length;k++){ if(slots[k][0]>n.m){next=T('Fermé · ouvre à ','Closed · opens at ')+fmt(slots[k][0]);break;} }
+      if(!next){ var dd=(n.d+1)%7; if(dd===0)dd=1; next=T('Fermé · réouvre ','Closed · reopens ')+(dd===(n.d+1)%7?T('demain à ','tomorrow at '):T('lundi à ','Monday at '))+fmt(H[dd][0][0]); }
+      txt=next;
+    }
+    ['1','2'].forEach(function(s){
+      var dot=document.getElementById('dot'+s), t=document.getElementById('open'+s);
+      dot.className='dot '+(on?'on':'off'); t.textContent=txt;
+    });
+    document.querySelectorAll('#hoursB tr').forEach(function(r){r.classList.toggle('today',+r.dataset.d===n.d)});
+  }
+  updateOpen(); setInterval(updateOpen,60000);
+
+  /* affinage */
+  var range=document.getElementById('months'), ageNum=document.getElementById('ageNum');
+  var wTop=document.getElementById('wTop'), wFront=document.getElementById('wFront'), wRind=document.getElementById('wRind');
+  var crystals=document.getElementById('crystals'), holes=document.getElementById('holes'), wire=document.getElementById('wireLine');
+  var tTitle=document.getElementById('tasteTitle'), tText=document.getElementById('tasteText');
+  var STAGES=[
+    {max:7,fr:['Jeune','Pâte souple, goût doux et lacté.'],en:['Young','Supple paste, mild and milky taste.']},
+    {max:11,fr:['Mi-affiné','Plus de caractère, des notes de noisette.'],en:['Semi-matured','More character, nutty notes.']},
+    {max:17,fr:['Affiné','Pâte plus ferme, goût plus corsé et fruité.'],en:['Matured','Firmer paste, a fuller, fruitier taste.']},
+    {max:23,fr:['Vieux','Pâte cassante, premiers cristaux croquants.'],en:['Aged','Crumbly paste, the first crunchy crystals.']},
+    {max:99,fr:['Très vieux','Intense, riche en cristaux — l’âge cité en 2018 : 24 mois.'],en:['Extra-aged','Intense, full of crystals — the age noted in 2018: 24 months.']}
+  ];
+  function mix(a,b,t){return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  function stage(m){for(var i=0;i<STAGES.length;i++){if(m<=STAGES[i].max)return STAGES[i]}}
+  function label(m){return m>=30?'30+':String(m)}
+  function updateAge(){
+    var m=+range.value, t=(m-4)/26;
+    ageNum.textContent=label(m);
+    wTop.setAttribute('fill',mix([248,236,184],[226,178,84],t));
+    wFront.setAttribute('fill',mix([245,228,164],[214,160,70],t));
+    wRind.setAttribute('fill',mix([200,156,86],[104,64,30],t));
+    holes.setAttribute('opacity',String(.1-.06*t));
+    crystals.setAttribute('opacity',String(Math.max(0,Math.min(1,(m-14)/10))));
+    wire.setAttribute('x1',String(70+t*390)); wire.setAttribute('x2',String(70+t*390));
+    var s=stage(m)[en?'en':'fr']; tTitle.textContent=s[0]; tText.textContent=s[1];
+    range.setAttribute('aria-valuetext',label(m)+(en?' months':' mois'));
+    sparkleLevel(m);
+  }
+  range.addEventListener('input',updateAge);
+
+  /* Effect adapted from Magic UI (MIT) — sparkles-text — see /assets/vendor/LICENSE-magicui.txt */
+  var layer=document.getElementById('sparkles');
+  var STAR='<svg viewBox="0 0 21 21" width="18" height="18"><path fill="COL" d="M9.8 .8c.2-.6 1.1-.6 1.4 0l.7 1.9c.5 1.5.5 3.7 1.6 4.8s3.3 1.1 4.8 1.6l1.9.7c.6.2.6 1.1 0 1.4l-1.9.7c-1.5.5-3.7.5-4.8 1.6s-1.1 3.3-1.6 4.8l-.7 1.9c-.2.6-1.1.6-1.4 0l-.7-1.9c-.5-1.5-.5-3.7-1.6-4.8S4.2 12.4 2.7 11.9L.8 11.2c-.6-.2-.6-1.1 0-1.4l1.9-.7c1.5-.5 3.7-.5 4.8-1.6S8.6 4.2 9.1 2.7z"/></svg>';
+  function addStar(host,col){
+    var s=document.createElement('span'); s.className='sparkle';
+    s.style.left=(8+Math.random()*84)+'%'; s.style.top=(10+Math.random()*80)+'%';
+    s.style.setProperty('--s',(.5+Math.random()*.9).toFixed(2));
+    s.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';
+    s.innerHTML=STAR.replace('COL',col); host.appendChild(s); return s;
+  }
+  var lastN=-1;
+  function sparkleLevel(m){
+    var n=m<16?0:Math.min(10,Math.round((m-15)*0.7));
+    if(window.innerWidth<600) n=Math.min(n,5);
+    if(n===lastN) return; lastN=n; layer.innerHTML='';
+    for(var i=0;i<n;i++) addStar(layer,i%2?'#F2C75C':'#FFFDF2');
+  }
+  // sparkles on the word "cristaux"
+  document.querySelectorAll('.crys').forEach(function(w){
+    w.style.position='relative'; w.style.display='inline-block'; w.style.color='var(--butter)';
+    for(var i=0;i<(reduce?2:4);i++){ var s=addStar(w,i%2?'#F2C75C':'#FFFDF2'); s.style.width='12px'; s.style.height='12px'; s.querySelector('svg').setAttribute('width','12'); s.querySelector('svg').setAttribute('height','12'); }
+  });
+  updateAge();
+
+  /* list */
+  var items=[], ol=document.getElementById('items'), empty=document.getElementById('emptyMsg');
+  function renderList(){
+    ol.innerHTML='';
+    items.forEach(function(it,i){
+      var li=document.createElement('li'); li.textContent=en?it.en:it.fr;
+      var b=document.createElement('button'); b.type='button'; b.textContent=en?'remove':'retirer';
+      b.setAttribute('aria-label',(en?'Remove ':'Retirer ')+(en?it.en:it.fr));
+      b.addEventListener('click',function(){items.splice(i,1);renderList()});
+      li.appendChild(b); ol.appendChild(li);
+    });
+    empty.style.display=items.length?'none':'';
+  }
+  document.getElementById('addCheese').addEventListener('click',function(){
+    var m=+range.value, sz=document.querySelector('input[name=size]:checked').value;
+    var szFr={s:'un petit morceau',m:'un morceau moyen',l:'un gros morceau'}[sz], szEn={s:'a small piece',m:'a medium piece',l:'a large piece'}[sz];
+    items.push({fr:'Gruyère d’environ '+label(m)+' mois — '+szFr+' (selon arrivage)',en:'Gruyère about '+label(m)+' months old — '+szEn+' (as available)'});
+    renderList();
+  });
+  document.querySelectorAll('.chip[data-item-fr]').forEach(function(c){
+    c.addEventListener('click',function(){
+      items.push({fr:c.dataset.itemFr,en:c.dataset.itemEn}); renderList();
+      c.textContent=en?'✓ added — see p. 4':'✓ noté — voir p. 4';
+    });
+  });
+  renderList();
+
+  /* folio */
+  var pages=[].slice.call(document.querySelectorAll('[data-folio]'));
+  var NAMES={fr:['Une','Édito','Meules','Affinage','Crèmerie','Courrier','Pratique'],en:['Cover','Editorial','Wheels','Ageing','Dairy','Letters','Practical']};
+  var links=[].slice.call(document.querySelectorAll('.folio ol a'));
+  var current=0;
+  function updateFolio(i){
+    current=i;
+    links.forEach(function(a,k){a.setAttribute('aria-current',String(k===i))});
+    document.getElementById('fNum').textContent=i+1;
+    document.getElementById('fName').textContent=NAMES[en?'en':'fr'][i];
+    document.getElementById('fPrev').href='#'+pages[Math.max(0,i-1)].id;
+    document.getElementById('fNext').href='#'+pages[Math.min(pages.length-1,i+1)].id;
+  }
+  function onScroll(){
+    var y=window.innerHeight*0.4, best=0;
+    pages.forEach(function(p,k){ if(p.getBoundingClientRect().top<=y) best=k; });
+    if(best!==current) updateFolio(best);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); updateFolio(0); onScroll();
+  var where=document.getElementById('fWhere'), somm=document.getElementById('somm');
+  where.addEventListener('click',function(){var o=somm.hidden; somm.hidden=!o; where.setAttribute('aria-expanded',String(o));});
+  somm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){somm.hidden=true;where.setAttribute('aria-expanded','false')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!somm.hidden){somm.hidden=true;where.setAttribute('aria-expanded','false');where.focus()}});
+})();
+</script>
+</body>
+</html>

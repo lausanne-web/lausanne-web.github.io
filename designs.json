@@ -207,6 +207,22 @@
       ],
       "order_button": "WhatsApp order sheet (wa.me/41779833223), takeaway / delivery tbc, time, name; pay in store",
       "photos": "none — original SVG illustrations"
+    },
+    {
+      "slug": "la-fermiere-lausanne",
+      "date": "2026-12-02",
+      "archetype": "magazine",
+      "nav": "running magazine folio: fixed bottom page-number bar (1 Une … 7 Pratique, active page underlined red); phones: folio pill 'n/7 · page' with ‹ › and a sommaire sheet + call button",
+      "hero": "printed magazine cover on newsprint: giant Abril Fatface masthead, issue strip (N° 86 = house number), SVG dairy still-life (cut wheel, wedge, yoghurt jar, cream jug, cheese wire), cover lines, red 'depuis 2001' roundel, barcode of the phone number",
+      "palette_family": "newsprint cream/pasture green/Swiss red/rind brown/butter",
+      "display_font": "Abril Fatface",
+      "body_font": "Newsreader (+ Work Sans labels)",
+      "signature": "centre-spread 'frise d'affinage': drag the cheese wire along a 4→30+ month timeline; the SVG wedge's paste and rind darken, holes fade, crystals appear and sparkle, tasting note changes; 'Noter' adds the piece (+ classified-ad items) to a list to read out on the phone",
+      "effects": [
+        "magicui sparkles-text (crystals on wedge + word 'cristaux')",
+        "magicui progressive-blur (page edge above the folio bar)"
+      ],
+      "order_button": "call-to-order (landline, no WhatsApp)"
     }
   ]
 }
