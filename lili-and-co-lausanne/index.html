@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lili &amp; Co — Coiffure expérience, Lausanne (maquette)</title>
+<meta name="description" content="Maquette non officielle pour Lili &amp; Co Coiffure expérience, Avenue d'Échallens 76, Lausanne.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --paper:#F2EDE3; --back:#E6DCCB; --pink:#FF3EA5; --blue:#1F5BD8; --ink:#17171C; --sun:#FFC93C;
+  --wall:#2A2B31; --wall2:#33343B; --muted:#4A4A55;
+  --pad:clamp(18px,3vw,44px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:'Albert Sans',system-ui,sans-serif;font-size:17px;line-height:1.5;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(180deg,var(--wall2),var(--wall) 40%);background-size:6px 6px,100% 100%}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* mock-up tape + language sticker */
+.tape{position:relative;z-index:60;display:block;margin:14px 16px 0;padding:8px 14px;background:rgba(255,201,60,.92);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.01em;transform:rotate(-1.2deg);box-shadow:0 2px 6px rgba(0,0,0,.25);
+  -webkit-mask:linear-gradient(90deg,transparent 0 4px,#000 4px calc(100% - 4px),transparent calc(100% - 4px)),repeating-linear-gradient(180deg,#000 0 3px,transparent 3px 5px);-webkit-mask-composite:source-over;max-width:max-content}
+.lang{position:fixed;z-index:70;top:10px;right:12px;width:64px;height:64px;border-radius:50%;border:0;background:var(--pink);color:#fff;font:800 14px/1 'Albert Sans',sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);transform:rotate(8deg)}
+.lang span{opacity:.55} .lang span.on{opacity:1;text-decoration:underline;text-underline-offset:3px}
+
+/* ---- posters (default = stacked, phones / tablets / reduced motion) ---- */
+.stack{position:relative;padding:22px 16px 120px}
+.stage{position:relative}
+.poster{position:relative;background:var(--paper);max-width:1120px;margin:0 auto 64px;padding:var(--pad);overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 18px 40px rgba(0,0,0,.45);transform:rotate(var(--rot,0deg));
+  background-image:radial-gradient(rgba(23,23,28,.06) .8px,transparent .9px);background-size:4px 4px}
+.poster>*{position:relative;z-index:1}
+.p1{--rot:-.6deg}.p2{--rot:.7deg}.p3{--rot:-.4deg}.p4{--rot:.5deg}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.disp{font-family:'Anybody',sans-serif;font-weight:900;line-height:.82;letter-spacing:-.01em;margin:0;text-transform:uppercase}
+.riso{color:var(--blue);text-shadow:.045em .035em 0 var(--pink)}
+.note{font-size:13px;color:var(--muted)}
+
+/* P1 */
+.p1{min-height:min(92vh,860px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+#strands{position:absolute;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y;mix-blend-mode:multiply}
+.p1 h1{font-size:clamp(84px,24vw,300px);font-stretch:118%}
+.p1 h1 .l2{display:block;padding-left:.35em}
+.p1 .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-right:70px}
+.seal{flex:none;width:118px;height:118px;border-radius:50%;background:var(--sun);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.seal b{font-family:'Anybody';font-weight:900;font-size:40px;line-height:.9;font-stretch:80%}
+.seal small{font-size:11.5px;font-weight:700;line-height:1.2;padding:0 10px}
+.p1 .lead{font-size:clamp(18px,2vw,22px);max-width:30ch;margin:0;background:var(--paper);box-shadow:0 0 0 8px var(--paper);font-weight:500}
+.p1 .bottom{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
+.comb{background:var(--paper);box-shadow:0 0 0 8px var(--paper);max-width:420px}
+.comb p{margin:0 0 8px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:7px 14px;font:700 14px 'Albert Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chipnote{min-height:1.5em;margin:8px 0 0!important;font-size:13.5px!important;font-weight:500!important;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:15px 22px;border-radius:0;box-shadow:5px 5px 0 var(--pink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.cta{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+
+/* ribbons (scroll-based velocity) */
+.ribbon{overflow:hidden;white-space:nowrap;margin:0 calc(var(--pad)*-1);padding:7px 0;font-family:'Anybody';font-weight:800;font-stretch:130%;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.ribbon.pk{background:var(--pink);color:#fff}.ribbon.bl{background:var(--blue);color:#fff}
+.track{display:inline-flex;will-change:transform}.track span{padding-right:1.2em}
+
+/* P2 la carte */
+.p2 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 30px;margin:18px 0 22px}
+.p2 h2{font-size:clamp(64px,11vw,150px);font-stretch:140%}
+.p2 .head p{margin:0;max-width:36ch}
+.lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;align-items:start}
+.lineup h3{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);border-bottom:3px solid var(--ink);padding-bottom:6px}
+.lineup ul{list-style:none;margin:0;padding:0}
+.lineup li{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(23,23,28,.35)}
+.lineup li b{font-family:'Anybody';font-weight:800;font-stretch:88%;font-size:19px;text-transform:uppercase;line-height:1.05;flex:1}
+.lineup li i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lineup li.top b{font-size:24px;color:var(--blue)}
+
+/* P3 rituel */
+.p3 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-top:18px}
+.p3 h2{font-size:clamp(60px,10vw,132px);font-stretch:125%}
+.aurora{display:inline-block;background-image:linear-gradient(135deg,var(--pink),var(--blue),#8A5CF6,var(--sun),var(--pink));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aurora 10s ease-in-out infinite alternate}
+@keyframes aurora{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.p3 .spa{font-family:'Anybody';font-weight:900;font-stretch:150%;font-size:clamp(40px,5.4vw,74px);line-height:.95;margin:10px 0 12px;text-transform:uppercase}
+.p3 p{margin:0 0 12px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{border:2px solid var(--ink);padding:5px 11px;font-weight:700;font-size:14px}
+.themes{list-style:none;margin:0;padding:0;counter-reset:t}
+.themes li{counter-increment:t;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 0;border-top:2px solid var(--ink)}
+.themes li::before{content:"0" counter(t);font-family:'Anybody';font-weight:900;font-size:40px;line-height:.8;color:var(--pink);font-stretch:70%}
+.themes li span{font-family:'Anybody';font-weight:700;font-size:21px;line-height:1.12;font-stretch:92%}
+.combart{position:absolute!important;z-index:0!important;right:-40px;bottom:58px;width:420px;height:62px;transform:rotate(-8deg);opacity:.16;
+  background:linear-gradient(var(--ink),var(--ink)) top/100% 22px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 13px) bottom/100% 44px no-repeat;border-radius:8px 8px 2px 2px}
+
+/* P4 infos */
+.p4 h2{font-size:clamp(54px,9.4vw,128px);font-stretch:130%;margin-top:6px}
+.p4 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 44px;align-items:start;margin-top:20px}
+.hours{width:100%;border-collapse:collapse}
+.hours th,.hours td{text-align:left;padding:8px 0;border-bottom:2px solid var(--ink);font-family:'Anybody';font-stretch:95%}
+.hours th{font-weight:800;font-size:20px;text-transform:uppercase}
+.hours td{font-weight:700;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{color:var(--pink)}
+.hours tr.today th::after{content:" ●";font-size:13px;vertical-align:middle}
+.addr{font-family:'Anybody';font-weight:800;font-size:24px;line-height:1.1;margin:0 0 6px;font-stretch:95%}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px;font-weight:700}
+.mapbox{height:200px;border:2px solid var(--ink);background:var(--back)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.tearoff{display:flex;margin:26px calc(var(--pad)*-1) calc(var(--pad)*-1);border-top:2px dashed var(--ink)}
+.tearoff a{flex:1 1 0;min-width:0;height:118px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-right:2px dashed rgba(23,23,28,.5);writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:13.5px;letter-spacing:.03em;transition:transform .35s,opacity .35s;background:var(--paper)}
+.tearoff a:last-child{border-right:0}
+.tearoff a:hover{background:#fff}
+.tearoff a.torn{transform:rotate(190deg) translateY(-26px);opacity:.25}
+.tearoff a:nth-child(n+7){display:none}
+
+footer.foot{max-width:1120px;margin:0 auto;padding:0 16px 140px;color:#C9C7CF;font-size:13.5px}
+footer.foot p{margin:0 0 6px;max-width:80ch}
+
+/* nav fringe: phones = fixed strip */
+.fringe{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;background:var(--paper);border-top:2px dashed var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+.fringe a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px 2px 11px;text-decoration:none;font-weight:800;font-size:12.5px;border-right:2px dashed rgba(23,23,28,.4);line-height:1.1;text-align:center}
+.fringe a:last-child{border-right:0;background:var(--blue);color:#fff}
+.fringe a small{font-family:'Anybody';font-size:15px;font-weight:900;color:var(--pink)}
+.fringe a:last-child small{color:var(--sun)}
+.fringe a.on{background:var(--ink);color:var(--paper)}
+
+/* map-consent (from /retouches-et-couture) */
+.map-consent{width:100%;height:100%;min-height:200px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}
+
+@media (max-width:820px){
+  .lineup{grid-template-columns:minmax(0,1fr)}
+  .p3 .grid,.p4 .grid{grid-template-columns:minmax(0,1fr)}
+  .p1 h1{font-stretch:100%}
+  .p1 .top{padding-right:0;flex-direction:column}
+  .seal{position:static;width:92px;height:92px;align-self:flex-end;margin-top:-30px}
+  .seal b{font-size:32px}
+  .combart{width:260px}
+}
+@media (max-width:520px){
+  .p1{min-height:auto}
+  .p1 h1{font-size:clamp(78px,27vw,140px)}
+  .tearoff a:nth-child(n+5){display:none}
+  .lang{width:56px;height:56px;font-size:13px}
+  .tape{margin-right:76px;font-size:12px}
+}
+
+/* ---- pinned peel mode (desktop, set by JS) ---- */
+body.peel .tape{position:fixed;top:14px;left:18px;margin:0}
+body.peel .stack{height:calc(var(--n) * 100vh);padding:0}
+body.peel .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+body.peel .poster{position:absolute;left:50%;top:22px;margin:0;width:min(1180px,calc(100vw - 150px));height:calc(100vh - 128px);transform:translateX(-50%) rotate(var(--rot));--rot:0deg;
+  display:flex;flex-direction:column}
+body.peel .p1{z-index:4;justify-content:space-between;min-height:0}
+body.peel .p2{z-index:3}body.peel .p3{z-index:2}body.peel .p4{z-index:1}
+body.peel .poster.gone{visibility:hidden}
+body.peel .p4 .tearoff{margin-top:auto}
+body.peel .p4 .tearoff a{height:clamp(104px,14vh,130px);font-size:12.5px}
+body.peel .tearoff .tn{display:none}
+body.peel .hours th,body.peel .hours td{padding:5px 0;font-size:18px}
+body.peel .p4 .actions{margin-top:10px}
+body.peel .p4 .tearoff{margin-top:auto;padding-top:0}
+body.peel .p2 .lineup{flex:1}
+body.peel .p3 .ribbon{margin-top:auto!important}
+.p3 .ribbon{margin-top:18px}
+body.peel .p3 .ribbon{margin-top:auto}
+body.peel .p1 h1{font-size:clamp(96px,min(13.5vw,25vh),280px);font-stretch:150%;white-space:nowrap}
+body.peel .p1 .lead{flex:1 1 260px;max-width:34ch;font-size:18px}
+body.peel .p3 h2{font-size:clamp(50px,min(6.4vw,9.5vh),104px)}
+body.peel .p3 .spa{font-size:clamp(34px,min(4.4vw,7vh),70px);margin:6px 0 8px}
+body.peel .p3 p{font-size:16px;margin-bottom:8px}
+body.peel .themes li{padding:7px 0}
+body.peel .themes li span{font-size:clamp(17px,min(1.5vw,2.5vh),22px)}
+body.peel .p3 .grid{margin-top:8px}
+body.peel .p4 h2{font-size:clamp(50px,min(7.4vw,11vh),120px)}
+body.peel .p4 .grid{margin-top:12px}
+body.peel .mapbox{height:clamp(110px,17vh,220px)}
+body.peel .map-consent{min-height:0}
+body.peel .p2 h2{font-size:clamp(56px,min(8.6vw,13vh),150px)}
+body.peel .p2 .head{margin:12px 0 14px}
+body.peel .lineup li{padding:3px 0}
+body.peel .lineup li b{font-size:clamp(16px,min(1.35vw,2.3vh),21px)}
+body.peel .lineup li.top b{font-size:clamp(19px,min(1.7vw,2.9vh),26px)}
+#flap{display:none}
+body.peel #flap{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;overflow:visible}
+body.peel .fringe{position:absolute;left:calc(50% - min(590px,calc(50vw - 75px)));right:auto;bottom:auto;top:calc(100vh - 106px);background:none;border:0;box-shadow:none;gap:0}
+body.peel .fringe a{writing-mode:vertical-rl;transform:rotate(180deg);flex:none;width:58px;height:92px;padding:8px 0;background:var(--paper);border:0;border-left:2px dashed rgba(23,23,28,.45);font-size:13px;flex-direction:row;gap:8px;box-shadow:0 8px 14px rgba(0,0,0,.35);transition:transform .2s,background .2s}
+body.peel .fringe a:hover{transform:rotate(180deg) translateY(-6px)}
+body.peel .fringe a small{font-size:14px}
+body.peel .fringe a.on{background:var(--ink);color:var(--paper)}
+body.peel .fringe a:last-child{background:var(--blue);color:#fff}
+body.peel footer.foot{padding:40px 16px 60px}
+body.peel .scrollhint{display:block}
+.scrollhint{display:none;position:absolute;z-index:30;right:calc(50% - min(590px,calc(50vw - 75px)));top:calc(100vh - 92px);color:#E8E5EC;font-weight:700;font-size:14px}
+.scrollhint b{color:var(--sun)}
+
+@media (prefers-reduced-motion:reduce){
+  .aurora{animation:none;background-position:30% 50%}
+  .btn,.tearoff a,.fringe a{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="tape" href="#affiche"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></a>
+<button class="lang" type="button" id="lang" aria-label="Switch language / changer de langue"><span class="on">FR</span> · <span>EN</span></button>
+
+<main class="stack" id="stack" style="--n:4">
+ <div class="stage" id="stage">
+
+  <!-- POSTER 1 · AFFICHE -->
+  <section class="poster p1" id="affiche" aria-labelledby="t1">
+    <canvas id="strands" aria-hidden="true"></canvas>
+    <div class="top">
+      <div>
+        <p class="kicker" style="margin:0 0 14px"><span data-fr>Coiffure expérience · Avenue d'Échallens · Lausanne</span><span data-en>Hair experience · Avenue d'Échallens · Lausanne</span></p>
+        <h1 class="disp riso" id="t1"><span>Lili</span><span class="l2">&amp; Co</span></h1>
+      </div>
+      <div class="seal" aria-label="5,0 sur 5, 102 avis vérifiés Salonkee"><b>5,0</b><small><span data-fr>102 avis vérifiés Salonkee</span><span data-en>102 verified Salonkee reviews</span></small></div>
+    </div>
+    <div class="bottom">
+  <p class="lead"><span data-fr>Coupe, couleur, soins du cuir chevelu et Head&nbsp;Spa pour femmes, hommes et enfants — avec Liliane, Kayla et Ali.</span><span data-en>Cuts, colour, scalp care and Head Spa for women, men and children — with Liliane, Kayla and Ali.</span></p>
+      <div class="comb">
+        <p><span data-fr>Passez la main sur l'affiche pour peigner — et choisissez une teinte&nbsp;:</span><span data-en>Run your finger over the poster to comb it — and pick a shade:</span></p>
+        <div class="chips" role="group" aria-label="Teinte">
+          <button class="chip" type="button" data-shade="riso" aria-pressed="true"><span data-fr>Naturel</span><span data-en>Natural</span></button>
+          <button class="chip" type="button" data-shade="balayage" aria-pressed="false">Balayage</button>
+          <button class="chip" type="button" data-shade="blonde" aria-pressed="false">Full Blonde</button>
+        </div>
+        <p class="chipnote" id="chipnote" aria-live="polite"></p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="tel:+41216241641"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr>Appeler pour un rendez-vous</span><span data-en>Call to book</span></a>
+        <span class="note">021 624 16 41 · <span data-fr>mar–sam</span><span data-en>Tue–Sat</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTER 2 · LA CARTE -->
+  <section class="poster p2" id="carte" aria-labelledby="t2">
+    <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+    <div class="ribbon pk vel" data-speed="40" aria-hidden="true"><div class="track"><span>Coupe · Couleur · Balayage · Head Spa · Barbe · Chignon · Enfants · Gloss Éclat · Contouring ·</span></div></div>
+    <div class="head">
+      <h2 class="disp riso" id="t2"><span data-fr>La carte</span><span data-en>The menu</span></h2>
+      <p class="note"><span data-fr>Tarifs de départ en CHF, tels qu'affichés sur la page Salonkee du salon (déc. 2026) — à confirmer au salon selon la longueur et le soin.</span><span data-en>Starting prices in CHF as listed on the salon's Salonkee page (Dec 2026) — to be confirmed in the salon depending on length and treatment.</span></p>
+    </div>
+    <div class="lineup">
+      <div>
+        <h3><span data-fr>Femmes</span><span data-en>Women</span></h3>
+        <ul>
+          <li class="top"><b><span data-fr>Coupe personnalisée</span><span data-en>Tailored cut</span></b><i>71.–</i></li>
+          <li><b>Brushing</b><i>42.–</i></li>
+          <li><b><span data-fr>Frange</span><span data-en>Fringe</span></b><i>10.–</i></li>
+          <li><b><span data-fr>Chignon</span><span data-en>Updo</span></b><i><span data-fr>dès</span><span data-en>from</span> 70.–</i></li>
+          <li><b><span data-fr>Forfait mariée</span><span data-en>Bridal hair</span></b><i>200.–</i></li>
+          <li><b>Braid bar</b><i>30.–</i></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-fr>Couleur &amp; lumière</span><span data-en>Colour &amp; light</span></h3>
+        <ul>
+          <li><b>Gloss Éclat</b><i>95.–</i></li>
+          <li><b><span data-fr>Couleur</span><span data-en>Colour</span></b><i>106.–</i></li>
+          <li><b>Couleur &amp; Lumière</b><i>131.–</i></li>
+          <li><b>Contouring</b><i>143.–</i></li>
+          <li class="top"><b>Balayage Blonde Addict</b><i>163.–</i></li>
+          <li><b>Full Blonde</b><i>174.–</i></li>
+          <li><b>Naturel Glow</b><i>185.–</i></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-fr>Hommes &amp; enfants</span><span data-en>Men &amp; children</span></h3>
+        <ul>
+          <li class="top"><b><span data-fr>Coupe homme</span><span data-en>Men's cut</span></b><i>32.–</i></li>
+          <li><b><span data-fr>Coupe &amp; barbe</span><span data-en>Cut &amp; beard</span></b><i>60.–</i></li>
+          <li><b><span data-fr>Barbe</span><span data-en>Beard</span></b><i>22.–</i></li>
+          <li><b><span data-fr>Fille ou garçon</span><span data-en>Girls or boys</span></b><i>22.–</i></li>
+          <li><b><span data-fr>Lissage brésilien</span><span data-en>Brazilian smoothing</span></b><i><span data-fr>dès</span><span data-en>from</span> 279.–</i></li>
+          <li><b><span data-fr>Maquillage événement</span><span data-en>Event make-up</span></b><i>85.–</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTER 3 · LE RITUEL -->
+  <section class="poster p3" id="rituel" aria-labelledby="t3">
+    <div class="combart" aria-hidden="true"></div>
+    <div class="grid">
+      <div>
+        <p class="kicker" style="margin:0 0 10px"><span data-fr>Le rituel</span><span data-en>The ritual</span></p>
+        <h2 class="disp riso" id="t3"><span data-fr>Prenez le temps</span><span data-en>Take your time</span></h2>
+        <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+        <p class="spa"><span class="aurora">Head Spa</span></p>
+        <p><span data-fr>Chaque visite commence par un rituel d'accueil et un conseil personnalisé. Le Head&nbsp;Spa associe soin du cuir chevelu, massage et relaxation profonde (dès CHF&nbsp;170.–).</span><span data-en>Every visit starts with a welcome ritual and a personal consultation. The Head Spa combines scalp care, massage and deep relaxation (from CHF 170).</span></p>
+        <p><span data-fr>Le salon travaille avec la marque professionnelle Keune et propose un espace beauté privé pour les événements, mariages compris.</span><span data-en>The salon works with the professional brand Keune and offers a private beauty space for events, weddings included.</span></p>
+        <ul class="facts">
+          <li>Keune</li><li><span data-fr>Femmes · hommes · enfants</span><span data-en>Women · men · children</span></li><li><span data-fr>Espace privé événements</span><span data-en>Private event space</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker" style="margin:4px 0 12px"><span data-fr>Ce qui revient dans les avis</span><span data-en>What keeps coming up in reviews</span></p>
+        <ol class="themes">
+          <li><span><span data-fr>Un professionnalisme constant, visite après visite.</span><span data-en>Consistently professional, visit after visit.</span></span></li>
+          <li><span><span data-fr>Liliane écoute vraiment et donne de bons conseils.</span><span data-en>Liliane really listens and gives good advice.</span></span></li>
+          <li><span><span data-fr>Un accueil chaleureux dès la porte.</span><span data-en>A warm welcome from the moment you walk in.</span></span></li>
+          <li><span><span data-fr>Le résultat correspond à ce qu'on avait demandé.</span><span data-en>The result matches what you asked for.</span></span></li>
+        </ol>
+        <p class="note" style="margin-top:10px"><span data-fr>Thèmes résumés d'après les avis clients vérifiés sur Salonkee (5,0 sur 5, 102 avis) — pas de citations.</span><span data-en>Themes summarised from verified customer reviews on Salonkee (5.0 out of 5, 102 reviews) — no quotes.</span></p>
+      </div>
+    </div>
+    <div class="ribbon bl vel" data-speed="-32" aria-hidden="true" style="margin-bottom:calc(var(--pad)*-1)"><div class="track"><span>Rituel d'accueil · Conseil personnalisé · Soin du cuir chevelu · Massage · Relaxation · Keune ·</span></div></div>
+  </section>
+
+  <!-- POSTER 4 · INFOS -->
+  <section class="poster p4" id="infos" aria-labelledby="t4">
+    <p class="kicker" style="margin:0"><span data-fr>Infos pratiques</span><span data-en>Practical info</span></p>
+    <h2 class="disp riso" id="t4"><span data-fr>Passez nous voir</span><span data-en>Come and see us</span></h2>
+    <div class="grid">
+      <div>
+        <table class="hours" aria-label="Horaires / Opening hours">
+          <tr data-days="2,3,4,5"><th><span data-fr>Mar – ven</span><span data-en>Tue – Fri</span></th><td>08:30 – 18:30</td></tr>
+          <tr data-days="6"><th><span data-fr>Samedi</span><span data-en>Saturday</span></th><td>08:30 – 15:00</td></tr>
+          <tr data-days="0,1"><th><span data-fr>Dim – lun</span><span data-en>Sun – Mon</span></th><td><span data-fr>Fermé</span><span data-en>Closed</span></td></tr>
+        </table>
+        <p class="note" style="margin-top:8px"><span data-fr>Horaires d'après Salonkee — à confirmer.</span><span data-en>Hours from Salonkee — to be confirmed.</span></p>
+        <div class="actions">
+          <a class="btn" href="tel:+41216241641"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>021 624 16 41</a>
+          <a class="btn ghost" href="https://salonkee.ch/salon/cut-by-lili" target="_blank" rel="noopener"><span data-fr>Réserver en ligne (Salonkee)</span><span data-en>Book online (Salonkee)</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="addr">Avenue d'Échallens 76<br>1004 Lausanne</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20d%27Echallens%2076%2C%201004%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire →</span><span data-en>Directions →</span></a>
+          <a href="https://www.instagram.com/cutbylili" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/cutbylili" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div class="mapbox">
+          <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Avenue%20d%27Echallens%2076%2C%201004%20Lausanne&output=embed" data-title="Carte"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+        </div>
+      </div>
+    </div>
+    <div class="tearoff" aria-label="Numéro à détacher / tear-off number">
+      <a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a><a href="tel:+41216241641"><span class="tn">Lili &amp; Co · </span>021 624 16 41</a>
+    </div>
+  </section>
+
+  <svg id="flap" aria-hidden="true"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CFC2AB"/><stop offset=".25" stop-color="#E6DCCB"/><stop offset="1" stop-color="#F4EDE0"/></linearGradient><filter id="fs" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-4" dy="-4" stdDeviation="7" flood-opacity=".35"/></filter></defs><polygon id="flapPoly" fill="url(#fg)" filter="url(#fs)" points=""/></svg>
+
+  <nav class="fringe" id="fringe" aria-label="Sections">
+    <a href="#affiche" data-i="0"><small>01</small><span data-fr>Affiche</span><span data-en>Poster</span></a>
+    <a href="#carte" data-i="1"><small>02</small><span data-fr>Carte</span><span data-en>Menu</span></a>
+    <a href="#rituel" data-i="2"><small>03</small><span data-fr>Rituel</span><span data-en>Ritual</span></a>
+    <a href="#infos" data-i="3"><small>04</small>Infos</a>
+    <a href="tel:+41216241641"><small><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></small><span data-fr>Appeler</span><span data-en>Call</span></a>
+  </nav>
+  <p class="scrollhint" aria-hidden="true"><span data-fr>Faites défiler pour <b>décoller</b> l'affiche ↓</span><span data-en>Scroll to <b>peel</b> the poster ↓</span></p>
+ </div>
+</main>
+
+<footer class="foot">
+  <p><span data-fr>Maquette non officielle proposée par Felix Hancock à Lili &amp; Co Coiffure expérience (anciennement Cut by Lili). Informations tirées de la page publique Salonkee du salon (décembre 2026) — à confirmer avec le salon.</span><span data-en>Unofficial mock-up proposed by Felix Hancock to Lili &amp; Co Coiffure expérience (formerly Cut by Lili). Information taken from the salon's public Salonkee page (December 2026) — to be confirmed with the salon.</span></p>
+  <p><span data-fr>Illustrations et typographie originales, aucune photo. Aucun cookie, aucun traceur.</span><span data-en>Original illustrations and typography, no photos. No cookies, no trackers.</span></p>
+</footer>
+
+<script>
+(function(){
+  var body=document.body, reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* language */
+  var langBtn=document.getElementById('lang');
+  langBtn.addEventListener('click',function(){
+    var en=body.classList.toggle('en');document.documentElement.lang=en?'en':'fr';
+    langBtn.children[0].classList.toggle('on',!en);langBtn.children[1].classList.toggle('on',en);
+    setChipNote();check();
+  });
+  /* today in hours */
+  var d=new Date().getDay();
+  document.querySelectorAll('.hours tr').forEach(function(tr){if(tr.dataset.days.split(',').indexOf(String(d))>-1)tr.classList.add('today')});
+  /* tear-off tabs */
+  document.querySelectorAll('.tearoff a').forEach(function(a){a.addEventListener('click',function(){a.classList.add('torn')})});
+
+  /* ---------- hair strands: comb the poster ---------- */
+  var cv=document.getElementById('strands'),ctx=cv.getContext('2d'),p1=document.getElementById('affiche');
+  var W=0,H=0,dpr=1,strands=[],pts=44,ptr={x:-9999,y:-9999,on:false},t0=performance.now(),running=false,visible=true,lastMove=0;
+  var shades={
+    riso:['#1F5BD8','#FF3EA5','#1F5BD8','#17171C'],
+    balayage:['#5B3A29','#B9773E','#E6B866','#7A4B2E'],
+    blonde:['#E2A93B','#F4D27E','#FFC93C','#C98F2E']
+  }, shade='riso';
+  var notes={
+    riso:['Couleur — dès CHF 106.– · Gloss Éclat — dès CHF 95.–','Colour — from CHF 106 · Gloss Éclat — from CHF 95'],
+    balayage:['Balayage Blonde Addict — dès CHF 163.–','Balayage Blonde Addict — from CHF 163'],
+    blonde:['Full Blonde — dès CHF 174.–','Full Blonde — from CHF 174']
+  };
+  function setChipNote(){document.getElementById('chipnote').textContent=notes[shade][body.classList.contains('en')?1:0]}
+  setChipNote();
+  function build(){
+    var r=p1.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=W<600?26:44;strands=[];
+    for(var i=0;i<n;i++){
+      var off=new Float32Array(pts),vel=new Float32Array(pts);
+      strands.push({yb:H*(.30+.56*i/n),ph:i*.21,w:1.1+((i*37)%7)/3.2,c:i%4,off:off,vel:vel});
+    }
+  }
+  function baseY(s,x,t){return s.yb+H*.055*Math.sin(x/W*Math.PI*1.8+s.ph+t*.45)+H*.025*Math.sin(x/W*Math.PI*4.3+s.ph*1.7-t*.3)}
+  function step(now){
+    var t=reduce.matches?0:(now-t0)/1000,R=Math.max(60,W*.07),sig=H*.16,active=false;
+    ctx.clearRect(0,0,W,H);
+    var cols=shades[shade];
+    for(var i=0;i<strands.length;i++){
+      var s=strands[i];ctx.beginPath();
+      for(var k=0;k<pts;k++){
+        var x=-20+(W+40)*k/(pts-1),y=baseY(s,x,t),target=0;
+        if(ptr.on){var dx=x-ptr.x;if(Math.abs(dx)<R){var dy=y-ptr.y,f=Math.pow(1-Math.abs(dx)/R,2);target=Math.tanh(dy/(sig*.3))*H*.09*f*Math.exp(-(dy*dy)/(2*sig*sig))}}
+        if(reduce.matches){s.off[k]=target}else{s.vel[k]+=(target-s.off[k])*.14;s.vel[k]*=.74;s.off[k]+=s.vel[k];if(Math.abs(s.vel[k])>.05||Math.abs(s.off[k])>.3)active=true}
+        var yy=y+s.off[k];if(k===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+      }
+      ctx.strokeStyle=cols[s.c];ctx.globalAlpha=s.c===3?.55:.8;ctx.lineWidth=s.w;ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    var keep=visible&&(!reduce.matches||active||ptr.on);
+    if(keep&&(!reduce.matches||active)){requestAnimationFrame(step)}else running=false;
+  }
+  function kick(){if(!running){running=true;requestAnimationFrame(step)}}
+  function setPtr(e){var r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true;kick()}
+  p1.addEventListener('pointermove',setPtr);p1.addEventListener('pointerdown',setPtr);
+  p1.addEventListener('pointerleave',function(){ptr.on=false;kick()});p1.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){ptr.on=false;kick()}});
+  p1.addEventListener('pointercancel',function(){ptr.on=false;kick()});
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+    shade=b.dataset.shade;document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});setChipNote();kick();
+  })});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)kick()}).observe(p1)}
+
+  /* ---------- ribbons: scroll-based velocity ---------- */
+  var rows=[].slice.call(document.querySelectorAll('.vel')).map(function(row){
+    var tr=row.querySelector('.track'),unit=tr.firstElementChild;
+    for(var i=0;i<4;i++)tr.appendChild(unit.cloneNode(true));
+    return {tr:tr,unit:unit,x:0,v:parseFloat(row.dataset.speed)};
+  });
+  var lastY=window.scrollY,vf=0,lastT=performance.now();
+  function ribbons(now){
+    var dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+    var y=window.scrollY,raw=(y-lastY)/Math.max(dt,.001);lastY=y;
+    vf+=((Math.max(-5,Math.min(5,raw/1000*5)))-vf)*.12;
+    rows.forEach(function(r){var w=r.unit.offsetWidth||1;var dir=r.v<0?-1:1;r.x-=(Math.abs(r.v)*dir*(1+Math.abs(vf)))*dt*(vf<-.1?-1:1);r.x=((r.x%w)+w)%w-w;r.tr.style.transform='translate3d('+r.x.toFixed(1)+'px,0,0)'});
+    if(!reduce.matches)requestAnimationFrame(ribbons);
+  }
+  if(!reduce.matches)requestAnimationFrame(ribbons);
+
+  /* ---------- poster peel (pinned desktop mode) ---------- */
+  var stack=document.getElementById('stack'),stage=document.getElementById('stage'),posters=[].slice.call(document.querySelectorAll('.poster')),
+      flap=document.getElementById('flapPoly'),grad=document.getElementById('fg'),tabs=[].slice.call(document.querySelectorAll('.fringe a[data-i]')),N=posters.length;
+  function wantPeel(){return !reduce.matches&&innerWidth>=1000&&innerHeight>=680}
+  function fits(){return posters.every(function(p){return p.scrollHeight<=p.clientHeight+10})}
+  function setMode(){
+    body.classList.toggle('peel',wantPeel());
+    if(body.classList.contains('peel')&&!fits())body.classList.remove('peel');
+    if(!body.classList.contains('peel')){posters.forEach(function(p){p.style.clipPath='';p.classList.remove('gone');p.inert=false});flap.setAttribute('points','')}
+    build();kick();peel();
+  }
+  function check(){ if(body.classList.contains('peel')&&!fits()){setMode()} }
+  function clip(poly,c,keepInside){var out=[];for(var i=0;i<poly.length;i++){var a=poly[i],b=poly[(i+1)%poly.length],fa=c-a[0]-a[1],fb=c-b[0]-b[1],ia=keepInside?fa>=0:fa<0,ib=keepInside?fb>=0:fb<0;
+      if(ia)out.push(a);if(ia!==ib){var tt=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*tt,a[1]+(b[1]-a[1])*tt])}}return out}
+  function peel(){
+    if(!body.classList.contains('peel'))return activeTab();
+    var vh=innerHeight,s=window.scrollY-stack.offsetTop,sr=stage.getBoundingClientRect(),cur=N-1,flapDone=false;
+    for(var i=0;i<N;i++){
+      var p=posters[i];
+      if(i===N-1){p.style.clipPath='';p.classList.remove('gone');break}
+      var pr=Math.max(0,Math.min(1,(s-i*vh)/(vh*.92)));
+      var r=p.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,ox=r.left-sr.left+(r.width-w)/2,oy=r.top-sr.top+(r.height-h)/2;
+      if(pr>=1){p.classList.add('gone');p.style.clipPath='';continue}
+      p.classList.remove('gone');if(cur===N-1||i<cur)cur=Math.min(cur,i);
+      var e=pr*pr*(3-2*pr),dd=(i===0||pr>0?34:0)+e*(w+h)*1.04,c=w+h-dd;
+      var rect=[[0,0],[w,0],[w,h],[0,h]];
+      if(dd<=0){p.style.clipPath='';continue}
+      var vis=clip(rect,c,true);
+      p.style.clipPath=vis.length?'polygon('+vis.map(function(q){return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px'}).join(',')+')':'polygon(0 0,0 0,0 0)';
+      if(!flapDone){
+        var beyond=clip(rect,c,false).map(function(q){return [c-q[1],c-q[0]]});
+        flap.setAttribute('points',beyond.map(function(q){return (q[0]+ox).toFixed(1)+','+(q[1]+oy).toFixed(1)}).join(' '));
+        var tt=(w+h-c)/2;grad.setAttribute('x1',(w-tt+ox).toFixed(1));grad.setAttribute('y1',(h-tt+oy).toFixed(1));grad.setAttribute('x2',(c-h+ox).toFixed(1));grad.setAttribute('y2',(c-w+oy).toFixed(1));
+        flapDone=true;
+      }
+    }
+    if(!flapDone)flap.setAttribute('points','');
+    posters.forEach(function(p,i){p.inert=(i!==cur)});
+    tabs.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  function activeTab(){
+    var best=0;posters.forEach(function(p,i){if(p.getBoundingClientRect().top<innerHeight*.45)best=i});
+    tabs.forEach(function(a,i){a.classList.toggle('on',i===best)});
+  }
+  tabs.forEach(function(a){a.addEventListener('click',function(e){
+    if(!body.classList.contains('peel'))return;
+    e.preventDefault();var i=+a.dataset.i;window.scrollTo({top:stack.offsetTop+i*innerHeight+(i?innerHeight*.02:0),behavior:reduce.matches?'auto':'smooth'});
+  })});
+  var ticking=false;
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;peel()})}},{passive:true});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setMode,120)});
+  if(reduce.addEventListener)reduce.addEventListener('change',setMode);
+  setMode();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setMode()});
+})();
+</script>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:200px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+</body>
+</html>

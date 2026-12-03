@@ -223,6 +223,23 @@
         "magicui progressive-blur (page edge above the folio bar)"
       ],
       "order_button": "call-to-order (landline, no WhatsApp)"
+    },
+    {
+      "slug": "lili-and-co-lausanne",
+      "date": "2026-12-03",
+      "archetype": "poster",
+      "nav": "tear-off flyer fringe: paper tabs with vertical text hanging under the pinned poster (desktop) / fixed dashed-edge fringe strip of 5 tabs (mobile)",
+      "hero": "riso-printed street poster: giant stretched Anybody 'LILI & CO' in blue with pink misregistration over a canvas of flowing hair strands, yellow 5,0 seal, masking-tape mock-up banner",
+      "palette_family": "riso fluo pink/riso blue/paper/sun yellow on charcoal wall",
+      "display_font": "Anybody",
+      "body_font": "Albert Sans",
+      "signature": "comb the poster: pointer/finger parts canvas hair strands with spring physics, shade chips recolour them (Naturel/Balayage/Full Blonde) and show the real service price; scrolling peels each of 4 stacked posters from the bottom-right corner with real fold geometry; last poster has tear-off phone tabs",
+      "effects": [
+        "magicui aurora-text ('Head Spa')",
+        "magicui scroll-based-velocity (service ribbons)"
+      ],
+      "order_button": "Call for an appointment (landline tel:) + link to their real Salonkee booking page",
+      "photos": "none — canvas/CSS/type only"
     }
   ]
 }
