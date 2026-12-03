@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>La Guinguette de Vidy — buvette au bord du lac, Lausanne (maquette)</title>
+<meta name="description" content="Maquette non officielle : La Guinguette de Vidy, buvette saisonnière au bord du Léman, promenade de Vidy, Lausanne.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --lake:#1F6F9F; --linden:#2F6B3A; --sand:#F3E6CC; --paper:#FBF4E4; --coral:#FF7A59; --bulb:#FFD166; --ink:#14213D;
+  --muted:#4A5468; --line:rgba(20,33,61,.14);
+  --display:'Rammetto One', 'Arial Black', system-ui, sans-serif;
+  --body:'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+[data-en]{display:none}
+body.en [data-fr]{display:none}
+body.en [data-en]{display:revert}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--bulb);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- mock-up ticket + language ---------- */
+.ticket{position:fixed;z-index:40;top:14px;left:16px;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;background:var(--bulb);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:.01em;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.18);
+  -webkit-mask:radial-gradient(circle 5px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 5px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket i{font-style:normal;border-left:2px dashed rgba(20,33,61,.35);padding-left:10px}
+.lang{position:fixed;z-index:40;top:12px;right:16px;display:flex;background:rgba(251,244,228,.94);border-radius:999px;padding:3px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+.lang button{all:unset;cursor:pointer;font-weight:800;font-size:13px;padding:6px 11px;border-radius:999px;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- stage ---------- */
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0;background:#BDE5F6}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bulbs circle{fill:#8b8676;transition:fill .5s}
+.bulbs.lit circle{fill:var(--bulb);filter:drop-shadow(0 0 6px rgba(255,209,102,.95))}
+.sign-rain{display:none}
+body.rain .sign-sun{display:none}
+body.rain .sign-rain{display:inline}
+
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt */
+/* light-rays: soft sun shafts falling through the lime leaves (Magic UI light-rays, re-implemented in CSS) */
+.rays{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:var(--rays,1);transition:opacity .6s}
+.rays span{position:absolute;top:-12%;left:var(--l);width:var(--w);height:78%;transform-origin:top center;border-radius:999px;
+  background:linear-gradient(to bottom,rgba(255,241,196,.55),rgba(255,241,196,0));mix-blend-mode:screen;filter:blur(26px);opacity:0;
+  animation:ray var(--d) ease-in-out var(--delay) infinite}
+@keyframes ray{0%,100%{opacity:0;transform:translateX(-50%) rotate(calc(var(--r) - 2deg))}50%{opacity:var(--i);transform:translateX(-50%) rotate(calc(var(--r) + 2deg))}}
+body.rain .rays{opacity:0!important}
+
+/* rain */
+.clouds{position:absolute;inset:0 0 auto 0;height:62%;pointer-events:none;opacity:0;transition:opacity .8s;
+  background:radial-gradient(60% 40% at 30% 18%,rgba(120,130,145,.95),transparent 70%),radial-gradient(55% 40% at 75% 12%,rgba(105,115,130,.95),transparent 70%),linear-gradient(to bottom,rgba(96,106,122,.92),rgba(140,150,162,.35) 75%,transparent)}
+.rainfall{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;
+  background-image:repeating-linear-gradient(103deg,transparent 0 22px,rgba(220,232,245,.45) 22px 23px,transparent 23px 46px);
+  background-size:200px 200px;animation:fall .5s linear infinite}
+@keyframes fall{to{background-position:-40px 200px}}
+body.rain .clouds{opacity:1}
+body.rain .rainfall{opacity:1}
+
+/* ---------- steps ---------- */
+.steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.step{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:96px calc(150px + 4vw) 96px 6vw}
+.step:first-child{justify-content:space-between;padding-top:13vh}
+.title{margin:0;font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.01em;color:#fff;font-size:clamp(34px,8.6vw,124px);
+  text-shadow:0 3px 0 var(--coral),0 6px 0 rgba(20,33,61,.35),0 16px 40px rgba(20,33,61,.25)}
+.title small{display:block;font-family:var(--body);font-weight:800;font-size:clamp(12px,1.2vw,15px);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px rgba(20,33,61,.45);margin-bottom:14px}
+.card{position:relative;width:100%;max-width:440px;background:var(--paper);border-radius:22px;padding:24px 26px 22px;box-shadow:0 24px 60px rgba(14,22,48,.28),0 2px 0 rgba(255,255,255,.6) inset;min-width:0}
+.card.wide{max-width:min(860px,100%)}
+.hour{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lake)}
+.hour b{font-variant-numeric:tabular-nums;background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:6px;letter-spacing:.04em}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(25px,2.6vw,34px);line-height:1.08;margin:12px 0 10px;color:var(--ink)}
+.card p{margin:0 0 12px;color:#26314B}
+.note{font-size:14px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 18px;border-radius:999px;font-weight:800;font-size:15.5px;text-decoration:none;line-height:1.2;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.wa{background:#1E8E4E;color:#fff}
+.btn.tel{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+body.rain .btn.wa{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,142,78,.55)}50%{box-shadow:0 0 0 10px rgba(30,142,78,0)}}
+.hint{color:#fff;font-weight:700;font-size:14px;margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(20,33,61,.72);padding:7px 14px;border-radius:999px;max-width:100%}
+.themes{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:8px}
+.themes li{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:#fff;border-radius:12px;border:1px solid var(--line);font-size:15.5px}
+.themes li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--coral)}
+.carte{list-style:none;padding:0;margin:6px 0 12px}
+.carte li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-weight:700}
+.carte li span.dots{flex:1;border-bottom:2px dotted rgba(20,33,61,.3);transform:translateY(-4px);min-width:16px}
+.carte li em{font-style:normal;font-weight:500;color:var(--muted);font-size:14px;text-align:right}
+.stat{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.stat strong{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--coral)}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.hours{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 8px}
+.hours td{padding:6px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.addr{font-weight:700;margin:0 0 6px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;font-weight:700;margin:8px 0}
+.mapbox{height:260px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#E8EEF2}
+
+/* ---------- desktop time rail (nav) ---------- */
+.rail{position:fixed;z-index:30;right:22px;top:50%;transform:translateY(-50%);width:118px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:rgba(251,244,228,.93);border-radius:22px;padding:14px 10px 12px;box-shadow:0 16px 40px rgba(14,22,48,.25)}
+.clock{font-family:var(--body);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1}
+.clock-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:-6px}
+.dial{position:relative;height:300px;width:100%}
+.dial::before{content:"";position:absolute;left:30px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(to bottom,#58B0E6,#FFC48A 60%,var(--coral) 78%,#22305A)}
+.dial a{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:13px;color:var(--muted);transform:translateY(-50%);padding:3px 0}
+.dial a::before{content:"";width:12px;height:3px;background:currentColor;margin-left:22px;border-radius:2px}
+.dial a[aria-current="step"]{color:var(--ink);font-weight:900}
+.knob{position:absolute;left:31.5px;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFF3C4,#FFC93C 60%,#F29E2E);box-shadow:0 0 0 4px rgba(255,201,60,.3);pointer-events:none;transition:background .4s,box-shadow .4s}
+.knob.moon{background:radial-gradient(circle at 35% 35%,#F4F1E6,#CFC9B8);box-shadow:0 0 0 4px rgba(207,201,184,.3)}
+.wx{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:8px 10px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.wx svg{width:16px;height:16px}
+.wx .r,body.rain .wx .s{display:none}
+body.rain .wx .r{display:inline}
+
+/* ---------- phone clock pill ---------- */
+.pill{display:none}
+footer{position:relative;z-index:2;background:var(--ink);color:#DCE3F0;padding:56px 6vw 48px}
+footer .fw{font-family:var(--display);font-size:clamp(26px,4vw,44px);color:#fff;margin:0 0 6px}
+footer p{margin:6px 0;font-size:14.5px;max-width:70ch}
+
+@media (max-width:820px){
+  body{font-size:16px}
+  .ticket{position:relative;top:0;left:0;margin:0;border-radius:0;justify-content:flex-start;font-size:12px;padding:10px 104px 10px 16px;min-height:44px;-webkit-mask:none;mask:none;flex-wrap:wrap;gap:2px 8px;text-align:center}
+  .ticket i{display:none}
+  .lang{position:absolute;top:7px;right:10px}
+  .lang button{padding:5px 9px;font-size:12px}
+  .step{padding:84px 16px 104px;align-items:stretch;justify-content:flex-end}
+  .step:first-child{padding-top:8vh}
+  .card{max-width:none;padding:20px 18px 18px;border-radius:18px}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .mapbox{height:230px}
+  .rail{display:none}
+  .pill{position:fixed;z-index:30;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:rgba(251,244,228,.96);border-radius:999px;padding:7px;box-shadow:0 12px 30px rgba(14,22,48,.3)}
+  .pill button.nav{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);flex:none}
+  .pill button.nav svg{width:18px;height:18px}
+  .pill .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:0 4px}
+  .pill .clock{font-size:17px}
+  .pill .clock small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+  .track{position:relative;height:4px;border-radius:3px;background:linear-gradient(to right,#58B0E6,#FFC48A 60%,var(--coral) 78%,#22305A)}
+  .track .knob{left:0;top:2px;width:16px;height:16px;margin:-8px 0 0 -8px}
+  .pill .wx{padding:10px;flex:none}
+  .pill .wx b{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rays span{animation:none;opacity:.35;transform:translateX(-50%) rotate(var(--r))}
+  .rainfall{animation:none}
+  body.rain .btn.wa{animation:none;box-shadow:0 0 0 4px rgba(30,142,78,.35)}
+  .btn,.bulbs circle,.knob,.clouds,.rainfall,.rays{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="ticket" role="note"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span><i><span data-fr>maquette</span><span data-en>mock-up</span></i></div>
+<div class="lang" role="group" aria-label="Langue / Language">
+  <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+
+<main class="story">
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" id="scene">
+      <defs>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop id="sky0" offset="0" stop-color="#3E9BDA"/><stop id="sky1" offset="1" stop-color="#BDE5F6"/></linearGradient>
+        <linearGradient id="gLake" x1="0" y1="0" x2="0" y2="1"><stop id="lake0" offset="0" stop-color="#2C86BC"/><stop id="lake1" offset="1" stop-color="#1F6F9F"/></linearGradient>
+        <radialGradient id="gGlow"><stop offset="0" stop-color="#FFF2C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFF2C2" stop-opacity="0"/></radialGradient>
+        <clipPath id="above"><rect x="0" y="0" width="1600" height="524"/></clipPath>
+        <pattern id="stripeC" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#FBF4E4"/><rect width="11" height="22" fill="#FF7A59"/></pattern>
+        <pattern id="stripeB" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#FBF4E4"/><rect width="11" height="22" fill="#1F6F9F"/></pattern>
+      </defs>
+      <rect width="1600" height="900" fill="url(#gSky)"/>
+      <g id="stars" opacity="0"></g>
+      <g clip-path="url(#above)">
+        <g id="sun" transform="translate(600 150)"><circle r="150" fill="url(#gGlow)"/><circle r="44" fill="#FFE9A8"/></g>
+        <g id="moon" transform="translate(470 330)" opacity="0"><circle r="26" fill="#F2EEDD"/><circle r="26" cx="11" cy="-6" fill="#22305A" id="moonBite"/></g>
+      </g>
+      <!-- Chablais / Alps across the lake -->
+      <path id="mtnFar" fill="#A9BCD2" d="M0 470 L90 430 L170 452 L260 398 L330 428 L420 372 L520 420 L600 386 L690 432 L780 404 L860 440 L960 418 L1060 446 L1160 430 L1280 452 L1400 440 L1600 460 V524 H0Z"/>
+      <path id="mtn" fill="#8DA7C2" d="M0 500 L120 452 L210 476 L300 418 L380 455 L470 392 L560 446 L640 410 L730 458 L820 440 L900 476 L1010 466 L1140 488 L1300 492 L1600 500 V524 H0Z"/>
+      <g id="snow" fill="#F4F7FB" opacity=".9"><path d="M300 418 L322 431 L310 432 L296 442 L284 428Z"/><path d="M470 392 L494 408 L480 409 L466 420 L452 404Z"/><path d="M640 410 L660 423 L648 424 L636 432 L626 420Z"/></g>
+      <rect x="0" y="520" width="1600" height="200" fill="url(#gLake)"/>
+      <g id="glint" opacity=".55"><rect x="-6" y="528" width="12" height="4" rx="2" fill="#FFF3C9"/><rect x="-20" y="548" width="40" height="4" rx="2" fill="#FFF3C9"/><rect x="-12" y="572" width="24" height="4" rx="2" fill="#FFF3C9" opacity=".8"/><rect x="-30" y="600" width="60" height="5" rx="2.5" fill="#FFF3C9" opacity=".7"/><rect x="-16" y="634" width="32" height="5" rx="2.5" fill="#FFF3C9" opacity=".5"/><rect x="-40" y="672" width="80" height="5" rx="2.5" fill="#FFF3C9" opacity=".4"/></g>
+      <g id="boat" transform="translate(1180 578)"><path d="M-34 0 H34 L24 12 H-24Z" fill="#FBF4E4"/><path d="M0 -4 V-74 L34 -8Z" fill="#FBF4E4"/><path d="M-3 -6 V-60 L-26 -8Z" fill="#FF7A59"/></g>
+      <!-- quay + terrace -->
+      <rect id="quay" x="0" y="712" width="1600" height="18" fill="#B9AE98"/>
+      <rect id="ground" x="0" y="728" width="1600" height="172" fill="#F3E6CC"/>
+      <ellipse id="shadowL" cx="300" cy="800" rx="300" ry="46" fill="#14213D" opacity=".16"/>
+      <ellipse id="shadowR" cx="1400" cy="800" rx="300" ry="46" fill="#14213D" opacity=".16"/>
+      <!-- trunks -->
+      <path id="trunkL" fill="#5A4636" d="M176 180 C190 360 168 560 186 790 L232 790 C226 560 236 380 222 180Z"/>
+      <path id="trunkR" fill="#5A4636" d="M1424 180 C1418 360 1440 560 1428 790 L1474 790 C1478 560 1466 380 1470 180Z"/>
+      <!-- string lights -->
+      <!-- kiosk -->
+      <g id="kiosk">
+        <rect x="662" y="604" width="276" height="168" fill="#C8743A"/>
+        <rect x="662" y="604" width="276" height="168" fill="none" stroke="#9B5524" stroke-width="4"/>
+        <rect x="690" y="640" width="220" height="60" fill="#3A2A20"/>
+        <rect x="676" y="696" width="248" height="14" fill="#E9D7B2"/>
+        <path d="M646 566 H954 V604 H646Z" fill="url(#stripeC)"/>
+        <path d="M646 604 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0 q11 16 22 0Z" fill="#FF7A59"/>
+        <rect x="700" y="526" width="200" height="40" rx="6" fill="#14213D"/>
+        <text x="800" y="553" text-anchor="middle" font-family="Rammetto One, Arial Black, sans-serif" font-size="19" fill="#FFD166" letter-spacing="1">GUINGUETTE</text>
+        <g fill="#FBF4E4"><circle cx="728" cy="690" r="9"/><rect x="760" y="678" width="12" height="20" rx="3"/><rect x="782" y="672" width="12" height="26" rx="3" fill="#FF7A59"/><rect x="842" y="686" width="44" height="10" rx="4" fill="#E2B36B"/></g>
+      </g>
+      <!-- weather sign (A-frame) -->
+      <g id="sign" transform="translate(988 660)">
+        <path d="M-58 112 L-40 0 H40 L58 112" fill="none" stroke="#5A4636" stroke-width="6"/>
+        <rect x="-46" y="6" width="92" height="74" rx="6" fill="#22302A" stroke="#C8A57A" stroke-width="4"/>
+        <g font-family="DM Sans, Arial, sans-serif" font-weight="800" text-anchor="middle" fill="#FBF4E4">
+          <text class="sign-sun" x="0" y="38" font-size="17"><tspan data-fr>OUVERT*</tspan><tspan data-en>OPEN*</tspan></text>
+          <text class="sign-sun" x="0" y="60" font-size="10.5" fill="#FFD166"><tspan data-fr>*selon la météo</tspan><tspan data-en>*weather permitting</tspan></text>
+          <text class="sign-rain" x="0" y="36" font-size="15" fill="#FF9C80"><tspan data-fr>FERMÉ</tspan><tspan data-en>CLOSED</tspan></text>
+          <text class="sign-rain" x="0" y="58" font-size="11"><tspan data-fr>si pluie</tspan><tspan data-en>if it rains</tspan></text>
+        </g>
+      </g>
+      <!-- transats -->
+      <g id="chairs">
+        <g transform="translate(1110 730)"><path d="M-40 70 L10 -10 M30 70 L-20 -6" stroke="#8A6A4A" stroke-width="7" stroke-linecap="round"/><path d="M-22 -4 L12 -8 L38 58 L-6 64Z" fill="url(#stripeC)"/></g>
+        <g transform="translate(1250 740)"><path d="M-40 70 L10 -10 M30 70 L-20 -6" stroke="#8A6A4A" stroke-width="7" stroke-linecap="round"/><path d="M-22 -4 L12 -8 L38 58 L-6 64Z" fill="url(#stripeB)"/></g>
+        <g transform="translate(470 738) scale(-1 1)"><path d="M-40 70 L10 -10 M30 70 L-20 -6" stroke="#8A6A4A" stroke-width="7" stroke-linecap="round"/><path d="M-22 -4 L12 -8 L38 58 L-6 64Z" fill="url(#stripeB)"/></g>
+        <g transform="translate(580 752) scale(-1 1)"><path d="M-40 70 L10 -10 M30 70 L-20 -6" stroke="#8A6A4A" stroke-width="7" stroke-linecap="round"/><path d="M-22 -4 L12 -8 L38 58 L-6 64Z" fill="url(#stripeC)"/></g>
+        <g transform="translate(800 820)"><rect x="-70" y="-8" width="140" height="12" rx="4" fill="#8A6A4A"/><rect x="-60" y="4" width="8" height="40" fill="#8A6A4A"/><rect x="52" y="4" width="8" height="40" fill="#8A6A4A"/><rect x="-44" y="-22" width="72" height="14" rx="3" fill="#D9A560"/><circle cx="-30" cy="-26" r="6" fill="#F3C9A0"/><circle cx="-12" cy="-26" r="6" fill="#E88C6A"/><circle cx="6" cy="-26" r="6" fill="#F3C9A0"/><rect x="40" y="-38" width="12" height="30" rx="3" fill="#FFD166" opacity=".9"/></g>
+      </g>
+      <!-- linden canopy -->
+      <g id="leaves" fill="#3F7F45">
+        <ellipse cx="80" cy="40" rx="260" ry="150"/><ellipse cx="300" cy="-10" rx="260" ry="140"/><ellipse cx="210" cy="190" rx="170" ry="110"/><ellipse cx="60" cy="300" rx="150" ry="130"/>
+        <ellipse cx="560" cy="-40" rx="240" ry="110"/><ellipse cx="820" cy="-70" rx="260" ry="105"/><ellipse cx="1080" cy="-40" rx="240" ry="110"/>
+        <ellipse cx="1300" cy="-10" rx="260" ry="140"/><ellipse cx="1520" cy="40" rx="260" ry="150"/><ellipse cx="1390" cy="190" rx="170" ry="110"/><ellipse cx="1540" cy="300" rx="150" ry="130"/>
+      </g>
+      <g id="leaves2" fill="#2F6B3A">
+        <ellipse cx="150" cy="90" rx="150" ry="80"/><ellipse cx="430" cy="40" rx="140" ry="60"/><ellipse cx="40" cy="230" rx="110" ry="80"/><ellipse cx="700" cy="10" rx="160" ry="50"/><ellipse cx="960" cy="0" rx="150" ry="50"/>
+        <ellipse cx="1170" cy="40" rx="140" ry="60"/><ellipse cx="1450" cy="90" rx="150" ry="80"/><ellipse cx="1560" cy="230" rx="110" ry="80"/><ellipse cx="300" cy="150" rx="90" ry="50"/><ellipse cx="1300" cy="150" rx="90" ry="50"/>
+      </g>
+      <rect id="night" width="1600" height="900" fill="#0B1230" opacity="0" style="mix-blend-mode:multiply"/>
+      <path d="M215 470 Q440 600 662 570" fill="none" stroke="#3A3A3A" stroke-width="2"/>
+      <path d="M938 570 Q1180 600 1440 470" fill="none" stroke="#3A3A3A" stroke-width="2"/>
+      <g class="bulbs" id="bulbs"></g>
+    </svg>
+    <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+    <div class="rays" id="rays"></div>
+    <div class="clouds"></div>
+    <div class="rainfall"></div>
+  </div>
+
+  <div class="steps">
+    <section class="step" id="s12" data-hour="12" aria-labelledby="h-s12">
+      <h1 class="title" id="h-s12"><small><span data-fr>Buvette au bord du Léman · Vidy, Lausanne</span><span data-en>Lakeside buvette · Vidy, Lausanne</span></small>La Guinguette<br>de Vidy</h1>
+      <div>
+        <div class="card">
+          <span class="hour"><b>12:00</b><span data-fr>On ouvre</span><span data-en>Doors open</span></span>
+          <h2><span data-fr>Un transat, l'ombre, le lac.</span><span data-en>A deck chair, some shade, the lake.</span></h2>
+          <p><span data-fr>Buvette saisonnière sur la promenade de Vidy, en face du Bowl&nbsp;: des transats sous les tilleuls, des planchettes de produits locaux et des boissons de la région.</span><span data-en>A seasonal buvette on the Vidy promenade, opposite the skate bowl: deck chairs under the lime trees, boards of local produce and drinks from the region.</span></p>
+          <p class="note"><span data-fr>Ouvert à la belle saison et selon la météo.</span><span data-en>Open in the warm season, weather permitting.</span></p>
+          <div class="btns">
+            <a class="btn wa" href="https://wa.me/41795200543?text=Bonjour%2C%20est-ce%20que%20la%20Guinguette%20est%20ouverte%20aujourd%27hui%20%3F%20(vu%20sur%20votre%20site)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"/></svg><span data-fr>Ouvert aujourd'hui&nbsp;? Demander sur WhatsApp</span><span data-en>Open today? Ask on WhatsApp</span></a>
+            <a class="btn tel" href="tel:+41795200543"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>079 520 05 43</a>
+          </div>
+        </div>
+        <p class="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg><span data-fr>Faites défiler&nbsp;: la journée avance, de midi au coucher du soleil.</span><span data-en>Scroll: the day moves on, from noon to sunset.</span></p>
+      </div>
+    </section>
+
+    <section class="step" id="s14" data-hour="14" aria-labelledby="h-s14">
+      <div class="card">
+        <span class="hour"><b>14:00</b><span data-fr>Sieste</span><span data-en>Siesta</span></span>
+        <h2 id="h-s14"><span data-fr>À l'ombre des tilleuls</span><span data-en>In the shade of the lime trees</span></h2>
+        <p><span data-fr>L'après-midi, les grands arbres font de l'ombre sur la terrasse&nbsp;: on s'installe dans un transat, face au lac et aux montagnes.</span><span data-en>In the afternoon the big trees shade the terrace: you settle into a deck chair facing the lake and the mountains.</span></p>
+        <ul class="themes">
+          <li><span data-fr>Une ambiance détendue, sans chichis, avec vue sur le lac</span><span data-en>A relaxed, no-fuss atmosphere with a view of the lake</span></li>
+          <li><span data-fr>Des transats à l'ombre des grands arbres</span><span data-en>Deck chairs in the shade of the big trees</span></li>
+          <li><span data-fr>Une équipe souriante et sympathique</span><span data-en>A friendly, smiling team</span></li>
+        </ul>
+        <p class="src"><span data-fr>Thèmes qui reviennent souvent, d'après les avis Google (résumés, pas de citations).</span><span data-en>Recurring themes, based on Google reviews (summarised, not quoted).</span></p>
+      </div>
+    </section>
+
+    <section class="step" id="s16" data-hour="16" aria-labelledby="h-s16">
+      <div class="card">
+        <span class="hour"><b>16:00</b><span data-fr>Baignade</span><span data-en>Swim</span></span>
+        <h2 id="h-s16"><span data-fr>Le lac à deux pas</span><span data-en>The lake, a few steps away</span></h2>
+        <p><span data-fr>La terrasse est juste au bord de l'eau. Plusieurs avis parlent d'une baignade dans le Léman tout à côté, puis d'un verre au frais en remontant.</span><span data-en>The terrace sits right by the water. Several reviews mention a swim in the lake next door, then a cold drink on the way back up.</span></p>
+        <ul class="themes">
+          <li><span data-fr>Le lac juste là pour se rafraîchir</span><span data-en>The lake right there to cool off</span></li>
+          <li><span data-fr>Des toilettes jugées propres</span><span data-en>Toilets described as clean</span></li>
+        </ul>
+        <p class="src"><span data-fr>D'après les avis Google. Baignade sous votre propre responsabilité.</span><span data-en>Based on Google reviews. Swimming at your own risk.</span></p>
+      </div>
+    </section>
+
+    <section class="step" id="s18" data-hour="18" aria-labelledby="h-s18">
+      <div class="card">
+        <span class="hour"><b>18:00</b><span data-fr>Apéro</span><span data-en>Apéro</span></span>
+        <h2 id="h-s18"><span data-fr>L'heure de l'apéro</span><span data-en>Apéro time</span></h2>
+        <ul class="carte">
+          <li><span data-fr>Planchettes de produits locaux</span><span data-en>Boards of local produce</span><span class="dots"></span><em><span data-fr>la «&nbsp;super planchette&nbsp;»</span><span data-en>the “super planchette”</span></em></li>
+          <li><span data-fr>Hot dogs</span><span data-en>Hot dogs</span><span class="dots"></span><em><span data-fr>souvent cités</span><span data-en>often mentioned</span></em></li>
+          <li><span data-fr>Terrines</span><span data-en>Terrines</span><span class="dots"></span><em></em></li>
+          <li><span data-fr>Salades</span><span data-en>Salads</span><span class="dots"></span><em></em></li>
+          <li><span data-fr>Boissons régionales &amp; maison</span><span data-en>Regional &amp; house drinks</span><span class="dots"></span><em><span data-fr>prix jugés raisonnables</span><span data-en>fairly priced</span></em></li>
+        </ul>
+        <p class="src"><span data-fr>D'après Lausanne Tourisme et les avis Google. Carte du jour et prix&nbsp;: à confirmer.</span><span data-en>Based on Lausanne Tourisme and Google reviews. Today's menu and prices: to be confirmed.</span></p>
+      </div>
+    </section>
+
+    <section class="step" id="s2030" data-hour="20.5" aria-labelledby="h-s2030">
+      <div class="card">
+        <span class="hour"><b>20:30</b><span data-fr>Guirlandes</span><span data-en>String lights</span></span>
+        <h2 id="h-s2030"><span data-fr>Les guirlandes s'allument</span><span data-en>The string lights come on</span></h2>
+        <p><span data-fr>La Guinguette a ouvert à l'été 2022, l'une des buvettes saisonnières lancées à l'essai par la Ville au bord du lac. Le soir, on reste pour le coucher de soleil sur le Léman.</span><span data-en>The Guinguette opened in summer 2022, one of the seasonal lakeside buvettes the City trialled. In the evening, people stay on for the sunset over Lake Geneva.</span></p>
+        <div class="stat"><strong>4,6/5</strong><span><span data-fr>sur 294 avis Google<br><small class="note">relevé le 3 décembre 2026</small></span><span data-en>from 294 Google reviews<br><small class="note">as of 3 December 2026</small></span></span></div>
+      </div>
+    </section>
+
+    <section class="step" id="s2230" data-hour="22.5" aria-labelledby="h-s2230">
+      <div class="card wide">
+        <span class="hour"><b>22:30</b><span data-fr>Infos pratiques</span><span data-en>Practical info</span></span>
+        <h2 id="h-s2230"><span data-fr>Comment venir, quand venir</span><span data-en>How and when to come</span></h2>
+        <div class="info">
+          <div>
+            <p class="addr">Promenade de Vidy 7, 1007 Lausanne</p>
+            <p class="note"><span data-fr>Sur la promenade, en face du Bowl (skatepark) de Vidy.</span><span data-en>On the lakeside promenade, opposite the Vidy skate bowl.</span></p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Promenade%20de%20Vidy%207%2C%201007%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire →</span><span data-en>Directions →</span></a><a href="tel:+41795200543">079 520 05 43</a></div>
+            <table class="hours">
+              <caption class="sr"><span data-fr>Horaires de saison</span><span data-en>Season hours</span></caption>
+              <tr><td><span data-fr>Lundi – vendredi</span><span data-en>Monday – Friday</span></td><td>12:00 – 22:30</td></tr>
+              <tr><td><span data-fr>Samedi – dimanche</span><span data-en>Saturday – Sunday</span></td><td>11:00 – 22:30</td></tr>
+            </table>
+            <p class="note"><span data-fr>Horaires de saison d'après Google — ouverture à la belle saison et selon la météo, à confirmer.</span><span data-en>Season hours according to Google — open in the warm season and weather permitting, to be confirmed.</span></p>
+            <div class="btns">
+              <a class="btn wa" href="https://wa.me/41795200543?text=Bonjour%2C%20est-ce%20que%20la%20Guinguette%20est%20ouverte%20aujourd%27hui%20%3F%20(vu%20sur%20votre%20site)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3Z"/></svg><span data-fr>Ouvert aujourd'hui&nbsp;? WhatsApp</span><span data-en>Open today? WhatsApp</span></a>
+            </div>
+            <p class="links"><a href="https://www.instagram.com/laguinguettedevidy/" target="_blank" rel="noopener">Instagram @laguinguettedevidy</a><a href="https://www.facebook.com/laguinguettedevidy/" target="_blank" rel="noopener">Facebook</a></p>
+          </div>
+          <div class="mapbox">
+            <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Promenade%20de%20Vidy%207%2C%201007%20Lausanne&amp;output=embed" data-title="Carte : Promenade de Vidy 7, Lausanne"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- desktop nav: sun-dial time rail -->
+<nav class="rail" aria-label="La journée / The day">
+  <div class="clock" aria-hidden="true"><span class="clockText">12:00</span></div>
+  <div class="clock-label"><span data-fr>Heure</span><span data-en>Time</span></div>
+  <div class="dial">
+    <a href="#s12" data-h="12">12h</a>
+    <a href="#s14" data-h="14">14h</a>
+    <a href="#s16" data-h="16">16h</a>
+    <a href="#s18" data-h="18">18h</a>
+    <a href="#s2030" data-h="20.5">20h30</a>
+    <a href="#s2230" data-h="22.5">22h30</a>
+    <span class="knob"></span>
+  </div>
+  <button type="button" class="wx" aria-pressed="false"><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3 3 0 0 1 0 6Z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></svg><b><span data-fr>Et s'il pleut&nbsp;?</span><span data-en>What if it rains?</span></b></button>
+</nav>
+
+<!-- phone nav: clock pill -->
+<nav class="pill" aria-label="La journée / The day">
+  <button type="button" class="nav prev" aria-label="Heure précédente / Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="mid"><div class="clock"><span class="clockText">12:00</span><small class="stepName"></small></div><div class="track"><span class="knob"></span></div></div>
+  <button type="button" class="nav next" aria-label="Heure suivante / Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="wx" aria-pressed="false" aria-label="Pluie / Rain"><svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg class="r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3 3 0 0 1 0 6Z"/><path d="M9 18l-1 3M13 18l-1 3M17 18l-1 3"/></svg><b></b></button>
+</nav>
+
+<footer>
+  <p class="fw">La Guinguette de Vidy</p>
+  <p><span data-fr>Buvette saisonnière · Promenade de Vidy 7, 1007 Lausanne · 079 520 05 43</span><span data-en>Seasonal buvette · Promenade de Vidy 7, 1007 Lausanne · 079 520 05 43</span></p>
+  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Illustrations dessinées pour cette maquette, aucune photo. Informations issues de sources publiques (Lausanne Tourisme, avis Google) — à confirmer avec l'équipe.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Illustrations drawn for this mock-up, no photos. Information from public sources (Lausanne Tourisme, Google reviews) — to be confirmed with the team.</span></p>
+</footer>
+
+<!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (light-rays + number-ticker, vanilla JS) -->
+<script>
+(function(){
+  var body=document.body;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* language */
+  var langBtns=document.querySelectorAll('.lang button');
+  function setLang(l){body.classList.toggle('en',l==='en');document.documentElement.lang=l;langBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});try{localStorage.setItem('gv-lang',l)}catch(e){}}
+  langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  try{var saved=localStorage.getItem('gv-lang');if(saved)setLang(saved)}catch(e){}
+
+  /* weather switch */
+  var wx=document.querySelectorAll('.wx');
+  wx.forEach(function(b){b.addEventListener('click',function(){var on=!body.classList.contains('rain');body.classList.toggle('rain',on);wx.forEach(function(x){x.setAttribute('aria-pressed',String(on))})})});
+
+  /* scene pieces built in JS */
+  var NS='http://www.w3.org/2000/svg';
+  var bulbs=document.getElementById('bulbs');
+  function along(x0,y0,cx,cy,x1,y1,n){for(var i=1;i<n;i++){var t=i/n,x=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;var c=document.createElementNS(NS,'circle');c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',(y+9).toFixed(1));c.setAttribute('r','7');bulbs.appendChild(c)}}
+  along(215,470,440,600,662,570,9);along(938,570,1180,600,1440,470,10);
+  var stars=document.getElementById('stars');var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var s=0;s<60;s++){var st=document.createElementNS(NS,'circle');st.setAttribute('cx',(rnd()*1600).toFixed(0));st.setAttribute('cy',(rnd()*360).toFixed(0));st.setAttribute('r',(rnd()*1.6+.6).toFixed(1));st.setAttribute('fill','#FFF8DC');stars.appendChild(st)}
+
+  /* light rays (Magic UI light-rays, vanilla) */
+  var rays=document.getElementById('rays');var nRays=window.innerWidth<820?4:7;
+  for(var r=0;r<nRays;r++){var sp=document.createElement('span');var L=10+rnd()*80;sp.style.setProperty('--l',L+'%');sp.style.setProperty('--w',(120+rnd()*140)+'px');sp.style.setProperty('--r',(-24+rnd()*36)+'deg');sp.style.setProperty('--d',(10+rnd()*8)+'s');sp.style.setProperty('--delay',(-rnd()*14)+'s');sp.style.setProperty('--i',(.5+rnd()*.45).toFixed(2));rays.appendChild(sp)}
+
+  /* colour keys through the day */
+  var K=[
+    {h:12,  s0:'#3E9BDA',s1:'#BDE5F6',l0:'#2C86BC',l1:'#1F6F9F',m:'#8DA7C2',mf:'#A9BCD2',g:'#F3E6CC',q:'#B9AE98',lf:'#3F7F45',lf2:'#2F6B3A',k:'#C8743A',n:0},
+    {h:16,  s0:'#4596D2',s1:'#D3EAF2',l0:'#2F82B6',l1:'#1D6A98',m:'#8FA4BE',mf:'#AFC0D2',g:'#F0E0C2',q:'#B4A890',lf:'#3D7A42',lf2:'#2C6537',k:'#C46F37',n:0},
+    {h:18.5,s0:'#6688C6',s1:'#FFC48A',l0:'#4E7FB0',l1:'#2D5E8A',m:'#8C8DB0',mf:'#B3A6BE',g:'#EFD4AC',q:'#A99880',lf:'#3A6E3F',lf2:'#2A5A33',k:'#BF6432',n:.04},
+    {h:20.4,s0:'#3B3F7C',s1:'#FF7A59',l0:'#6B5A86',l1:'#2E3A66',m:'#5C4E74',mf:'#7E6688',g:'#D9B48E',q:'#8C7766',lf:'#2D4F36',lf2:'#22402C',k:'#9E5230',n:.18},
+    {h:21.4,s0:'#1C2452',s1:'#5B4A7C',l0:'#2C3460',l1:'#18224A',m:'#2C3156',mf:'#3A3D63',g:'#8F8098',q:'#5C5670',lf:'#1C3226',lf2:'#152820',k:'#6E3F2C',n:.32},
+    {h:22.5,s0:'#0E1430',s1:'#22305A',l0:'#1A2550',l1:'#0F1838',m:'#1B2547',mf:'#232E52',g:'#5E5A72',q:'#403E55',lf:'#122219',lf2:'#0D1A13',k:'#4D2E22',n:.4}
+  ];
+  function hx(c){return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+  function mix(a,b,t){var A=hx(a),B=hx(b);return 'rgb('+[0,1,2].map(function(i){return Math.round(A[i]+(B[i]-A[i])*t)}).join(',')+')'}
+  function pick(h){if(h<=K[0].h)return [K[0],K[0],0];for(var i=0;i<K.length-1;i++){if(h<=K[i+1].h)return [K[i],K[i+1],(h-K[i].h)/(K[i+1].h-K[i].h)]}var z=K[K.length-1];return [z,z,0]}
+  var $=function(id){return document.getElementById(id)};
+  var el={sky0:$('sky0'),sky1:$('sky1'),lake0:$('lake0'),lake1:$('lake1'),mtn:$('mtn'),mtnFar:$('mtnFar'),ground:$('ground'),quay:$('quay'),leaves:$('leaves'),leaves2:$('leaves2'),kiosk:document.querySelector('#kiosk rect'),sun:$('sun'),moon:$('moon'),stars:stars,snow:$('snow'),glint:$('glint'),night:$('night'),shL:$('shadowL'),shR:$('shadowR'),moonBite:$('moonBite')};
+  function paint(h){
+    var p=pick(h),a=p[0],b=p[1],t=p[2];
+    el.sky0.setAttribute('stop-color',mix(a.s0,b.s0,t));el.sky1.setAttribute('stop-color',mix(a.s1,b.s1,t));
+    el.lake0.setAttribute('stop-color',mix(a.l0,b.l0,t));el.lake1.setAttribute('stop-color',mix(a.l1,b.l1,t));
+    el.mtn.setAttribute('fill',mix(a.m,b.m,t));el.mtnFar.setAttribute('fill',mix(a.mf,b.mf,t));
+    el.ground.setAttribute('fill',mix(a.g,b.g,t));el.quay.setAttribute('fill',mix(a.q,b.q,t));
+    el.leaves.setAttribute('fill',mix(a.lf,b.lf,t));el.leaves2.setAttribute('fill',mix(a.lf2,b.lf2,t));
+    el.kiosk.setAttribute('fill',mix(a.k,b.k,t));el.moonBite.setAttribute('fill',mix(mix(a.s0,b.s0,t).replace(/rgb\(|\)/g,'').split(',').map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).reduce(function(x,y){return x+y},'#'),mix(a.s1,b.s1,t).replace(/rgb\(|\)/g,'').split(',').map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).reduce(function(x,y){return x+y},'#'),.22));
+    el.night.setAttribute('opacity',(a.n+(b.n-a.n)*t).toFixed(3));
+    /* sun arc: sets behind the lake on the right around 20:50 */
+    var s=Math.min(1,Math.max(0,(h-12)/8.85));var sx=600+s*560,sy=150+390*s*s;
+    el.sun.setAttribute('transform','translate('+sx.toFixed(1)+' '+sy.toFixed(1)+')');
+    el.glint.setAttribute('transform','translate('+sx.toFixed(1)+' 0)');el.glint.setAttribute('opacity',(h<20.9?(.35+.5*s):Math.max(0,.85-(h-20.9)*2)).toFixed(2));
+    var night=Math.min(1,Math.max(0,(h-20.6)/1.2));
+    el.stars.setAttribute('opacity',night.toFixed(2));el.moon.setAttribute('opacity',night.toFixed(2));
+    el.moon.setAttribute('transform','translate(470 '+(330-120*night).toFixed(0)+')');
+    el.snow.setAttribute('opacity',(0.9-0.6*Math.min(1,Math.max(0,(h-19)/2.5))).toFixed(2));
+    /* the lime-tree shadow swings from under the trees (noon) to long and east-leaning (evening) */
+    var sh=Math.min(1,Math.max(0,(h-12)/8));
+    el.shL.setAttribute('cx',(300-150*sh).toFixed(0));el.shL.setAttribute('rx',(300+260*sh).toFixed(0));
+    el.shR.setAttribute('cx',(1400-150*sh).toFixed(0));el.shR.setAttribute('rx',(300+260*sh).toFixed(0));
+    var shOp=(0.16*(1-Math.min(1,Math.max(0,(h-19.5)/1.2)))).toFixed(3);el.shL.setAttribute('opacity',shOp);el.shR.setAttribute('opacity',shOp);
+    bulbs.classList.toggle('lit',h>=20.2);
+    rays.style.setProperty('--rays',(1-Math.min(1,Math.max(0,(h-16.5)/2.5))).toFixed(2));
+  }
+
+  /* scroll → hour, interpolated between the step cards */
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var ticks=[].slice.call(document.querySelectorAll('.dial a'));
+  var knobs=document.querySelectorAll('.knob');
+  var clocks=document.querySelectorAll('.clockText');
+  var stepName=document.querySelector('.stepName');
+  var current=-1;
+  function hourFromScroll(){
+    var mid=window.scrollY+window.innerHeight*.5;var tops=steps.map(function(s){return s.offsetTop+s.offsetHeight*.5});
+    if(mid<=tops[0])return {h:+steps[0].dataset.hour,i:0};
+    for(var i=0;i<steps.length-1;i++){if(mid<=tops[i+1]){var t=(mid-tops[i])/(tops[i+1]-tops[i]);t=Math.min(1,Math.max(0,(t-.3)/.4));var h0=+steps[i].dataset.hour,h1=+steps[i+1].dataset.hour;return {h:h0+(h1-h0)*t,i:t<.5?i:i+1}}}
+    return {h:+steps[steps.length-1].dataset.hour,i:steps.length-1};
+  }
+  /* number-ticker (Magic UI, vanilla): the clock springs towards the scene hour */
+  var target=12,shown=12,vel=0,ticking=false;
+  function fmt(h){var m=Math.round(h*60/5)*5;var H=Math.floor(m/60),M=m%60;return (H<10?'0':'')+H+':'+(M<10?'0':'')+M}
+  function tick(){var f=-420*(shown-target)-40*vel;vel+=f/60;shown+=vel/60;if(Math.abs(shown-target)<.004&&Math.abs(vel)<.01){shown=target;vel=0;ticking=false}
+    var txt=fmt(shown);clocks.forEach(function(c){c.textContent=txt});if(ticking)requestAnimationFrame(tick)}
+  function setClock(h){target=h;if(reduce){shown=h;clocks.forEach(function(c){c.textContent=fmt(h)});return}if(!ticking){ticking=true;requestAnimationFrame(tick)}}
+  var queued=false;
+  function update(){queued=false;var r=hourFromScroll();paint(r.h);setClock(r.h);
+    var pct=((r.h-12)/10.5*100).toFixed(2)+'%';
+    knobs.forEach(function(k){if(k.parentNode.classList.contains('track'))k.style.left=pct;else k.style.top=pct;k.classList.toggle('moon',r.h>=20.9)});
+    if(r.i!==current){current=r.i;ticks.forEach(function(a,j){if(j===current)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+      if(stepName){var lab=steps[current].querySelector('.hour span:not([data-en])');var labEn=steps[current].querySelector('.hour [data-en]');stepName.textContent=(body.classList.contains('en')&&labEn?labEn:lab).textContent}}
+  }
+  ticks.forEach(function(a){a.style.top=((+a.dataset.h-12)/10.5*100)+'%'});
+  window.addEventListener('scroll',function(){if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});
+  window.addEventListener('resize',function(){if(!queued){queued=true;requestAnimationFrame(update)}});
+  langBtns.forEach(function(b){b.addEventListener('click',function(){current=-1;update()})});
+  function go(d){var i=Math.min(steps.length-1,Math.max(0,current+d));steps[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+  document.querySelector('.pill .prev').addEventListener('click',function(){go(-1)});
+  document.querySelector('.pill .next').addEventListener('click',function(){go(1)});
+  update();
+})();
+</script>
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+</body>
+</html>

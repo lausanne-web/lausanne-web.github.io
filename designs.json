@@ -240,6 +240,22 @@
       ],
       "order_button": "Call for an appointment (landline tel:) + link to their real Salonkee booking page",
       "photos": "none — canvas/CSS/type only"
+    },
+    {
+      "slug": "la-guinguette-de-vidy",
+      "date": "2026-12-03",
+      "archetype": "scrollytelling",
+      "nav": "sun-dial time rail: vertical hour ruler 12h→22h30 with a sun knob that turns into a moon (fixed right, desktop) / bottom clock pill with ticking time, step name, sun track, ‹ › and weather button (mobile)",
+      "hero": "pinned full-bleed illustrated SVG lakeside stage at noon (linden canopy, Léman + Chablais, striped kiosk, transats, A-frame sign) with giant Rammetto One 'La Guinguette de Vidy' painted across the sky",
+      "palette_family": "Léman blue/linden green/terrace sand/sunset coral/bulb yellow/night ink",
+      "display_font": "Rammetto One",
+      "body_font": "DM Sans",
+      "signature": "scrolling is the clock: the sun arcs and sets over the lake, sky/lake/mountains/terrace recolour noon→golden hour→night, linden shadows stretch, string lights switch on at 20:30, stars and moon rise; weather switch rolls in clouds and rain, flips the A-frame sign to 'Fermé si pluie' and pulses the 'Ouvert aujourd'hui ? WhatsApp' button",
+      "effects": [
+        "magicui light-rays (sun shafts through the lime leaves, fade at dusk)",
+        "magicui number-ticker (spring clock in the time rail)"
+      ],
+      "order_button": "WhatsApp question 'Ouvert aujourd'hui ?' (contact only, no ordering)"
     }
   ]
 }
