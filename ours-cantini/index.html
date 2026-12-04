@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aux cycles et motos de l'Ours — Cantini, Lausanne (maquette)</title>
+<meta name="description" content="Maquette de site pour l'atelier vélos, motos et scooters Aux cycles et motos de l'Ours (Cantini), avenue de Béthusy 3, Lausanne. Site non officiel.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --wall:#2E4B4D; --wall-d:#223a3c; --board:#B98A5E; --board-d:#a07448;
+  --yellow:#F2C230; --oil:#161412; --red:#C8372D; --chalk:#F3EEE4; --steel:#c3c8cb;
+  --stencil:'Saira Stencil One', 'Archivo', sans-serif;
+  --mono:'Space Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--oil);font:16px/1.55 'Archivo',system-ui,sans-serif;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px);background-size:120px 100%}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* ---------- wall strip: mock-up banner + language ---------- */
+.wall{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto;padding:12px 16px;color:var(--chalk)}
+.mock{font:700 12px/1.3 var(--mono);letter-spacing:.02em;background:repeating-linear-gradient(-45deg,var(--yellow) 0 10px,var(--oil) 10px 20px);padding:3px;border-radius:2px}
+.mock>span{display:block;background:var(--oil);color:var(--yellow);padding:5px 9px}
+.lang{display:flex;border:2px solid var(--chalk);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;padding:5px 11px;font:700 12px var(--mono);cursor:pointer;color:var(--chalk)}
+.lang button[aria-pressed="true"]{background:var(--chalk);color:var(--oil)}
+
+/* ---------- the shadow board ---------- */
+.board{position:relative;max-width:1240px;margin:0 auto 130px;padding:clamp(16px,2.4vw,30px);border-radius:8px;
+  background:
+    radial-gradient(circle,rgba(38,22,8,.62) 0 2.4px,transparent 3px) 13px 13px/26px 26px,
+    linear-gradient(170deg,#c59a6d,var(--board) 40%,#ad7f52);
+  box-shadow:0 0 0 10px #8b6440,0 0 0 12px #6c4d31,0 40px 70px rgba(0,0,0,.45)}
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (magic-card: spotlight follows the pointer, here a workshop lamp) */
+.board::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(380px circle at var(--mx,-600px) var(--my,-600px),rgba(255,236,190,.32),transparent 70%);transition:opacity .3s}
+.hint{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font:700 13px/1.4 var(--mono);color:var(--oil);background:var(--chalk);padding:6px 12px;border-radius:3px;box-shadow:0 3px 6px rgba(40,20,5,.25)}
+.hint i{display:inline-block;width:34px;height:2px;background:var(--oil);position:relative}
+.hint i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--oil)}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;grid-auto-flow:row dense;align-items:stretch}
+
+/* ---------- enamel sign (hero tile) ---------- */
+.sign{grid-column:span 6;grid-row:span 2;position:relative;background:var(--chalk);border-radius:14px;padding:clamp(22px,3vw,36px);
+  box-shadow:inset 0 0 0 7px var(--chalk),inset 0 0 0 11px var(--red),0 14px 24px rgba(40,20,5,.35),0 2px 0 #fff inset}
+.screw{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#888);box-shadow:inset 0 0 0 1px #555}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#555;transform:rotate(35deg)}
+.s1{left:18px;top:18px}.s2{right:18px;top:18px}.s3{left:18px;bottom:18px}.s4{right:18px;bottom:18px}
+.eyebrow{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--wall);margin:6px 0 14px}
+.sign h1{margin:0;font-family:var(--stencil);font-weight:400;line-height:.86;color:var(--oil)}
+.sign h1 .pre{display:block;font-size:clamp(20px,2.6vw,32px);letter-spacing:.02em}
+.sign h1 .big{display:flex;align-items:center;gap:.12em;font-size:clamp(78px,11vw,150px);color:var(--red);letter-spacing:-.01em}
+.bear{width:.62em;height:.62em;flex:none}
+.sign .who{font:700 15px var(--mono);margin:8px 0 14px}
+.lead{max-width:46ch;margin:0 0 20px;font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:10px 18px;border-radius:6px;font-weight:800;text-decoration:none;border:2px solid var(--oil);cursor:pointer;background:transparent}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 #8e2219}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #8e2219}
+.btn svg{width:18px;height:18px;flex:none}
+.sign-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:22px;padding-top:16px;border-top:2px dashed rgba(22,20,18,.25)}
+.odo{font:700 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.odo-digits{display:flex;gap:3px;margin-top:6px}
+.odo-digits b{display:grid;place-items:center;width:30px;height:40px;background:var(--oil);color:var(--chalk);font:700 24px var(--mono);border-radius:3px;box-shadow:inset 0 -12px 0 rgba(255,255,255,.07)}
+.tag{position:relative;background:var(--yellow);padding:10px 14px 10px 28px;border-radius:4px 10px 10px 4px;font:700 13px/1.35 var(--mono);max-width:280px;transform:rotate(-2deg);box-shadow:0 6px 10px rgba(0,0,0,.18)}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--chalk);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.tag .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2f8a3e;margin-right:6px}
+.tag.closed .dot{background:var(--red)}
+
+/* ---------- tool tiles ---------- */
+.tile{position:relative;grid-column:span 3;grid-row:span 1;min-height:210px;border-radius:10px;border:2px dashed rgba(22,20,18,.22);scroll-margin-top:16px;padding:10px 12px 12px;display:flex;flex-direction:column}
+.tile.tall{grid-row:span 2}
+.tile.wide{grid-column:span 6}
+.hook{position:relative;flex:1;display:grid;place-items:start center;width:100%;min-height:170px;background:none;border:0;cursor:pointer;padding:22px 0 6px}
+.hook::before{content:"";position:absolute;top:2px;left:50%;width:14px;height:22px;margin-left:-7px;border:4px solid #777;border-top:0;border-radius:0 0 10px 10px;z-index:3;background:transparent}
+.hook::after{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#444}
+.toolwrap{position:relative;height:150px;aspect-ratio:1/2;margin-top:2px}
+.tile.tall .toolwrap{height:clamp(220px,26vw,300px)}
+.toolwrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shadow{--m:var(--yellow);--h:var(--yellow);--d:var(--yellow);stroke:var(--yellow);stroke-width:7;stroke-linejoin:round}
+.tool{--m:url(#steel);--h:var(--red);--d:var(--board-d);filter:drop-shadow(5px 8px 4px rgba(40,20,5,.45));transform-origin:50% 4%;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.m{fill:var(--m)} .h{fill:var(--h)} .d{fill:var(--d)}
+.hook:hover .tool{transform:rotate(-4deg)}
+/* Dymo-style embossed label tape */
+.label{display:inline-flex;align-self:flex-start;align-items:baseline;gap:8px;margin:6px 0 0;padding:7px 11px 6px;background:var(--oil);color:var(--chalk);border-radius:3px;font-family:var(--stencil);font-size:clamp(19px,1.9vw,25px);line-height:1;letter-spacing:.02em;box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.label small{font:700 12px var(--mono);color:var(--yellow)}
+.teaser{align-self:flex-start;margin:5px 0 0;padding:3px 8px;background:var(--chalk);border-radius:2px;font:700 12.5px/1.4 var(--mono);color:var(--oil)}
+.details{background:var(--chalk);border-radius:8px;padding:18px 20px 20px;margin-top:12px;box-shadow:0 10px 18px rgba(40,20,5,.3);position:relative}
+.details::before{content:"";position:absolute;top:-9px;left:24px;width:60px;height:18px;background:rgba(242,194,48,.85);transform:rotate(-3deg)}
+.details h2{font-family:var(--stencil);font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1;margin:2px 0 10px}
+.details p{margin:0 0 10px;max-width:62ch}
+.details ul{margin:0 0 10px;padding-left:20px}
+.note{font:700 12px/1.45 var(--mono);opacity:.75}
+.close{margin-top:6px;background:none;border:2px solid var(--oil);border-radius:999px;padding:6px 14px;font:700 12px var(--mono);cursor:pointer}
+.js .tile:not(.open) .details{display:none}
+.js .close{display:inline-flex} .close{display:none}
+/* open state: tile spans the whole board, tool is lifted off its hook, its painted silhouette stays */
+.tile.open{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);column-gap:24px;align-items:start;border-style:solid;border-color:rgba(22,20,18,.35);background:rgba(0,0,0,.05)}
+.tile.open .hook{grid-row:1/span 3;min-height:250px}
+.tile.open .toolwrap{height:220px}
+.tile.open .tool{transform:translate(58%,-6%) rotate(24deg) scale(.92)}
+.tile.open .label{grid-column:2;margin-top:12px;justify-self:start}
+.tile.open .teaser{grid-column:2;justify-self:start}
+.tile.open .details{grid-column:2;margin-top:10px}
+
+/* hours tape */
+.tape{margin:6px 0 12px;border-radius:6px;overflow:hidden;background:var(--yellow);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.tape-row{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,auto);gap:10px;align-items:center;padding:7px 12px;border-top:1px solid rgba(22,20,18,.25);font:700 13px var(--mono)}
+.tape-row:first-child{border-top:0}
+.tape-row .bar{position:relative;height:12px;background:repeating-linear-gradient(90deg,rgba(22,20,18,.5) 0 1px,transparent 1px 8.333%);border-bottom:1px solid rgba(22,20,18,.5)}
+.tape-row .bar i{position:absolute;top:2px;bottom:2px;background:var(--oil);border-radius:2px}
+.tape-row.today{background:rgba(255,255,255,.45)}
+.tape-row .hrs{text-align:right;white-space:nowrap}
+.themes{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.themes li{background:#fff;border-left:5px solid var(--yellow);padding:10px 12px;border-radius:4px;font-weight:600}
+.addr{font:700 18px/1.4 var(--mono);margin:0 0 12px}
+.mapbox{height:280px;border-radius:8px;overflow:hidden;border:2px solid var(--oil);margin-top:12px;background:#e6dfd2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chips span{border:2px solid var(--oil);border-radius:999px;padding:3px 12px;font:700 13px var(--mono)}
+.foot{position:relative;z-index:1;margin:22px 0 0;padding:10px 14px;background:var(--chalk);border-radius:3px;font:700 12px/1.5 var(--mono);color:var(--oil);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+/* ---------- cassette navigation ---------- */
+.cassette{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:6px;padding:8px 12px 8px 16px;background:var(--oil);border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:calc(100% - 32px)}
+.cogs{position:relative;display:flex;align-items:center;gap:2px}
+.cog{position:relative;display:grid;place-items:center;background:none;border:0;padding:2px;cursor:pointer;color:#8d9396;border-radius:50%}
+.cog svg{display:block;fill:currentColor;transition:transform .5s ease}
+.cog .g-in{fill:#2a2826}.cog .g-hole{fill:var(--oil)}
+.cog-n{position:absolute;inset:0;display:grid;place-items:center;font:700 11px var(--mono);color:var(--chalk);pointer-events:none}
+.cog-l{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px);background:var(--chalk);color:var(--oil);font:700 12px var(--mono);padding:4px 9px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.cog:hover .cog-l,.cog:focus-visible .cog-l{opacity:1;transform:translateX(-50%)}
+.cog.on{color:var(--yellow)}
+.cog.on svg{transform:rotate(40deg)}
+.chain{position:absolute;top:50%;left:0;width:34px;height:12px;margin-top:-6px;border-radius:6px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#d9dcde 0 7px,#555 7px 9px);box-shadow:0 0 0 2px #333;opacity:0;transition:transform .45s cubic-bezier(.5,1.6,.5,1),opacity .2s}
+.chain.show{opacity:.95}
+.cassette .call{display:inline-flex;align-items:center;gap:7px;margin-left:8px;background:var(--red);color:#fff;text-decoration:none;font:800 13px 'Archivo',sans-serif;border-radius:999px;padding:10px 14px;white-space:nowrap}
+.cassette .call svg{width:16px;height:16px}
+
+@media (max-width:1020px){
+  .sign{grid-column:1/-1;grid-row:auto}
+  .tile{grid-column:span 6}
+  .tile.wide{grid-column:span 12}
+  .tile.tall{grid-row:span 1}
+  .tile.tall .toolwrap{height:150px}
+}
+@media (max-width:640px){
+  body{background-size:60px 100%}
+  .wall{padding:10px 16px}
+  .mock{font-size:11px}
+  .board{margin:0 16px 110px;padding:16px 12px;box-shadow:0 0 0 6px #8b6440,0 0 0 8px #6c4d31,0 20px 40px rgba(0,0,0,.4)}
+  .grid{gap:12px}
+  .tile{grid-column:span 6;min-height:0;padding:8px}
+  .tile.wide{grid-column:1/-1}
+  .hook{min-height:132px;padding-top:20px}
+  .toolwrap,.tile.tall .toolwrap{height:112px}
+  .label{font-size:17px;flex-wrap:wrap;padding:6px 8px 5px}
+  .teaser{font-size:11px}
+  .hint{font-size:12px}
+  .tile.open{grid-template-columns:minmax(0,1fr);background:rgba(0,0,0,.05)}
+  .tile.open .hook{grid-row:auto;min-height:150px}
+  .tile.open .toolwrap{height:130px}
+  .tile.open .label,.tile.open .teaser,.tile.open .details{grid-column:1}
+  .details{padding:16px 14px}
+  .tape-row{grid-template-columns:minmax(0,auto) minmax(0,1fr);font-size:12px;padding:7px 10px}
+  .tape-row .bar{display:none}
+  .sign{padding:24px 18px}
+  .sign h1 .big{font-size:clamp(64px,22vw,96px)}
+  .odo-digits b{width:26px;height:34px;font-size:20px}
+  .cassette{left:0;right:0;bottom:0;transform:none;max-width:none;border-radius:16px 16px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));justify-content:space-between;gap:4px}
+  .cogs{gap:0;flex:1;justify-content:space-between;min-width:0}
+  .cog svg{width:calc(var(--s) * 1px);height:calc(var(--s) * 1px)}
+  .cog-l{display:none}
+  .cassette .call{margin-left:4px;padding:9px 11px}
+  .cassette .call .t{display:none}
+}
+@media (max-width:360px){ .cassette .call{padding:9px} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .board::after{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="steel" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8f979c"/><stop offset=".45" stop-color="#e9ecee"/><stop offset=".7" stop-color="#b8bfc3"/><stop offset="1" stop-color="#7d868b"/></linearGradient>
+    <symbol id="sym-cle" viewBox="0 0 100 200"><circle class="m" cx="50" cy="34" r="25"/><rect class="m" x="41" y="44" width="18" height="118" rx="7"/><circle class="m" cx="50" cy="170" r="21"/><rect class="d" x="42" y="6" width="16" height="26" rx="2"/><circle class="d" cx="50" cy="170" r="9"/></symbol>
+    <symbol id="sym-pince" viewBox="0 0 100 200"><path class="m" d="M38 12 Q50 2 62 12 L60 104 L40 104Z"/><path class="h" d="M41 100 L24 192 L37 195 L53 106Z"/><path class="h" d="M59 100 L76 192 L63 195 L47 106Z"/><circle class="m" cx="50" cy="102" r="10"/><circle class="d" cx="50" cy="102" r="4"/><rect class="d" x="48.5" y="12" width="3" height="70"/></symbol>
+    <symbol id="sym-pompe" viewBox="0 0 100 200"><rect class="h" x="18" y="10" width="64" height="13" rx="6.5"/><rect class="m" x="46" y="22" width="8" height="44"/><rect class="m" x="35" y="62" width="30" height="116" rx="9"/><circle class="d" cx="50" cy="150" r="9"/><rect class="h" x="22" y="174" width="56" height="12" rx="5"/></symbol>
+    <symbol id="sym-tournevis" viewBox="0 0 100 200"><rect class="h" x="34" y="8" width="32" height="74" rx="13"/><rect class="d" x="40" y="18" width="4" height="52" rx="2"/><rect class="d" x="56" y="18" width="4" height="52" rx="2"/><rect class="m" x="43" y="80" width="14" height="12" rx="2"/><rect class="m" x="46.5" y="90" width="7" height="92"/><path class="m" d="M46.5 181 L53.5 181 L52 196 L48 196Z"/></symbol>
+    <symbol id="sym-burette" viewBox="0 0 100 200"><path class="m" d="M47 100 L53 100 L56 14 L51 10 L47 14Z"/><rect class="m" x="38" y="92" width="24" height="10" rx="3"/><path class="h" d="M20 128 Q20 102 50 98 Q80 102 80 128 L80 180 Q80 190 70 190 L30 190 Q20 190 20 180Z"/><rect class="d" x="28" y="140" width="44" height="6" rx="3"/></symbol>
+    <symbol id="sym-metre" viewBox="0 0 100 200"><rect class="m" x="38" y="30" width="24" height="34" rx="5"/><rect class="h" x="12" y="58" width="76" height="76" rx="20"/><circle class="d" cx="50" cy="96" r="14"/><rect class="m" x="76" y="122" width="22" height="9" rx="1"/><rect class="m" x="92" y="118" width="5" height="17"/></symbol>
+    <symbol id="sym-cadenas" viewBox="0 0 100 200"><path class="m" d="M28 104 V58 a22 22 0 0 1 44 0 V104 h-11 V58 a11 11 0 0 0 -22 0 V104Z"/><rect class="h" x="16" y="98" width="68" height="78" rx="11"/><circle class="d" cx="50" cy="128" r="8"/><rect class="d" x="46.5" y="128" width="7" height="24" rx="2"/></symbol>
+  </defs>
+</svg>
+
+<header class="wall">
+  <div class="mock" role="note"><span><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></span></div>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main class="board" id="board">
+  <p class="hint"><span data-fr>Le tableau à outils de l'atelier&nbsp;: décrochez un outil pour en savoir plus</span><span data-en>The workshop tool board: take a tool off its hook to learn more</span><i aria-hidden="true"></i></p>
+
+  <div class="grid">
+    <!-- ENAMEL SIGN -->
+    <section class="sign" aria-labelledby="h-sign">
+      <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+      <p class="eyebrow"><span data-fr>Atelier vélos · motos · scooters — Béthusy, Lausanne</span><span data-en>Bicycle · motorbike · scooter workshop — Béthusy, Lausanne</span></p>
+      <h1 id="h-sign"><span class="pre">Aux cycles et motos de</span><span class="big"><svg class="bear" viewBox="0 0 64 64" aria-hidden="true"><circle cx="14" cy="15" r="10" fill="currentColor"/><circle cx="50" cy="15" r="10" fill="currentColor"/><circle cx="32" cy="36" r="24" fill="currentColor"/><ellipse cx="32" cy="45" rx="11" ry="8" fill="#F3EEE4"/><circle cx="32" cy="41" r="3.5" fill="#161412"/><circle cx="23" cy="30" r="2.8" fill="#F3EEE4"/><circle cx="41" cy="30" r="2.8" fill="#F3EEE4"/></svg>l'Ours</span></h1>
+      <p class="who">Cantini · Avenue de Béthusy 3</p>
+      <p class="lead"><span data-fr>Un atelier de quartier qui répare et entretient vélos, motos et scooters, à deux pas de la place de l'Ours.</span><span data-en>A neighbourhood workshop repairing and servicing bicycles, motorbikes and scooters, a stone's throw from Place de l'Ours.</span></p>
+      <div class="actions">
+        <a class="btn primary" href="tel:+41213128465"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span data-fr>Appeler pour un rendez-vous</span><span data-en>Call to book a slot</span></a>
+        <a class="btn" href="#t-metre" data-go="metre"><span data-fr>Horaires &amp; adresse</span><span data-en>Hours &amp; address</span></a>
+      </div>
+      <div class="sign-foot">
+        <div class="odo">
+          <span data-fr>Au registre du commerce depuis</span><span data-en>In the commercial register since</span>
+          <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (number-ticker, as an odometer) -->
+          <div class="odo-digits" id="odo" aria-label="1986"><b>1</b><b>9</b><b>8</b><b>6</b></div>
+        </div>
+        <p class="tag" id="status" aria-live="polite"><span data-fr>Lu–Ve 9h–12h15 · 13h30–18h30<br>Sa 9h–12h15 · Di fermé</span><span data-en>Mon–Fri 9–12:15 · 1:30–6:30 pm<br>Sat 9–12:15 · Sun closed</span></p>
+      </div>
+    </section>
+
+    <!-- 1 CLÉ -->
+    <section class="tile tall" id="t-cle" data-tool="cle" aria-labelledby="l-cle">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-cle"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-cle"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-cle"/></svg></span><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher la clé : vélos</span><span data-en>Take the spanner: bicycles</span></span></button>
+      <h2 class="label" id="l-cle"><small>01</small><span data-fr>Vélos</span><span data-en>Bicycles</span></h2>
+      <p class="teaser"><span data-fr>Réparation &amp; entretien</span><span data-en>Repairs &amp; servicing</span></p>
+      <div class="details" id="d-cle">
+        <h2><span data-fr>La clé&nbsp;: vos vélos</span><span data-en>The spanner: your bikes</span></h2>
+        <p><span data-fr>Réparation et entretien de vélos — du vélo de tous les jours au VTT. Passez à l'atelier avec votre vélo, ou appelez avant pour convenir d'un moment.</span><span data-en>Bicycle repairs and servicing — from everyday bikes to mountain bikes. Bring your bike to the workshop, or call first to agree on a time.</span></p>
+        <div class="chips"><span data-fr>Réparation</span><span data-en>Repairs</span><span data-fr>Entretien</span><span data-en>Servicing</span><span>VTT</span></div>
+        <p class="note"><span data-fr>Liste détaillée des prestations et tarifs&nbsp;: à confirmer avec l'atelier.</span><span data-en>Detailed services and prices: to be confirmed with the workshop.</span></p>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+
+    <!-- 2 PINCE -->
+    <section class="tile tall" id="t-pince" data-tool="pince" aria-labelledby="l-pince">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-pince"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-pince"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-pince"/></svg></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher la pince : motos et scooters</span><span data-en>Take the pliers: motorbikes and scooters</span></span></button>
+      <h2 class="label" id="l-pince"><small>02</small><span data-fr>Motos &amp; scooters</span><span data-en>Motos &amp; scooters</span></h2>
+      <p class="teaser"><span data-fr>Petites et grosses cylindrées</span><span data-en>Small to big engines</span></p>
+      <div class="details" id="d-pince">
+        <h2><span data-fr>La pince&nbsp;: motos &amp; scooters</span><span data-en>The pliers: motorbikes &amp; scooters</span></h2>
+        <p><span data-fr>Réparations de motos et de scooters, du scooter de tous les jours aux grosses cylindrées. Chaque machine est regardée au cas par cas.</span><span data-en>Repairs for motorbikes and scooters, from the everyday scooter to big touring bikes. Every machine is looked at case by case.</span></p>
+        <p class="note"><span data-fr>Marques et types de travaux pris en charge&nbsp;: à confirmer avec l'atelier.</span><span data-en>Brands and types of work handled: to be confirmed with the workshop.</span></p>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+
+    <!-- 3 POMPE -->
+    <section class="tile" id="t-pompe" data-tool="pompe" aria-labelledby="l-pompe">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-pompe"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-pompe"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-pompe"/></svg></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher la pompe : rendez-vous</span><span data-en>Take the pump: appointments</span></span></button>
+      <h2 class="label" id="l-pompe"><small>03</small><span data-fr>Rendez-vous</span><span data-en>Appointments</span></h2>
+      <p class="teaser"><span data-fr>Par téléphone</span><span data-en>By phone</span></p>
+      <div class="details" id="d-pompe">
+        <h2><span data-fr>La pompe&nbsp;: prendre rendez-vous</span><span data-en>The pump: book a slot</span></h2>
+        <p><span data-fr>Le plus simple&nbsp;: appeler l'atelier pendant les heures d'ouverture pour expliquer la panne et convenir du moment où amener votre vélo, votre moto ou votre scooter.</span><span data-en>Easiest: call the workshop during opening hours to describe the problem and agree when to bring your bike, motorbike or scooter.</span></p>
+        <p><a class="btn primary" href="tel:+41213128465">021 312 84 65</a></p>
+        <p class="note"><span data-fr>Devis et délais&nbsp;: à confirmer avec l'atelier.</span><span data-en>Quotes and turnaround: to be confirmed with the workshop.</span></p>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+
+    <!-- 4 TOURNEVIS -->
+    <section class="tile" id="t-tournevis" data-tool="tournevis" aria-labelledby="l-tournevis">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-tournevis"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-tournevis"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-tournevis"/></svg></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher le tournevis : accessoires</span><span data-en>Take the screwdriver: accessories</span></span></button>
+      <h2 class="label" id="l-tournevis"><small>04</small><span data-fr>Accessoires</span><span data-en>Accessories</span></h2>
+      <p class="teaser"><span data-fr>Pour la moto</span><span data-en>For your motorbike</span></p>
+      <div class="details" id="d-tournevis">
+        <h2><span data-fr>Le tournevis&nbsp;: accessoires</span><span data-en>The screwdriver: accessories</span></h2>
+        <p><span data-fr>L'atelier est aussi référencé pour les accessoires de moto. Demandez sur place ce qui est disponible.</span><span data-en>The workshop is also listed for motorbike accessories. Ask in the shop what is available.</span></p>
+        <p class="note"><span data-fr>Assortiment&nbsp;: à confirmer avec l'atelier.</span><span data-en>Range: to be confirmed with the workshop.</span></p>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+
+    <!-- 5 BURETTE (reviews) -->
+    <section class="tile wide" id="t-burette" data-tool="burette" aria-labelledby="l-burette">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-burette"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-burette"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-burette"/></svg></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher la burette : avis</span><span data-en>Take the oil can: reviews</span></span></button>
+      <h2 class="label" id="l-burette"><small>05</small><span data-fr>Ce qu'en disent les clients</span><span data-en>What customers say</span></h2>
+      <p class="teaser"><span data-fr>5,0/5 sur local.ch (5 avis)</span><span data-en>5.0/5 on local.ch (5 reviews)</span></p>
+      <div class="details" id="d-burette">
+        <h2><span data-fr>La burette&nbsp;: ce qui revient dans les avis</span><span data-en>The oil can: what keeps coming up</span></h2>
+        <ul class="themes">
+          <li><span data-fr>Toujours disponible et serviable</span><span data-en>Always available and helpful</span></li>
+          <li><span data-fr>Du travail bien fait, soigné</span><span data-en>Careful, well-done work</span></li>
+          <li><span data-fr>Un service rapide</span><span data-en>Quick service</span></li>
+          <li><span data-fr>Chaque client traité individuellement, réparations sur mesure</span><span data-en>Each customer treated individually, made-to-measure repairs</span></li>
+          <li><span data-fr>Des prix corrects sans rogner sur la qualité</span><span data-en>Fair prices without cutting corners</span></li>
+          <li><span data-fr>Du scooter à la grosse moto, en passant par le VTT</span><span data-en>From scooters to big bikes, mountain bikes included</span></li>
+        </ul>
+        <p class="note"><span data-fr>Thèmes résumés d'après les avis publiés sur local.ch (5,0/5, 5 avis) — reformulés, ce ne sont pas des citations.</span><span data-en>Themes summarised from reviews on local.ch (5.0/5, 5 reviews) — paraphrased, not quotes.</span></p>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+
+    <!-- 6 MÈTRE (hours) -->
+    <section class="tile wide" id="t-metre" data-tool="metre" aria-labelledby="l-metre">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-metre"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-metre"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-metre"/></svg></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher le mètre : horaires</span><span data-en>Take the tape measure: opening hours</span></span></button>
+      <h2 class="label" id="l-metre"><small>06</small><span data-fr>Horaires</span><span data-en>Opening hours</span></h2>
+      <p class="teaser" id="teaser-hours"><span data-fr>Lu–Ve · Sa matin</span><span data-en>Mon–Fri · Sat morning</span></p>
+      <div class="details" id="d-metre">
+        <h2><span data-fr>Le mètre&nbsp;: les horaires</span><span data-en>The tape measure: opening hours</span></h2>
+        <div class="tape" id="tape">
+          <div class="tape-row" data-day="1"><span class="day"><span data-fr>Lundi</span><span data-en>Mon</span></span><span class="bar"><i style="left:0%;width:27.1%"></i><i style="left:37.5%;width:41.7%"></i></span><span class="hrs"><span>9:00–12:15 · 13:30–18:30</span></span></div>
+          <div class="tape-row" data-day="2"><span class="day"><span data-fr>Mardi</span><span data-en>Tue</span></span><span class="bar"><i style="left:0%;width:27.1%"></i><i style="left:37.5%;width:41.7%"></i></span><span class="hrs"><span>9:00–12:15 · 13:30–18:30</span></span></div>
+          <div class="tape-row" data-day="3"><span class="day"><span data-fr>Mercredi</span><span data-en>Wed</span></span><span class="bar"><i style="left:0%;width:27.1%"></i><i style="left:37.5%;width:41.7%"></i></span><span class="hrs"><span>9:00–12:15 · 13:30–18:30</span></span></div>
+          <div class="tape-row" data-day="4"><span class="day"><span data-fr>Jeudi</span><span data-en>Thu</span></span><span class="bar"><i style="left:0%;width:27.1%"></i><i style="left:37.5%;width:41.7%"></i></span><span class="hrs"><span>9:00–12:15 · 13:30–18:30</span></span></div>
+          <div class="tape-row" data-day="5"><span class="day"><span data-fr>Vendredi</span><span data-en>Fri</span></span><span class="bar"><i style="left:0%;width:27.1%"></i><i style="left:37.5%;width:41.7%"></i></span><span class="hrs"><span>9:00–12:15 · 13:30–18:30</span></span></div>
+          <div class="tape-row" data-day="6"><span class="day"><span data-fr>Samedi</span><span data-en>Sat</span></span><span class="bar"><i style="left:0%;width:27.1%"></i></span><span class="hrs"><span>9:00–12:15</span></span></div>
+          <div class="tape-row" data-day="0"><span class="day"><span data-fr>Dimanche</span><span data-en>Sun</span></span><span class="bar"></span><span class="hrs"><span data-fr>fermé</span><span data-en>closed</span></span></div>
+        </div>
+        <p class="note"><span data-fr>Échelle&nbsp;: 9h → 21h. Horaires d'après local.ch — à confirmer (jours fériés, vacances).</span><span data-en>Scale: 9am → 9pm. Hours from local.ch — to be confirmed (public holidays, holidays).</span></p>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+
+    <!-- 7 CADENAS (address) -->
+    <section class="tile wide" id="t-cadenas" data-tool="cadenas" aria-labelledby="l-cadenas">
+      <button type="button" class="hook" aria-expanded="false" aria-controls="d-cadenas"><span class="toolwrap"><svg class="shadow" aria-hidden="true"><use href="#sym-cadenas"/></svg><svg class="tool" aria-hidden="true"><use href="#sym-cadenas"/></svg></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"><span data-fr>Décrocher le cadenas : adresse</span><span data-en>Take the padlock: address</span></span></button>
+      <h2 class="label" id="l-cadenas"><small>07</small><span data-fr>Venir à l'atelier</span><span data-en>Visit the workshop</span></h2>
+      <p class="teaser">Av. de Béthusy 3 · 1005 Lausanne</p>
+      <div class="details" id="d-cadenas">
+        <h2><span data-fr>Le cadenas&nbsp;: où nous trouver</span><span data-en>The padlock: where to find us</span></h2>
+        <p class="addr">Avenue de Béthusy 3<br>1005 Lausanne</p>
+        <p><span data-fr>Près de la place de l'Ours.</span><span data-en>Near Place de l'Ours.</span></p>
+        <div class="actions">
+          <a class="btn primary" href="tel:+41213128465">021 312 84 65</a>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20B%C3%A9thusy%203%2C%201005%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+        </div>
+        <div class="mapbox">
+          <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Avenue%20de%20B%C3%A9thusy%203%2C%201005%20Lausanne&amp;output=embed" data-title="Carte"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+        </div>
+        <button type="button" class="close"><span data-fr>Raccrocher l'outil</span><span data-en>Hang the tool back</span></button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Informations à confirmer avec l'atelier.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Details to be confirmed with the workshop.</span></span>
+    <span>Aux cycles et motos de l'Ours · Cantini · Lausanne</span>
+  </footer>
+</main>
+
+<nav class="cassette" aria-label="Cassette — sections">
+  <div class="cogs" id="cogs">
+<button type="button" class="cog" style="--s:43" data-go="cle" aria-controls="t-cle"><span class="cog-svg"><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><polygon points="54.6,30.0 60.0,31.3 59.8,33.5 54.3,33.9 53.9,35.7 58.9,38.1 58.2,40.3 52.7,39.4 52.0,41.0 56.2,44.6 55.1,46.5 50.0,44.4 48.8,45.8 52.2,50.2 50.6,51.8 46.1,48.6 44.7,49.7 46.9,54.8 45.0,56.0 41.4,51.8 39.7,52.6 40.7,58.0 38.6,58.7 36.1,53.8 34.3,54.2 34.0,59.7 31.7,59.9 30.4,54.6 28.6,54.6 27.0,59.8 24.8,59.5 24.7,54.0 22.9,53.6 20.2,58.4 18.1,57.5 19.3,52.2 17.7,51.3 13.9,55.3 12.1,54.1 14.5,49.1 13.1,47.9 8.5,50.9 7.0,49.3 10.5,45.0 9.4,43.5 4.3,45.4 3.2,43.5 7.6,40.1 6.9,38.4 1.4,39.1 0.8,36.9 5.8,34.7 5.6,32.9 0.1,32.2 0.0,30.0 5.4,29.0 5.6,27.1 0.4,25.3 0.8,23.1 6.3,23.3 6.9,21.6 2.3,18.6 3.2,16.5 8.5,18.0 9.4,16.5 5.6,12.5 7.0,10.7 11.8,13.4 13.1,12.1 10.3,7.3 12.1,5.9 16.1,9.7 17.7,8.7 16.1,3.4 18.1,2.5 21.2,7.0 22.9,6.4 22.6,0.9 24.8,0.5 26.7,5.6 28.6,5.4 29.5,0.0 31.7,0.1 32.5,5.5 34.3,5.8 36.4,0.7 38.6,1.3 38.0,6.7 39.7,7.4 43.0,3.0 45.0,4.0 43.2,9.2 44.7,10.3 48.9,6.7 50.6,8.2 47.6,12.8 48.8,14.2 53.8,11.7 55.1,13.5 51.1,17.4 52.0,19.0 57.3,17.7 58.2,19.7 53.4,22.6 53.9,24.3 59.5,24.3 59.8,26.5 54.5,28.2"/><circle cx="30" cy="30" r="12.6" class="g-in"/><circle cx="30" cy="30" r="4.8" class="g-hole"/></svg></span><span class="cog-n">1</span><span class="cog-l"><span data-fr>Vélos</span><span data-en>Bicycles</span></span></button>
+<button type="button" class="cog" style="--s:40" data-go="pince" aria-controls="t-pince"><span class="cog-svg"><svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><polygon points="51.0,28.0 56.0,29.3 55.8,31.5 50.6,31.9 50.2,33.7 54.8,36.2 54.0,38.3 48.9,37.4 48.1,39.1 51.9,42.6 50.7,44.5 45.9,42.3 44.7,43.7 47.5,48.1 45.8,49.6 41.8,46.3 40.3,47.4 41.9,52.3 39.9,53.3 36.8,49.2 35.1,49.8 35.4,55.0 33.2,55.5 31.3,50.7 29.4,50.9 28.5,56.0 26.2,55.9 25.5,50.8 23.7,50.6 21.5,55.2 19.3,54.6 19.9,49.5 18.2,48.8 14.9,52.8 13.0,51.6 14.8,46.8 13.4,45.7 9.2,48.7 7.6,47.2 10.6,42.9 9.4,41.5 4.6,43.4 3.5,41.5 7.4,38.1 6.7,36.5 1.5,37.1 0.9,35.0 5.5,32.7 5.2,30.9 0.1,30.2 0.0,28.0 5.1,27.0 5.2,25.1 0.4,23.2 0.9,21.0 6.0,21.3 6.7,19.5 2.5,16.5 3.5,14.5 8.4,16.0 9.4,14.5 6.1,10.5 7.6,8.8 12.0,11.5 13.4,10.3 11.1,5.6 13.0,4.4 16.6,8.1 18.2,7.2 17.2,2.2 19.3,1.4 21.9,5.9 23.7,5.4 24.0,0.3 26.2,0.1 27.6,5.0 29.4,5.1 31.0,0.2 33.2,0.5 33.3,5.7 35.1,6.2 37.8,1.8 39.9,2.7 38.7,7.7 40.3,8.6 44.1,5.1 45.8,6.4 43.4,11.0 44.7,12.3 49.3,9.8 50.7,11.5 47.2,15.4 48.1,16.9 53.1,15.6 54.0,17.7 49.7,20.5 50.2,22.3 55.4,22.3 55.8,24.5 50.9,26.2"/><circle cx="28" cy="28" r="11.8" class="g-in"/><circle cx="28" cy="28" r="4.5" class="g-hole"/></svg></span><span class="cog-n">2</span><span class="cog-l"><span data-fr>Motos & scooters</span><span data-en>Motorbikes & scooters</span></span></button>
+<button type="button" class="cog" style="--s:37" data-go="pompe" aria-controls="t-pompe"><span class="cog-svg"><svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><polygon points="47.3,26.0 52.0,27.3 51.8,29.5 47.0,29.9 46.5,31.8 50.7,34.2 49.8,36.4 45.1,35.4 44.2,37.1 47.5,40.6 46.2,42.4 41.9,40.3 40.6,41.6 42.8,45.9 41.0,47.2 37.4,44.0 35.8,44.9 36.8,49.6 34.7,50.5 32.1,46.4 30.3,46.9 30.0,51.7 27.8,51.9 26.4,47.3 24.5,47.3 23.0,51.8 20.7,51.5 20.6,46.6 18.9,46.1 16.1,50.0 14.0,49.1 15.3,44.4 13.7,43.4 10.0,46.5 8.3,45.0 10.7,40.8 9.5,39.5 5.0,41.4 3.8,39.5 7.3,36.2 6.4,34.5 1.7,35.2 1.0,33.0 5.2,30.7 4.9,28.9 0.1,28.3 0.0,26.0 4.7,25.0 4.9,23.1 0.4,21.2 1.0,19.0 5.8,19.2 6.4,17.5 2.7,14.5 3.8,12.5 8.4,14.0 9.5,12.5 6.7,8.6 8.3,7.0 12.2,9.7 13.7,8.6 12.1,4.0 14.0,2.9 17.1,6.6 18.9,5.9 18.5,1.1 20.7,0.5 22.7,4.9 24.5,4.7 25.5,0.0 27.8,0.1 28.5,4.8 30.3,5.1 32.5,0.8 34.7,1.5 34.1,6.3 35.8,7.1 39.1,3.5 41.0,4.8 39.1,9.2 40.6,10.4 44.7,7.9 46.2,9.6 43.2,13.4 44.2,14.9 48.9,13.6 49.8,15.6 45.9,18.5 46.5,20.2 51.4,20.2 51.8,22.5 47.2,24.1"/><circle cx="26" cy="26" r="10.9" class="g-in"/><circle cx="26" cy="26" r="4.2" class="g-hole"/></svg></span><span class="cog-n">3</span><span class="cog-l"><span data-fr>Rendez-vous</span><span data-en>Appointments</span></span></button>
+<button type="button" class="cog" style="--s:34" data-go="tournevis" aria-controls="t-tournevis"><span class="cog-svg"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><polygon points="43.7,24.0 48.0,25.3 47.7,27.6 43.3,28.0 42.8,29.8 46.5,32.3 45.6,34.4 41.2,33.5 40.3,35.1 43.1,38.6 41.6,40.3 37.7,38.1 36.3,39.4 37.9,43.5 36.0,44.8 32.9,41.5 31.2,42.3 31.6,46.8 29.3,47.4 27.3,43.4 25.5,43.6 24.5,48.0 22.2,47.9 21.5,43.5 19.6,43.2 17.4,47.1 15.2,46.3 15.8,41.9 14.2,41.0 10.9,44.1 9.0,42.8 10.9,38.7 9.6,37.4 5.6,39.4 4.2,37.5 7.2,34.2 6.3,32.5 1.8,33.2 1.1,31.1 4.9,28.8 4.5,26.9 0.1,26.3 0.0,24.0 4.3,22.9 4.5,21.1 0.5,19.2 1.1,16.9 5.5,17.2 6.3,15.5 3.0,12.4 4.2,10.5 8.4,12.1 9.6,10.6 7.3,6.8 9.0,5.2 12.6,8.0 14.2,7.0 13.1,2.6 15.2,1.7 17.8,5.3 19.6,4.8 19.9,0.3 22.2,0.1 23.6,4.3 25.5,4.4 27.1,0.2 29.3,0.6 29.4,5.1 31.2,5.7 34.0,2.2 36.0,3.2 34.7,7.5 36.3,8.6 40.0,6.1 41.6,7.7 39.1,11.4 40.3,12.9 44.5,11.6 45.6,13.6 42.2,16.4 42.8,18.2 47.3,18.2 47.7,20.4 43.6,22.1"/><circle cx="24" cy="24" r="10.1" class="g-in"/><circle cx="24" cy="24" r="3.8" class="g-hole"/></svg></span><span class="cog-n">4</span><span class="cog-l"><span data-fr>Accessoires</span><span data-en>Accessories</span></span></button>
+<button type="button" class="cog" style="--s:31" data-go="burette" aria-controls="t-burette"><span class="cog-svg"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><polygon points="40.0,22.0 44.0,23.3 43.7,25.6 39.6,26.0 39.1,27.9 42.3,30.4 41.3,32.5 37.3,31.5 36.2,33.1 38.5,36.5 36.9,38.2 33.4,36.0 31.9,37.1 32.9,41.1 30.8,42.1 28.3,38.9 26.4,39.5 26.1,43.6 23.8,43.9 22.4,40.0 20.5,40.0 18.9,43.8 16.6,43.3 16.5,39.2 14.8,38.5 12.0,41.6 10.0,40.4 11.3,36.5 9.8,35.3 6.2,37.3 4.6,35.5 7.1,32.2 6.1,30.6 2.1,31.3 1.2,29.1 4.6,26.8 4.2,25.0 0.1,24.3 0.0,22.0 4.0,20.9 4.2,19.0 0.6,17.1 1.2,14.9 5.3,15.1 6.1,13.4 3.3,10.4 4.6,8.5 8.4,10.1 9.8,8.7 8.1,5.0 10.0,3.6 13.0,6.3 14.8,5.5 14.4,1.4 16.6,0.7 18.6,4.3 20.5,4.0 21.5,0.0 23.8,0.1 24.6,4.1 26.4,4.5 28.7,1.0 30.8,1.9 30.2,5.9 31.9,6.9 35.1,4.3 36.9,5.8 35.0,9.5 36.2,10.9 40.1,9.5 41.3,11.5 38.3,14.4 39.1,16.1 43.2,16.1 43.7,18.4 39.9,20.1"/><circle cx="22" cy="22" r="9.2" class="g-in"/><circle cx="22" cy="22" r="3.5" class="g-hole"/></svg></span><span class="cog-n">5</span><span class="cog-l"><span data-fr>Avis</span><span data-en>Reviews</span></span></button>
+<button type="button" class="cog" style="--s:28" data-go="metre" aria-controls="t-metre"><span class="cog-svg"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><polygon points="36.4,20.0 40.0,21.3 39.7,23.5 35.9,23.9 35.4,25.6 38.3,28.0 37.3,30.0 33.7,29.1 32.6,30.5 34.5,33.8 32.9,35.3 29.7,33.2 28.2,34.2 28.9,37.9 26.8,38.8 24.6,35.7 22.8,36.2 22.2,39.9 20.0,40.0 19.0,36.4 17.2,36.2 15.3,39.4 13.2,38.8 13.4,35.0 11.8,34.2 8.9,36.7 7.1,35.3 8.7,31.9 7.4,30.5 3.9,31.9 2.7,30.0 5.3,27.3 4.6,25.6 0.8,25.6 0.3,23.5 3.7,21.8 3.6,20.0 0.0,18.7 0.3,16.5 4.1,16.1 4.6,14.4 1.7,12.0 2.7,10.0 6.3,10.9 7.4,9.5 5.5,6.2 7.1,4.7 10.3,6.8 11.8,5.8 11.1,2.1 13.2,1.2 15.4,4.3 17.2,3.8 17.8,0.1 20.0,0.0 21.0,3.6 22.8,3.8 24.7,0.6 26.8,1.2 26.6,5.0 28.2,5.8 31.1,3.3 32.9,4.7 31.3,8.1 32.6,9.5 36.1,8.1 37.3,10.0 34.7,12.7 35.4,14.4 39.2,14.4 39.7,16.5 36.3,18.2"/><circle cx="20" cy="20" r="8.4" class="g-in"/><circle cx="20" cy="20" r="3.2" class="g-hole"/></svg></span><span class="cog-n">6</span><span class="cog-l"><span data-fr>Horaires</span><span data-en>Hours</span></span></button>
+<button type="button" class="cog" style="--s:25" data-go="cadenas" aria-controls="t-cadenas"><span class="cog-svg"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><polygon points="32.8,18.0 36.0,19.3 35.7,21.5 32.2,21.9 31.6,23.6 34.1,26.0 33.0,28.0 29.7,27.0 28.4,28.4 29.8,31.6 28.0,33.0 25.3,30.8 23.6,31.6 23.7,35.1 21.5,35.7 19.8,32.6 18.0,32.8 16.7,36.0 14.5,35.7 14.1,32.2 12.4,31.6 10.0,34.1 8.0,33.0 9.0,29.7 7.6,28.4 4.4,29.8 3.0,28.0 5.2,25.3 4.4,23.6 0.9,23.7 0.3,21.5 3.4,19.8 3.2,18.0 0.0,16.7 0.3,14.5 3.8,14.1 4.4,12.4 1.9,10.0 3.0,8.0 6.3,9.0 7.6,7.6 6.2,4.4 8.0,3.0 10.7,5.2 12.4,4.4 12.3,0.9 14.5,0.3 16.2,3.4 18.0,3.2 19.3,0.0 21.5,0.3 21.9,3.8 23.6,4.4 26.0,1.9 28.0,3.0 27.0,6.3 28.4,7.6 31.6,6.2 33.0,8.0 30.8,10.7 31.6,12.4 35.1,12.3 35.7,14.5 32.6,16.2"/><circle cx="18" cy="18" r="7.6" class="g-in"/><circle cx="18" cy="18" r="2.9" class="g-hole"/></svg></span><span class="cog-n">7</span><span class="cog-l"><span data-fr>Adresse</span><span data-en>Address</span></span></button>
+    <span class="chain" id="chain" aria-hidden="true"></span>
+  </div>
+  <a class="call" href="tel:+41213128465"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="t"><span data-fr>Appeler</span><span data-en>Call</span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">021 312 84 65</span></a>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* language */
+  function setLang(l){
+    document.body.classList.toggle('en',l==='en'); root.lang=l;
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+    try{localStorage.setItem('ours-lang',l)}catch(e){}
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+  try{var s=localStorage.getItem('ours-lang'); if(s==='en') setLang('en')}catch(e){}
+
+  /* tools on the shadow board */
+  var tiles=[].slice.call(document.querySelectorAll('.tile[data-tool]'));
+  var cogs=[].slice.call(document.querySelectorAll('.cog'));
+  var chain=document.getElementById('chain');
+  function moveChain(key){
+    var c=cogs.filter(function(x){return x.dataset.go===key})[0];
+    cogs.forEach(function(x){x.classList.toggle('on',x===c)});
+    if(!c){chain.classList.remove('show');return}
+    var box=c.parentNode.getBoundingClientRect(), r=c.getBoundingClientRect();
+    chain.style.transform='translateX('+(r.left-box.left+r.width/2-17)+'px)';
+    chain.classList.add('show');
+  }
+  function setOpen(tile,open,scroll){
+    tiles.forEach(function(t){
+      var on=(t===tile)&&open;
+      t.classList.toggle('open',on);
+      t.querySelector('.hook').setAttribute('aria-expanded',String(on));
+    });
+    moveChain(open?tile.dataset.tool:null);
+    if(open&&scroll){ tile.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); }
+  }
+  tiles.forEach(function(t){
+    t.querySelector('.hook').addEventListener('click',function(){ setOpen(t,!t.classList.contains('open'),!t.classList.contains('open')) });
+    t.querySelector('.close').addEventListener('click',function(){ setOpen(t,false); t.querySelector('.hook').focus() });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      var t=document.getElementById('t-'+b.dataset.go); if(!t) return;
+      e.preventDefault(); setOpen(t,true,true);
+    });
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var o=document.querySelector('.tile.open'); if(o){ setOpen(o,false); o.querySelector('.hook').focus(); } } });
+  window.addEventListener('resize',function(){ var o=document.querySelector('.tile.open'); moveChain(o?o.dataset.tool:null) });
+
+  /* open / closed now (Europe/Zurich) */
+  try{
+    var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var day={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday], m=parseInt(p.hour,10)*60+parseInt(p.minute,10);
+    var slots=day===0?[]:day===6?[[540,735]]:[[540,735],[810,1110]];
+    var cur=slots.filter(function(s){return m>=s[0]&&m<s[1]})[0];
+    function hm(x){return Math.floor(x/60)+'h'+(x%60?String(x%60).padStart(2,'0'):'')}
+    var tag=document.getElementById('status'), fr, en;
+    if(cur){ fr='Ouvert maintenant · jusqu’à '+hm(cur[1]); en='Open now · until '+hm(cur[1]); }
+    else { var next=slots.filter(function(s){return m<s[0]})[0];
+      fr=next?'Fermé · rouvre à '+hm(next[0]):'Fermé pour aujourd’hui'; en=next?'Closed · reopens at '+hm(next[0]):'Closed for today'; tag.classList.add('closed'); }
+    tag.innerHTML='<span class="dot" aria-hidden="true"></span><span data-fr>'+fr+'</span><span data-en>'+en+'</span><br><span data-fr>Lu–Ve 9h–12h15 · 13h30–18h30 · Sa 9h–12h15</span><span data-en>Mon–Fri 9–12:15 · 1:30–6:30 pm · Sat 9–12:15</span>';
+    var row=document.querySelector('.tape-row[data-day="'+day+'"]'); if(row) row.classList.add('today');
+  }catch(e){}
+
+  /* number-ticker odometer: rolls up to 1986 when the sign is in view */
+  var odo=document.getElementById('odo');
+  if(!reduce&&'IntersectionObserver' in window){
+    var digits=odo.querySelectorAll('b');
+    var io=new IntersectionObserver(function(en){ if(!en[0].isIntersecting) return; io.disconnect();
+      var from=1900,to=1986,t0=null;
+      function step(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1600), e=1-Math.pow(1-k,4), v=String(Math.round(from+(to-from)*e));
+        for(var i=0;i<4;i++) digits[i].textContent=v[i]; if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+    io.observe(odo);
+  }
+
+  /* magic-card style spotlight (workshop lamp) */
+  var board=document.getElementById('board');
+  if(!reduce&&window.matchMedia('(pointer: fine)').matches){
+    board.addEventListener('pointermove',function(e){ var r=board.getBoundingClientRect(); board.style.setProperty('--mx',(e.clientX-r.left)+'px'); board.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+    board.addEventListener('pointerleave',function(){ board.style.setProperty('--mx','-600px'); board.style.setProperty('--my','-600px'); });
+  }
+})();
+</script>
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+</body>
+</html>

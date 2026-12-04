@@ -272,6 +272,22 @@
         "magicui glare-hover (glossy sheen sweeping across the paper tickets)"
       ],
       "order_button": "no WhatsApp (landline only) — 'Appeler pour commander' tel: buttons + traiteur mailto"
+    },
+    {
+      "slug": "ours-cantini",
+      "date": "2026-12-04",
+      "archetype": "bento (workshop shadow board / tool wall)",
+      "nav": "bike rear cassette: 7 sprockets of decreasing size with a sliding chain link (fixed bottom-centre pill on desktop / full-width bottom bar with call button on phones); each cog lifts the matching tool",
+      "hero": "cream enamel workshop sign screwed onto a perforated hardboard pegboard: 'Aux cycles et motos de' + huge red Saira Stencil 'l'Ours' with an original bear-head glyph, odometer 'depuis 1986' and a yellow open/closed hang-tag",
+      "palette_family": "hardboard brown/garage teal/shadow-board yellow/oil black/enamel red",
+      "display_font": "Saira Stencil One",
+      "body_font": "Archivo + Space Mono",
+      "signature": "take a tool off its hook: the SVG tool (spanner, pliers, pump, screwdriver, oil can, tape measure, padlock) swings off and leaves its painted yellow silhouette; the tile spans the board and shows a chalk job card; Dymo-style label tape names each tool; hours drawn as a tape-measure scale",
+      "effects": [
+        "magicui magic-card (workshop-lamp spotlight following the pointer across the pegboard)",
+        "magicui number-ticker (odometer rolling up to 1986)"
+      ],
+      "order_button": "no WhatsApp (landline only) — 'Appeler pour un rendez-vous' tel: buttons"
     }
   ]
 }
