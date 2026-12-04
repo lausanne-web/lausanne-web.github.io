@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Buonissimo — artisan traiteur italien, Rue de l'Ale, Lausanne (maquette)</title>
+<meta name="description" content="Maquette non officielle : Buonissimo, artisan traiteur italien à la Rue de l'Ale 35 à Lausanne — pizza napolitaine, pizza al taglio, friggitoria, pâtes fraîches et plateaux traiteur.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --red:#D3241C; --red-d:#A9170F; --paper:#FFF9EE; --paper-2:#FBF1DE; --basil:#2F6B3B;
+  --ink:#1E1A17; --ink-2:#5B524B; --tile:#F2F0EA; --grout:#D9D4CA;
+  --led:#FF4A2E; --led-off:#3A1812; --led-bg:#1A0E0C;
+  --col:600px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 17px/1.55 'Libre Franklin',system-ui,sans-serif;
+  background-color:var(--tile);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23D9D4CA'%3E%3Crect width='80' height='2'/%3E%3Crect y='40' width='80' height='2'/%3E%3Crect width='2' height='40'/%3E%3Crect x='40' y='40' width='2' height='40'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.7'%3E%3Crect x='4' y='4' width='30' height='3' rx='1.5'/%3E%3Crect x='44' y='44' width='30' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:80px 80px;
+  overflow-x:hidden}
+[data-en]{display:none}
+body.en [data-fr]{display:none}
+body.en [data-en]{display:revert}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--basil);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- mock-up banner (a printed price-label strip) ---- */
+.banner{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 16px;background:var(--ink);color:var(--paper);font:700 12px/1.3 'Space Mono',monospace;letter-spacing:.02em}
+.banner p{margin:0}
+.banner p::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--led);margin-right:8px;vertical-align:1px}
+.lang{display:flex;flex-shrink:0;border:1.5px solid var(--paper);border-radius:99px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:4px 10px;font:700 12px 'Space Mono',monospace}
+.lang button[aria-pressed="true"]{background:var(--red);color:#fff}
+
+/* ---- LED "nous servons le n°" sign ---- */
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (dot-pattern: LED matrix behind the digits) */
+.led{position:fixed;z-index:25;left:16px;top:56px;width:226px;padding:12px 14px 12px;border-radius:12px;
+  background:var(--led-bg);color:var(--led);box-shadow:0 10px 24px rgba(30,26,23,.28),inset 0 0 0 3px #2b1a17}
+.led::before{content:"";position:absolute;inset:6px;border-radius:8px;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Ccircle cx='1.5' cy='1.5' r='1' fill='%23ff4a2e' fill-opacity='.16'/%3E%3C/svg%3E")}
+.led-label{position:relative;display:block;font:700 10.5px/1.2 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#ff8a72}
+.led-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.led-digits{display:flex;gap:6px;align-items:center;min-width:86px;justify-content:center;font:700 40px/1 'Space Mono',monospace;text-shadow:0 0 10px rgba(255,74,46,.7)}
+.led-digits svg{width:38px;height:62px;display:block;filter:drop-shadow(0 0 5px rgba(255,74,46,.65))}
+.led-digits .s{fill:var(--led-off)} .led-digits .s.on{fill:var(--led)}
+.led button.step{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  border:1.5px solid #5a2a22;color:#ffb3a3;font:700 20px/1 'Space Mono',monospace}
+.led button.step:hover{background:#2e1512}
+.led-name{position:relative;display:block;margin-top:6px;font:700 12px/1.3 'Libre Franklin',sans-serif;color:#ffd9cf;min-height:16px}
+.led-call{display:none}
+.led.ding .led-digits{animation:ding .45s ease}
+@keyframes ding{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* ---- tricolour tile frieze behind the dispenser ---- */
+.frieze{position:absolute;left:0;right:0;top:178px;height:40px;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--basil) 0 78px,#D9D4CA 78px 80px,#fff 80px 158px,#D9D4CA 158px 160px,var(--red) 160px 238px,#D9D4CA 238px 240px);
+  border-top:2px solid #D9D4CA;border-bottom:2px solid #D9D4CA;opacity:.9}
+/* ---- dispenser ---- */
+.stage{position:relative;max-width:var(--col);margin:0 auto;padding:40px 16px 120px}
+.dispenser{position:relative;width:250px;margin:0 auto;z-index:2}
+.dispenser svg{display:block;width:100%;height:auto}
+.slot-stub{position:absolute;left:50%;bottom:30px;width:92px;height:52px;margin-left:-46px;z-index:-1;
+  background:var(--paper);border:1px solid #e3d6bf;border-radius:3px;display:grid;place-items:center;
+  font:700 18px 'Space Mono',monospace;color:var(--red);transform:translateY(0);opacity:0}
+.slot-stub.go{animation:stub 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes stub{0%{opacity:1;transform:translateY(-30px) rotate(0)}55%{opacity:1;transform:translateY(46px) rotate(-3deg)}100%{opacity:0;transform:translateY(130px) rotate(-14deg)}}
+.pull{display:flex;justify-content:center;margin:-6px 0 22px;position:relative;z-index:3}
+.pull button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:0 0 12px 12px;
+  background:var(--paper);border:2px solid var(--ink);border-top:2px dashed var(--ink);font:700 14px 'Space Mono',monospace;letter-spacing:.04em;box-shadow:0 6px 0 var(--ink)}
+.pull button:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--ink)}
+.pull button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.pull b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px}
+
+/* ---- tickets ---- */
+.tickets{display:grid;gap:26px}
+.tw{filter:drop-shadow(0 8px 10px rgba(30,26,23,.16)) drop-shadow(0 1px 1px rgba(30,26,23,.25));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tw:nth-child(odd){transform:rotate(-.4deg)} .tw:nth-child(even){transform:rotate(.35deg)}
+.tw.pulled{animation:tug .6s ease}
+@keyframes tug{0%{translate:0 0}30%{translate:0 10px}60%{translate:0 -3px}100%{translate:0 0}}
+.ticket{position:relative;container-type:inline-size;background:var(--paper);padding:30px 24px 30px;scroll-margin-top:24px;
+  -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) top/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) bottom/18px 51% repeat-x;
+          mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) top/18px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) bottom/18px 51% repeat-x;
+  overflow:hidden}
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (glare-hover: glossy sheen sweeping across the paper) */
+.ticket::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;
+  background-image:linear-gradient(-45deg,transparent 60%,rgba(255,255,255,.75) 70%,transparent,transparent 100%);
+  background-size:250% 250%;background-position:-100% -100%;transition:background-position .7s ease-in-out}
+@media (hover:hover){.ticket:hover::after{background-position:100% 100%}}
+.t-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:20px;border-bottom:2px dashed #d8cbb3}
+.t-no{font:700 13px/1 'Space Mono',monospace;color:var(--ink-2);letter-spacing:.08em;text-transform:uppercase}
+.t-no strong{display:block;margin-top:4px;font-size:44px;line-height:.9;color:var(--red);letter-spacing:-.02em}
+.t-it{font:700 12px/1.3 'Space Mono',monospace;text-align:right;color:var(--basil);letter-spacing:.06em;text-transform:uppercase;max-width:20ch}
+h2,h3{font-family:'Bowlby One',sans-serif;font-weight:400;line-height:1.02;margin:0 0 12px;letter-spacing:.005em}
+h2{font-size:clamp(28px,8cqi,40px)}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:18.5px}
+.muted{color:var(--ink-2);font-size:14.5px}
+.note{font:400 12.5px/1.45 'Space Mono',monospace;color:var(--ink-2);margin-top:12px}
+.eyebrow{font:700 12px/1.4 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--basil);margin-bottom:10px}
+
+.word{font-family:'Bowlby One',sans-serif;font-weight:400;line-height:.86;font-size:20cqi;margin:4px 0 18px;letter-spacing:-.01em;color:var(--ink)}
+.word span{display:block}
+.word em{font-style:normal;color:var(--red)}
+.status{display:inline-flex;align-items:center;gap:8px;font:700 13px 'Space Mono',monospace;margin:0 0 16px}
+.status i{width:10px;height:10px;border-radius:50%;background:#aaa}
+.status.open i{background:var(--basil);box-shadow:0 0 0 4px rgba(47,107,59,.2)}
+.status.closed i{background:var(--red)}
+
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;text-decoration:none;font:700 15px/1.1 'Libre Franklin',sans-serif;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn:hover{background:var(--paper-2)}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+
+/* receipt-style rows with dotted leaders */
+.rows{list-style:none;margin:0 0 6px;padding:0}
+.rows li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid #efe3cd}
+.rows li:last-child{border-bottom:0}
+.rows b{font-weight:700}
+.rows .dots{flex:1;min-width:16px;border-bottom:2px dotted #c9b99c;transform:translateY(-4px)}
+.rows .tag{font:700 12px 'Space Mono',monospace;color:var(--basil);white-space:nowrap}
+.rows small{display:block;color:var(--ink-2);font-size:14px}
+.rows small[data-en]{display:none}
+body.en .rows small[data-fr]{display:none}
+body.en .rows small[data-en]{display:block}
+.rows .l{min-width:0}
+
+figure{margin:18px 0 6px}
+figure img{display:block;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;background:#d9c7a7;border-radius:4px}
+figcaption{font:400 11.5px 'Space Mono',monospace;color:var(--ink-2);margin-top:6px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.chips button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);font:700 13.5px 'Libre Franklin',sans-serif}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tip{padding:14px 16px;border-left:4px solid var(--red);background:var(--paper-2);border-radius:0 6px 6px 0}
+.tip p:last-child{margin:0}
+
+.themes{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.themes li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.themes span.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--red);color:var(--red);font:700 13px 'Space Mono',monospace}
+
+.hours{width:100%;border-collapse:collapse;font:400 15px 'Space Mono',monospace;margin:0 0 6px}
+.hours td{padding:7px 0;border-bottom:1px dotted #c9b99c}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--red);font-weight:700}
+.mapbox{height:280px;margin:16px 0 4px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper-2)}
+.info{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-bottom:14px}
+
+.receipt{text-align:center;font:400 12.5px/1.6 'Space Mono',monospace;color:var(--ink-2)}
+.receipt .grazie{font:400 36px/1 'Bowlby One',sans-serif;color:var(--red);margin:6px 0 10px}
+.barcode{height:38px;width:200px;max-width:100%;margin:12px auto 0;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 13px)}
+
+/* reveal on scroll (content stays visible if JS fails: class only added by JS) */
+.js .tw.hide .ticket{opacity:0;transform:translateY(24px)}
+.js .tw .ticket{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+
+@media (max-width:1023px){
+  .led{top:auto;bottom:0;left:0;right:0;width:auto;border-radius:14px 14px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+  .led::before{inset:4px}
+  .led-label{display:none}
+  .led-row{margin:0;gap:6px}
+  .led-digits{min-width:58px}
+  .led-digits svg{width:24px;height:40px}
+  .led-name{margin:0;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .led-call{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font:700 14px 'Libre Franklin',sans-serif}
+  .led-call svg{width:16px;height:16px}
+  .led button.step{width:36px;height:36px}
+  .stage{padding-bottom:110px}
+}
+@media (max-width:520px){
+  .frieze{top:160px;height:32px}
+  body{font-size:16.5px}
+  .ticket{padding:28px 18px}
+  .tw:nth-child(odd),.tw:nth-child(even){transform:none}
+  .dispenser{width:210px}
+  .t-no strong{font-size:38px}
+  .led-name{display:none}
+  .led{grid-template-columns:auto auto}
+  .led-call{justify-self:end}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .tw.hide .ticket{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="banner">
+  <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></p>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<nav class="led" id="led" aria-label="Navigation par numéro">
+  <span class="led-label"><span data-fr>Nous servons le n°</span><span data-en>Now serving n°</span></span>
+  <div class="led-row">
+    <button type="button" class="step" id="prev" aria-label="Ticket précédent / Previous ticket">‹</button>
+    <div class="led-digits" id="digits" aria-live="polite"><span>01</span></div>
+    <button type="button" class="step" id="next" aria-label="Ticket suivant / Next ticket">›</button>
+  </div>
+  <span class="led-name" id="ledName">Benvenuti</span>
+  <a class="led-call" href="tel:+41213129970"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr>Appeler</span><span data-en>Call</span></a>
+</nav>
+
+<div class="frieze" aria-hidden="true"></div>
+<main class="stage">
+  <div class="dispenser" aria-hidden="true">
+    <svg viewBox="0 0 250 230">
+      <rect x="18" y="8" width="214" height="16" rx="6" fill="#8d8a84"/>
+      <rect x="112" y="0" width="26" height="14" rx="3" fill="#6f6b65"/>
+      <path d="M30 22h190c10 0 18 8 18 18v110c0 34-28 62-62 62H74c-34 0-62-28-62-62V40c0-10 8-18 18-18z" fill="#D3241C"/>
+      <path d="M30 22h190c10 0 18 8 18 18v20H12V40c0-10 8-18 18-18z" fill="#E8463D" opacity=".55"/>
+      <circle cx="125" cy="108" r="46" fill="#FFF9EE"/>
+      <circle cx="125" cy="108" r="46" fill="none" stroke="#A9170F" stroke-width="4"/>
+      <text x="125" y="96" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#1E1A17" letter-spacing="1">PRENEZ</text>
+      <text x="125" y="112" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#1E1A17" letter-spacing="1">UN</text>
+      <text x="125" y="128" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="11" fill="#1E1A17" letter-spacing="1">NUMÉRO</text>
+      <path d="M86 70 l6 0 M158 70 l6 0" stroke="#FFF9EE" stroke-width="3" stroke-linecap="round"/>
+      <rect x="64" y="182" width="122" height="16" rx="8" fill="#1E1A17"/>
+      <rect x="72" y="188" width="106" height="4" rx="2" fill="#4a3f38"/>
+      <text x="125" y="168" text-anchor="middle" font-family="Bowlby One,sans-serif" font-size="13" fill="#FFF9EE" letter-spacing="1">BUONISSIMO</text>
+    </svg>
+    <div class="slot-stub" id="stub">02</div>
+  </div>
+  <div class="pull"><button type="button" id="pull"><b>N°</b><span data-fr>Tirez un numéro</span><span data-en>Take a number</span></button></div>
+
+  <div class="tickets">
+
+    <div class="tw"><section class="ticket" id="n01" data-name-fr="Benvenuti" data-name-en="Benvenuti" aria-labelledby="h01">
+      <div class="t-head"><div class="t-no"><span data-fr>Ticket</span><span data-en>Ticket</span><strong>01</strong></div><div class="t-it">Benvenuti<br><span data-fr>Rue de l'Ale&nbsp;35</span><span data-en>Rue de l'Ale&nbsp;35</span></div></div>
+      <p class="eyebrow"><span data-fr>Artisan traiteur italien · Lausanne</span><span data-en>Italian artisan deli &amp; caterer · Lausanne</span></p>
+      <h1 class="word" id="h01"><span>BUONIS</span><span>SIMO<em>&nbsp;!!!</em></span></h1>
+      <p class="status" id="status"><i></i><span id="statusTxt"><span data-fr>Lun–sam dès 10&nbsp;h</span><span data-en>Mon–Sat from 10 am</span></span></p>
+      <p class="lead"><span data-fr>Pizza napolitaine, pizza al taglio, pâtes fraîches, fritures minute et plateaux traiteur — à emporter ou à manger sur place, à quelques pas du Flon.</span><span data-en>Neapolitan pizza, pizza al taglio, fresh pasta, fried-to-order snacks and catering platters — to take away or eat in, a short walk from the Flon.</span></p>
+      <div class="btns">
+        <a class="btn red" href="tel:+41213129970"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr>Appeler pour commander</span><span data-en>Call to order</span></a>
+        <a class="btn" href="#n08"><span data-fr>Horaires &amp; adresse</span><span data-en>Hours &amp; address</span></a>
+      </div>
+      <p class="note"><span data-fr>021 312 99 70 · paiement sur place</span><span data-en>021 312 99 70 · pay in store</span></p>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n02" data-name-fr="Al banco — la vitrine" data-name-en="Al banco — the counter" aria-labelledby="h02">
+      <div class="t-head"><div class="t-no">Ticket<strong>02</strong></div><div class="t-it">Al banco</div></div>
+      <h2 id="h02"><span data-fr>La vitrine du jour</span><span data-en>Today's counter</span></h2>
+      <p><span data-fr>Ce qui se trouve au comptoir change selon le jour. On y trouve notamment&nbsp;:</span><span data-en>What's on the counter changes from day to day. You'll typically find:</span></p>
+      <ul class="rows">
+        <li><span class="l"><b>Pizza al taglio</b><small data-fr>Parts de pizza bien garnies</small><small data-en>Generous slices of pizza</small></span><span class="dots"></span><span class="tag"><span data-fr>à la part</span><span data-en>by the slice</span></span></li>
+        <li><span class="l"><b>Focaccia</b><small data-fr>Plus plate que la pizza</small><small data-en>Flatter than the pizza</small></span><span class="dots"></span><span class="tag"><span data-fr>à la part</span><span data-en>by the piece</span></span></li>
+        <li><span class="l"><b>Panuozzo</b><small data-fr>Le sandwich napolitain en pâte à pizza</small><small data-en>The Neapolitan sandwich made with pizza dough</small></span><span class="dots"></span><span class="tag"><span data-fr>garni</span><span data-en>filled</span></span></li>
+        <li><span class="l"><b><span data-fr>Lasagne maison</span><span data-en>House lasagne</span></b><small data-fr>À réchauffer chez soi (voir ticket 06)</small><small data-en>To reheat at home (see ticket 06)</small></span><span class="dots"></span><span class="tag">portion</span></li>
+        <li><span class="l"><b>Arancini</b><small data-fr>Boules de riz croustillantes</small><small data-en>Crispy rice balls</small></span><span class="dots"></span><span class="tag"><span data-fr>pièce</span><span data-en>each</span></span></li>
+      </ul>
+      <figure><img src="https://images.unsplash.com/photo-1644917777632-04f68ce502dd?auto=format&fit=crop&w=1600&q=75" width="1600" height="1067" loading="lazy" alt="Vitrine remplie de parts de pizza" ><figcaption>Photo d'illustration (Unsplash)</figcaption></figure>
+      <p class="note"><span data-fr>Assortiment et prix&nbsp;: à confirmer avec l'équipe.</span><span data-en>Range and prices: to be confirmed with the team.</span></p>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n03" data-name-fr="Friggitoria" data-name-en="Friggitoria" aria-labelledby="h03">
+      <div class="t-head"><div class="t-no">Ticket<strong>03</strong></div><div class="t-it">Friggitoria</div></div>
+      <h2 id="h03"><span data-fr>Frit à la commande</span><span data-en>Fried to order</span></h2>
+      <p><span data-fr>Comme à Naples, les fritures sortent de l'huile au moment où vous les commandez — croustillantes dehors, moelleuses dedans.</span><span data-en>As in Naples, the fried snacks come out of the oil when you order them — crisp outside, soft inside.</span></p>
+      <ul class="rows">
+        <li><span class="l"><b>Zeppoline</b><small data-fr>Petits beignets ronds et soufflés</small><small data-en>Small, round, puffy fritters</small></span><span class="dots"></span><span class="tag"><span data-fr>minute</span><span data-en>made fresh</span></span></li>
+        <li><span class="l"><b>Arancini</b><small data-fr>Au comptoir, on vous explique comment les réchauffer</small><small data-en>At the counter they explain how to reheat them</small></span><span class="dots"></span><span class="tag"><span data-fr>pièce</span><span data-en>each</span></span></li>
+        <li><span class="l"><b>«&nbsp;Shanghai partenopei&nbsp;»</b><small data-fr>Une friture sucrée au nom intrigant — demandez au comptoir</small><small data-en>A sweet fried treat with a curious name — ask at the counter</small></span><span class="dots"></span><span class="tag"><span data-fr>sucré</span><span data-en>sweet</span></span></li>
+      </ul>
+      <figure><img src="https://images.unsplash.com/photo-1751199393301-1fcbd21bd34d?auto=format&fit=crop&w=1600&q=75" width="1600" height="1068" loading="lazy" alt="Arancini dorés avec sauce tomate"><figcaption>Photo d'illustration (Unsplash)</figcaption></figure>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n04" data-name-fr="Pizze & pasta" data-name-en="Pizze & pasta" aria-labelledby="h04">
+      <div class="t-head"><div class="t-no">Ticket<strong>04</strong></div><div class="t-it">Pizze &amp; pasta</div></div>
+      <h2 id="h04"><span data-fr>La main d'un pizzaiolo napolitain</span><span data-en>A Neapolitan pizzaiolo's hand</span></h2>
+      <p><span data-fr>L'un des associés fait des pizzas depuis près de quarante ans dans le sud de l'Italie. Résultat&nbsp;: une pâte moelleuse et un bord bien gonflé, dans la tradition napolitaine.</span><span data-en>One of the partners has been making pizza for nearly forty years in southern Italy. The result: a soft dough and a well-risen crust, in the Neapolitan tradition.</span></p>
+      <ul class="rows">
+        <li><span class="l"><b><span data-fr>Pizzas rondes</span><span data-en>Round pizzas</span></b><small data-fr>Une vingtaine de recettes, 30 cm</small><small data-en>Around twenty recipes, 30 cm</small></span><span class="dots"></span><span class="tag">Napoli</span></li>
+        <li><span class="l"><b><span data-fr>Pâtes fraîches</span><span data-en>Fresh pasta</span></b><small data-fr>Tagliatelle ou mezze maniche, sauces classiques</small><small data-en>Tagliatelle or mezze maniche, classic sauces</small></span><span class="dots"></span><span class="tag">fresca</span></li>
+        <li><span class="l"><b>Dolci</b><small data-fr>Tiramisù, babà, fondant au chocolat</small><small data-en>Tiramisù, babà, chocolate fondant</small></span><span class="dots"></span><span class="tag"><span data-fr>maison</span><span data-en>house</span></span></li>
+      </ul>
+      <figure><img src="https://images.unsplash.com/photo-1585558061473-cb28315d5f39?auto=format&fit=crop&w=1600&q=75" width="1600" height="1200" loading="lazy" alt="Parts de pizza al taglio sur une planche en bois"><figcaption>Photo d'illustration (Unsplash)</figcaption></figure>
+      <p class="note"><span data-fr>Carte, recettes et prix&nbsp;: à confirmer.</span><span data-en>Menu, recipes and prices: to be confirmed.</span></p>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n05" data-name-fr="Traiteur" data-name-en="Catering" aria-labelledby="h05">
+      <div class="t-head"><div class="t-no">Ticket<strong>05</strong></div><div class="t-it"><span data-fr>Traiteur</span><span data-en>Catering</span></div></div>
+      <h2 id="h05"><span data-fr>Pour vos fêtes et apéros</span><span data-en>For your parties and apéros</span></h2>
+      <p><span data-fr>Plateaux de fromages et de charcuterie, finger food, buffets pour un anniversaire ou un repas d'équipe&nbsp;: dites simplement la date, le nombre de personnes et ce qui vous ferait plaisir.</span><span data-en>Cheese and charcuterie platters, finger food, buffets for a birthday or a team lunch: just give the date, the number of guests and what you'd like.</span></p>
+      <div class="btns">
+        <a class="btn red" href="tel:+41213129970"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr>Appeler pour commander</span><span data-en>Call to order</span></a>
+        <a class="btn" href="mailto:buonissimo.traiteur@gmail.com?subject=Demande%20traiteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-fr>Écrire un e-mail</span><span data-en>Send an email</span></a>
+      </div>
+      <p class="note"><span data-fr>Paiement sur place. Délais et tarifs traiteur&nbsp;: à confirmer.</span><span data-en>Pay in store. Catering lead times and rates: to be confirmed.</span></p>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n06" data-name-fr="Conseils du comptoir" data-name-en="Counter tips" aria-labelledby="h06">
+      <div class="t-head"><div class="t-no">Ticket<strong>06</strong></div><div class="t-it">Consigli</div></div>
+      <h2 id="h06"><span data-fr>Comment le réchauffer&nbsp;?</span><span data-en>How to reheat it?</span></h2>
+      <div class="chips" role="group" aria-label="Choisir un plat / Choose a dish">
+        <button type="button" data-tip="t1" aria-pressed="true"><span data-fr>Arancino de la vitrine chaude</span><span data-en>Arancino from the warm counter</span></button>
+        <button type="button" data-tip="t2" aria-pressed="false"><span data-fr>Arancino gardé au frais</span><span data-en>Arancino kept in the fridge</span></button>
+        <button type="button" data-tip="t3" aria-pressed="false"><span data-fr>Lasagne</span><span data-en>Lasagne</span></button>
+      </div>
+      <div class="tip" id="t1"><p><b><span data-fr>Au four bien chaud.</span><span data-en>In a hot oven.</span></b> <span data-fr>Pour retrouver le croustillant.</span><span data-en>To bring back the crunch.</span></p></div>
+      <div class="tip" id="t2"><p><b><span data-fr>Au micro-ondes, c'est possible.</span><span data-en>The microwave is fine.</span></b> <span data-fr>S'il a été conservé au froid.</span><span data-en>If it was kept cold.</span></p></div>
+      <div class="tip" id="t3"><p><b><span data-fr>Environ 20 minutes à 200–220&nbsp;°C.</span><span data-en>About 20 minutes at 200–220 °C.</span></b> <span data-fr>Au four, couverte ou non selon vos habitudes.</span><span data-en>In the oven.</span></p></div>
+      <p class="note"><span data-fr>Conseils donnés au comptoir, rapportés par un blog culinaire lausannois — à confirmer avec l'équipe.</span><span data-en>Tips given at the counter, as reported by a Lausanne food blog — to be confirmed with the team.</span></p>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n07" data-name-fr="D'après les avis" data-name-en="What reviews say" aria-labelledby="h07">
+      <div class="t-head"><div class="t-no">Ticket<strong>07</strong></div><div class="t-it"><span data-fr>Les clients</span><span data-en>Customers</span></div></div>
+      <h2 id="h07"><span data-fr>Ce qui revient souvent</span><span data-en>What comes up often</span></h2>
+      <ul class="themes">
+        <li><span class="n">1</span><p><span data-fr>Un accueil chaleureux, et on prend le temps d'expliquer les plats.</span><span data-en>A warm welcome, with time taken to explain the dishes.</span></p></li>
+        <li><span class="n">2</span><p><span data-fr>Des parts généreuses et une pâte napolitaine bien moelleuse.</span><span data-en>Generous slices and a soft Neapolitan dough.</span></p></li>
+        <li><span class="n">3</span><p><span data-fr>Des produits frais, avec l'impression d'être en Italie.</span><span data-en>Fresh products that make you feel you're in Italy.</span></p></li>
+        <li><span class="n">4</span><p><span data-fr>Des prix jugés raisonnables, une salle calme et agréable.</span><span data-en>Prices seen as fair, and a calm, pleasant room.</span></p></li>
+      </ul>
+      <p class="note"><span data-fr>Thèmes résumés d'après les avis Google et Uber Eats — aucune citation.</span><span data-en>Themes summarised from Google and Uber Eats reviews — no quotes.</span></p>
+    </section></div>
+
+    <div class="tw"><section class="ticket" id="n08" data-name-fr="Orari & accesso" data-name-en="Hours & access" aria-labelledby="h08">
+      <div class="t-head"><div class="t-no">Ticket<strong>08</strong></div><div class="t-it">Orari &amp; accesso</div></div>
+      <h2 id="h08"><span data-fr>Passer au comptoir</span><span data-en>Come to the counter</span></h2>
+      <div class="info">
+        <p style="margin:0"><b>Buonissimo</b><br>Rue de l'Ale 35, 1003 Lausanne</p>
+        <p style="margin:0"><a href="tel:+41213129970">021 312 99 70</a> · <a href="mailto:buonissimo.traiteur@gmail.com">buonissimo.traiteur@gmail.com</a></p>
+        <p class="muted" style="margin:0">Instagram&nbsp;: @buonissimo_artisan_traiteur</p>
+      </div>
+      <table class="hours" aria-label="Horaires / Opening hours">
+        <tbody>
+          <tr data-d="1"><td><span data-fr>Lundi</span><span data-en>Monday</span></td><td>10:00–21:00*</td></tr>
+          <tr data-d="2"><td><span data-fr>Mardi</span><span data-en>Tuesday</span></td><td>10:00–21:00*</td></tr>
+          <tr data-d="3"><td><span data-fr>Mercredi</span><span data-en>Wednesday</span></td><td>10:00–21:00*</td></tr>
+          <tr data-d="4"><td><span data-fr>Jeudi</span><span data-en>Thursday</span></td><td>10:00–21:00*</td></tr>
+          <tr data-d="5"><td><span data-fr>Vendredi</span><span data-en>Friday</span></td><td>10:00–21:00*</td></tr>
+          <tr data-d="6"><td><span data-fr>Samedi</span><span data-en>Saturday</span></td><td>10:00–21:00*</td></tr>
+          <tr data-d="0"><td><span data-fr>Dimanche</span><span data-en>Sunday</span></td><td><span data-fr>Fermé</span><span data-en>Closed</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><span data-fr>* Fermeture à 21&nbsp;h ou 21&nbsp;h&nbsp;15 selon les sources — à confirmer. Fermetures de vacances annoncées sur Instagram.</span><span data-en>* Closing at 9 pm or 9:15 pm depending on the source — to be confirmed. Holiday closures are announced on Instagram.</span></p>
+      <div class="btns">
+        <a class="btn red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue%20de%20l%27Ale%2035%2C%201003%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+        <a class="btn" href="tel:+41213129970"><span data-fr>Appeler</span><span data-en>Call</span></a>
+      </div>
+      <div class="mapbox">
+        <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Rue%20de%20l%27Ale%2035%2C%201003%20Lausanne&output=embed" data-title="Carte"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+      </div>
+    </section></div>
+
+    <div class="tw"><footer class="ticket receipt" id="fin" data-name-fr="Grazie" data-name-en="Grazie">
+      <p>— — — — — — — — — — — — —</p>
+      <p class="grazie">GRAZIE&nbsp;!</p>
+      <p><span data-fr>Buonissimo · artisan traiteur italien · Rue de l'Ale 35 · Lausanne</span><span data-en>Buonissimo · Italian artisan deli · Rue de l'Ale 35 · Lausanne</span></p>
+      <p><span data-fr>Maquette proposée par Felix Hancock — site non officiel.<br>Photos d'illustration (Unsplash). Aucune donnée collectée, aucun cookie.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site.<br>Illustration photos (Unsplash). No data collected, no cookies.</span></p>
+      <div class="barcode" aria-hidden="true"></div>
+    </footer></div>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  var doc=document.documentElement; doc.classList.add('js');
+  var body=document.body;
+  // language
+  var langBtns=document.querySelectorAll('.lang button');
+  function setLang(l){
+    body.classList.toggle('en',l==='en'); doc.lang=l;
+    langBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('buon-lang',l)}catch(e){}
+    updateLed(cur,false); updateStatus();
+  }
+  langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+
+  // tickets
+  var tickets=[].slice.call(document.querySelectorAll('.ticket[id^="n"]'));
+  var cur=0;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // seven-segment digits
+  var SEG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+  var P={a:'6,2 30,2 26,7 10,7',b:'31,4 31,29 27,26 27,8',c:'31,33 31,58 27,54 27,36',d:'6,60 30,60 26,55 10,55',e:'3,33 7,36 7,54 3,58',f:'3,4 7,8 7,26 3,29',g:'6,31 10,28 26,28 30,31 26,34 10,34'};
+  function digitSvg(n){
+    var s='<svg viewBox="0 0 34 62" aria-hidden="true">';
+    'abcdefg'.split('').forEach(function(k){s+='<polygon class="s'+(SEG[n].indexOf(k)>-1?' on':'')+'" points="'+P[k]+'"/>'});
+    return s+'</svg>';
+  }
+  var digits=document.getElementById('digits'), ledName=document.getElementById('ledName'), led=document.getElementById('led');
+  function updateLed(i,ding){
+    var n=String(i+1).padStart(2,'0');
+    digits.innerHTML=digitSvg(+n[0])+digitSvg(+n[1])+'<span class="sr">'+n+'</span>';
+    var t=tickets[i]; ledName.textContent=body.classList.contains('en')?t.dataset.nameEn:t.dataset.nameFr;
+    if(ding&&!reduce){led.classList.remove('ding');void led.offsetWidth;led.classList.add('ding')}
+  }
+  function go(i){
+    i=(i+tickets.length)%tickets.length;
+    tickets[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    var w=tickets[i].parentNode; w.classList.remove('pulled'); void w.offsetWidth; if(!reduce) w.classList.add('pulled');
+    cur=i; updateLed(i,true);
+  }
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+
+  // signature: pull a number from the dispenser
+  var stub=document.getElementById('stub');
+  document.getElementById('pull').addEventListener('click',function(){
+    var nxt=(cur+1)%tickets.length;
+    stub.textContent=String(nxt+1).padStart(2,'0');
+    stub.classList.remove('go'); void stub.offsetWidth; if(!reduce) stub.classList.add('go');
+    setTimeout(function(){go(nxt)},reduce?0:380);
+  });
+
+  // follow the ticket in view
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){var i=tickets.indexOf(e.target); if(i>-1&&i!==cur){cur=i;updateLed(i,true)}}
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    tickets.forEach(function(t){io.observe(t)});
+    // reveal
+    if(!reduce){
+      var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('hide');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+      [].slice.call(document.querySelectorAll('.tw')).slice(1).forEach(function(w){
+        var r=w.getBoundingClientRect(); if(r.top>window.innerHeight){w.classList.add('hide');ro.observe(w)}
+      });
+    }
+  }
+
+  // reheating tips
+  var chips=document.querySelectorAll('.chips button');
+  function showTip(id){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.tip===id?'true':'false')});
+    ['t1','t2','t3'].forEach(function(t){document.getElementById(t).hidden=(t!==id)});
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){showTip(c.dataset.tip)})});
+  showTip('t1');
+
+  // open / closed (Europe/Zurich), Mon–Sat 10:00–21:00
+  var DAYS={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  function zurichNow(){
+    try{
+      var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+      var o={}; f.formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+      return {d:DAYS[o.weekday],m:(+o.hour%24)*60+(+o.minute)};
+    }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+  }
+  function updateStatus(){
+    var z=zurichNow(), en=body.classList.contains('en'), el=document.getElementById('status'), tx=document.getElementById('statusTxt');
+    var open=z.d!==0&&z.m>=600&&z.m<1260;
+    el.className='status '+(open?'open':'closed');
+    tx.textContent=open?(en?'Open now · until about 9 pm':'Ouvert maintenant · jusque vers 21 h')
+      :(z.d===6&&z.m>=1260||z.d===0?(en?'Closed · opens Monday 10 am':'Fermé · ouvre lundi à 10 h')
+      :(en?'Closed · opens at 10 am':'Fermé · ouvre à 10 h'));
+    document.querySelectorAll('.hours tr').forEach(function(r){r.classList.toggle('today',+r.dataset.d===z.d)});
+  }
+
+  var saved=null; try{saved=localStorage.getItem('buon-lang')}catch(e){}
+  setLang(saved==='en'?'en':'fr');
+})();
+</script>
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+</body>
+</html>

@@ -256,6 +256,22 @@
         "magicui number-ticker (spring clock in the time rail)"
       ],
       "order_button": "WhatsApp question 'Ouvert aujourd'hui ?' (contact only, no ordering)"
+    },
+    {
+      "slug": "buonissimo-lausanne",
+      "date": "2026-12-04",
+      "archetype": "object (deli take-a-number ticket strip)",
+      "nav": "wall-mounted LED 'Nous servons le n°' sign with 7-segment digits + ‹ › (fixed top-left desktop) / fixed bottom LED bar with ‹ n° › and call button (tablet & phone); digits follow the ticket in view",
+      "hero": "red SVG take-a-number dispenser on a white subway-tile wall with a tricolour tile frieze; ticket N° 01 below with stacked Bowlby One 'BUONIS/SIMO !!!' and a 'Tirez un numéro' pull tab",
+      "palette_family": "Napoli red/ticket paper/basil/subway-tile white/LED red on black",
+      "display_font": "Bowlby One",
+      "body_font": "Libre Franklin + Space Mono",
+      "signature": "pull a number from the dispenser: a paper ticket stub drops out of the slot, the LED counter dings to the next number and the page glides to that perforated ticket (8 tickets = 8 chapters); reheating-tips chips on ticket 06",
+      "effects": [
+        "magicui dot-pattern (LED matrix behind the counter digits)",
+        "magicui glare-hover (glossy sheen sweeping across the paper tickets)"
+      ],
+      "order_button": "no WhatsApp (landline only) — 'Appeler pour commander' tel: buttons + traiteur mailto"
     }
   ]
 }
