@@ -288,6 +288,23 @@
         "magicui number-ticker (odometer rolling up to 1986)"
       ],
       "order_button": "no WhatsApp (landline only) — 'Appeler pour un rendez-vous' tel: buttons"
+    },
+    {
+      "slug": "la-perle-de-bethusy",
+      "date": "2026-12-08",
+      "archetype": "split-screen (oven panel with copper tepsi / flour-dusted chapters)",
+      "nav": "7 copper tokens set around the tepsi rim with a knife hand swinging to the active chapter (fixed left panel, desktop) / round floating tepsi dial bottom-right opening a radial sheet + call pill (tablet & phone)",
+      "hero": "sheet of raw dough (canvas blob) lying over the giant Yeseva One name on cream paper; rub/drag to stretch it thin until 'La Perle de Béthusy' reads through; oven-dark panel with copper tray of dough on the left",
+      "palette_family": "oven charcoal/tepsi copper/phyllo cream/crust gold/ajvar red/spinach",
+      "display_font": "Yeseva One",
+      "body_font": "Rethink Sans",
+      "signature": "stretch the dough to read the name through it; the round tepsi recomposes per chapter (dough → spiral burek → baklava diamonds → loaves & croissants → shared burek with wedges cut out → your own plateau → 24-h clock of today's opening band); 'Votre plateau' qty picker places items on the tray and builds a French order list to read on the phone",
+      "effects": [
+        "magicui spinning-text (product names circling the tray rim)",
+        "magicui blur-fade (chapter reveals)"
+      ],
+      "order_button": "no WhatsApp (021 landline) — 'Appeler pour commander' tel: buttons + plateau list builder with copy button; pay in store",
+      "photos": "none — original SVG/canvas illustrations"
     }
   ]
 }
