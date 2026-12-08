@@ -305,6 +305,22 @@
       ],
       "order_button": "no WhatsApp (021 landline) — 'Appeler pour commander' tel: buttons + plateau list builder with copy button; pay in store",
       "photos": "none — original SVG/canvas illustrations"
+    },
+    {
+      "slug": "cave-de-cour",
+      "date": "2026-12-08",
+      "archetype": "neighbourhood-map (regional 'carte des vins' of the Léman shore)",
+      "nav": "Swiss yellow wine-route signpost cluster on a steel pole with 7 arrow plates (fixed top-right over the map) collapsing to one signpost 'Itinéraire' button + bottom sheet of plates after the hero and on tablet/phone, plus floating call pill",
+      "hero": "full-bleed engraved-style SVG map Morges → Lausanne → Lavaux → Vevey on cadastral paper with contour lines, hatched Lavaux terraces, horizontal-hatched lake, compass rose, 4 teardrop pins opening label popovers; cream wine-label cartouche bottom-left with IM Fell English SC name; sideways-scrollable map on phones",
+      "palette_family": "cadastral paper/lie-de-vin/Léman slate/vine green/chasselas gold/signpost yellow",
+      "display_font": "IM Fell English SC",
+      "body_font": "Familjen Grotesk + IM Fell English italic",
+      "signature": "swirl the glass: draw circles in an SVG wine glass and the wine tilts, climbs the bowl and leaves tears running down; colour chips (blanc/rosé/rouge/sur conseil) recolour the wine and build a French order note to read out on the phone; hours drawn as a weekly 8h–20h ruler with hatched 'à confirmer' slots",
+      "effects": [
+        "magicui striped-pattern (Lavaux vineyard terraces)",
+        "magicui number-ticker ('plus de 35 ans')"
+      ],
+      "order_button": "no (landline → 'Appeler pour commander' + order note builder)"
     }
   ]
 }
