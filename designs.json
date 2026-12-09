@@ -337,6 +337,22 @@
         "magicui noise-texture (crema grain + page grain)"
       ],
       "order_button": "yes (cookie-box / table picker → wa.me WhatsApp message)"
+    },
+    {
+      "slug": "latelier-cafe-galerie-lausanne",
+      "date": "2026-12-09",
+      "archetype": "shop-window (one long gallery wall / cimaise you walk along sideways; vertical stack on phones; each chapter a framed cut-paper painting + museum wall label)",
+      "nav": "museum audioguide device: LCD 'N° 03 · Tartines' + keypad 1–8 + call/straighten keys (fixed bottom-left desktop) / bottom audioguide bar with ‹ LCD › and call, LCD opens a keypad sheet (tablet & phone)",
+      "hero": "giant hyphen-spaced Caprasimo 'L'A-T-E-L-I-E-R' painted on the gallery wall with red dashes, a crooked pine frame hanging from it on two wires holding a cut-paper still life (window, plant, cappuccino, tartine, mustard cushion) + museum cartel with call button",
+      "palette_family": "gallery wall cream/pine frame/cushion tomato/teal/mustard",
+      "display_font": "Caprasimo",
+      "body_font": "Hanken Grotesk",
+      "signature": "accrochage: every picture hangs crooked; drag it (or tap / arrow keys) level with a spirit-level bubble, it clicks plumb and gets a red 'sold' dot; the audioguide counts 'D'aplomb n/7' and when all hang straight gallery spotlights switch on for the vernissage",
+      "effects": [
+        "magicui highlighter (marker strokes on cartel keywords)",
+        "magicui scroll-progress (brass picture rail fills as you walk the wall)"
+      ],
+      "order_button": "no (landline only — call buttons, 'Appeler pour réserver' for Sunday brunch)"
     }
   ]
 }

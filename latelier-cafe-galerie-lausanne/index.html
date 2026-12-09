@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>L'Atelier — café · galerie · bar, Lausanne (maquette)</title>
+<meta name="description" content="Maquette non officielle pour L'Atelier, café-galerie-bar à l'avenue de France 39, Lausanne.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --wall:#F2EDE3; --wall2:#E9E2D4; --ink:#1E1B18; --muted:#5E554B;
+  --pine:#C9975A; --pine-d:#9B6E39; --tomato:#DE5639; --teal:#2E6B70; --mustard:#E7B43A;
+  --brass:#B88A3E; --paper:#FBF8F2;
+  --display:'Caprasimo', Georgia, serif;
+  --body:'Hanken Grotesk', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wall);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+[data-en]{display:none}
+body.en [data-fr]{display:none}
+body.en [data-en]{display:revert}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* ---------- wall texture ---------- */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(1200px 500px at 20% 0%,rgba(255,255,255,.55),transparent 60%),
+   repeating-linear-gradient(90deg,rgba(0,0,0,.012) 0 2px,transparent 2px 7px);}
+
+/* ---------- banner + lang ---------- */
+.tape{position:fixed;top:14px;left:16px;z-index:40;background:rgba(231,180,58,.92);color:var(--ink);
+  font-size:13px;font-weight:600;padding:6px 14px 6px 12px;transform:rotate(-1.2deg);box-shadow:0 2px 0 rgba(0,0,0,.08);
+  clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,1% 96%,0 50%);max-width:calc(100vw - 130px)}
+.lang{position:fixed;top:12px;right:16px;z-index:40;display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.lang button{border:0;background:none;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- picture rail = scroll progress ---------- */
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (scroll-progress) */
+.rail{position:fixed;left:0;right:0;top:62px;height:6px;z-index:30;background:linear-gradient(#d8cfbf,#cfc4b1);box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.rail i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8c6424,var(--brass),#e2c27a)}
+
+/* ---------- the wall (sideways on desktop) ---------- */
+.wall{position:relative;z-index:1}
+.room{position:relative;padding:104px 20px 64px}
+.piece{display:grid;gap:28px;align-items:center}
+.label-no{font:700 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* frames */
+.hang{position:relative;justify-self:center;--tilt:0deg;transform:rotate(var(--tilt));transform-origin:50% 0;
+  transition:transform .5s cubic-bezier(.3,1.6,.5,1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hang.dragging{transition:none;cursor:grabbing}
+.hang::before,.hang::after{content:"";position:absolute;top:-70px;width:1.5px;height:74px;background:#7b6a55;opacity:.7}
+.hang::before{left:30%;transform:rotate(14deg);transform-origin:100% 100%}
+.hang::after{right:30%;transform:rotate(-14deg);transform-origin:0 100%}
+.frame{position:relative;background:var(--paper);padding:clamp(12px,2vw,22px);border:clamp(10px,1.4vw,16px) solid var(--pine);
+  border-image:linear-gradient(135deg,#d7a96b,var(--pine) 40%,var(--pine-d)) 1;
+  box-shadow:0 18px 30px -12px rgba(40,25,10,.35),0 2px 0 rgba(0,0,0,.08)}
+.frame.black{border-image:linear-gradient(135deg,#3a332c,#16130f) 1}
+.frame.white{border-image:linear-gradient(135deg,#ffffff,#e6e0d4) 1}
+.frame svg{display:block;width:100%;height:auto}
+.level{position:absolute;left:50%;top:-34px;width:120px;height:22px;margin-left:-60px;border-radius:11px;background:#2b2622;
+  box-shadow:inset 0 0 0 2px #4a4038;opacity:0;transition:opacity .25s;pointer-events:none;transform:rotate(calc(var(--tilt) * -1))}
+.level::before{content:"";position:absolute;inset:5px 8px;border-radius:7px;background:linear-gradient(#d8f0a0,#a9d45c)}
+.level::after{content:"";position:absolute;left:50%;top:4px;width:2px;height:14px;margin-left:-14px;background:#2b2622;box-shadow:26px 0 0 #2b2622}
+.level b{position:absolute;top:7px;left:50%;width:18px;height:8px;margin-left:-9px;border-radius:5px;background:#f6ffe6;box-shadow:0 0 0 1px rgba(0,0,0,.15);
+  transform:translateX(calc(var(--bub,0) * 1px));transition:transform .15s}
+.hang:hover .level,.hang.dragging .level,.hang:focus-visible .level{opacity:1}
+.hang.plumb .level b{background:#fff}
+.dot{position:absolute;right:-8px;bottom:-8px;width:16px;height:16px;border-radius:50%;background:var(--tomato);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.hang.plumb .dot{transform:scale(1)}
+.hint{font-size:13.5px;color:var(--muted);margin:.6em 0 0}
+
+/* cartel = museum wall label */
+.cartel{background:var(--paper);padding:22px 22px 20px;border:1px solid #ddd3c2;box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 24px -18px rgba(0,0,0,.4);max-width:420px;width:100%;justify-self:center}
+.cartel h2,.cartel h1{font-family:var(--display);font-weight:400;line-height:1.02;margin:.25em 0 .35em;font-size:clamp(28px,3.1vw,40px)}
+.cartel .meta{font-size:13px;color:var(--muted);font-style:italic;margin:0 0 .8em}
+.cartel p{margin:.5em 0}
+.cartel ul{list-style:none;padding:0;margin:.6em 0}
+.cartel li{padding:7px 0;border-top:1px dashed #d8cdb9}
+.cartel li b{display:block;font-weight:700}
+.cartel li span small,.cartel li small{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:.8em}
+
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (highlighter) */
+.hl{--c:rgba(231,180,58,.55);background:linear-gradient(100deg,transparent 1%,var(--c) 3%,var(--c) 96%,transparent 99%) no-repeat 0 88%/0% 58%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;border-radius:3px 9px 4px 8px;transition:background-size .7s cubic-bezier(.6,0,.3,1)}
+.hl.t{--c:rgba(222,86,57,.32)}
+.hl.g{--c:rgba(46,107,112,.28)}
+.hl.on,.no-js .hl{background-size:100% 58%}
+
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:2px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;background:transparent;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--teal);border-color:var(--teal)}
+.btn:not(.primary):hover{background:var(--wall2)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* hero */
+.title{font-family:var(--display);font-weight:400;line-height:.88;margin:0;color:var(--ink);letter-spacing:-.01em;font-size:clamp(54px,15vw,92px)}
+.title .d{color:var(--tomato)}
+.title .row{display:block;white-space:nowrap}
+.sub{font:700 12.5px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+
+/* hours */
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:5px 0;border-top:1px dashed #d8cdb9}
+.hours td+td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:800}
+.map-box{height:300px;border:12px solid var(--wall2);background:var(--paper)}
+.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}
+
+/* spotlights on vernissage */
+.spot{position:absolute;left:50%;top:-110px;width:min(520px,90%);height:calc(100% + 140px);transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1.2s;
+  background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(255,236,190,.55),transparent 70%);mix-blend-mode:multiply;z-index:-1}
+body.vernissage .spot{opacity:1}
+
+/* ---------- audioguide ---------- */
+.guide{position:fixed;z-index:35;background:#23201c;color:#efe7d8;box-shadow:0 14px 30px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.lcd{background:#a9b78a;color:#1d2615;font:700 13px/1.25 'Space Mono',monospace;padding:8px 10px;border-radius:4px;box-shadow:inset 0 2px 4px rgba(0,0,0,.35);min-width:0}
+.lcd .n{font-size:20px;display:block;line-height:1.1}
+.lcd .ttl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd .plumb{display:block;font-size:11px;opacity:.8;font-weight:400}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.keys button{border:0;border-radius:50%;width:40px;height:40px;background:radial-gradient(circle at 35% 30%,#4a443d,#2d2925);color:#efe7d8;font:700 15px 'Space Mono',monospace;cursor:pointer;box-shadow:0 2px 0 #0d0b09}
+.keys button[aria-current="true"]{background:radial-gradient(circle at 35% 30%,#f08a6c,var(--tomato));color:#fff}
+.keys button:active{transform:translateY(1px);box-shadow:none}
+.guide .speaker{height:8px;margin:8px auto 0;width:50%;background:repeating-linear-gradient(90deg,#0f0d0b 0 3px,transparent 3px 6px);border-radius:3px}
+.guide .row2{display:flex;gap:6px;margin-top:8px}
+.guide .row2 a,.guide .row2 button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:18px;border:1px solid #5a5249;background:none;color:#efe7d8;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
+.guide .row2 svg{width:14px;height:14px}
+.mob{display:none}
+.sheet{display:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,240%);opacity:0;z-index:50;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:2px;font-weight:600;font-size:15px;transition:transform .5s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+footer.fine{font-size:13px;color:var(--muted);margin-top:20px}
+
+/* ---------- desktop: walk along the wall ---------- */
+@media (min-width:900px) and (min-height:600px){
+  html,body{height:100%;overflow:hidden}
+  .wall{display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--pine) transparent;overscroll-behavior-x:contain}
+  .room{flex:0 0 auto;height:100%;padding:110px 4vw 40px max(4vw,250px);scroll-snap-align:start;display:flex;align-items:center}
+  .room+.room{border-left:1px solid rgba(0,0,0,.04)}
+  .piece{grid-template-columns:auto minmax(0,380px);gap:clamp(28px,4vw,60px);align-items:center}
+  .frame{width:auto}
+  .hang .frame svg{height:min(52vh,470px);width:auto}
+  .room.hero{padding-left:max(6vw,256px)}
+  .room.hero .piece{grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:end}
+  .room.hero .title-wrap{grid-column:1/3}
+  .title{font-size:clamp(70px,11vh,120px)}
+  .title .row{display:inline}
+  .room.hero .hang .frame svg{height:min(40vh,360px)}
+  .cartel{max-height:calc(100svh - 160px);overflow:auto}
+  .room.visit .piece{grid-template-columns:minmax(0,420px) minmax(0,420px);align-items:start}
+  .map-box{height:min(52vh,440px)}
+  .guide.desk{left:20px;bottom:20px;width:206px;padding:12px;border-radius:22px}
+  .guide.desk .lcd{margin-bottom:10px}
+  .walk-hint{position:fixed;right:22px;bottom:22px;z-index:20;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .walk-hint svg{width:34px;height:14px}
+  .room:last-child{padding-right:12vw}
+}
+/* ---------- phones / small: vertical ---------- */
+@media not all and (min-width:900px) and (min-height:600px){
+  .guide.desk,.walk-hint{display:none}
+  .room{padding:96px 20px 40px}
+  .room.hero{padding-top:110px}
+  .room+.room{padding-top:70px}
+  .hang{width:min(100%,440px);margin-top:46px}
+  .hang::before,.hang::after{top:-44px;height:48px}
+  .level{top:-30px}
+  .room.hero .piece{gap:12px}
+  .rail{top:58px}
+  .mob{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;left:10px;right:10px;bottom:10px;padding:8px;border-radius:18px}
+  .mob .arrow,.mob .call{border:0;width:42px;height:42px;border-radius:50%;background:#3a352f;color:#efe7d8;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+  .mob .call{background:var(--tomato)}
+  .mob .arrow svg,.mob .call svg{width:18px;height:18px}
+  .mob .lcd{cursor:pointer;text-align:left;border:0;width:100%}
+  .sheet{position:fixed;left:10px;right:10px;bottom:78px;z-index:36;padding:14px;border-radius:18px;display:none}
+  .sheet.open{display:block}
+  .sheet .keys{grid-template-columns:repeat(4,1fr);justify-items:center}
+  .sheet .keys button{width:52px;height:52px}
+  .sheet p{margin:0 0 10px;font-size:13px;color:#cfc5b4}
+  body{padding-bottom:80px}
+  .wall{overflow-x:clip}
+  .toast{bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .hang{--tilt:0deg!important;transform:none!important;cursor:default}
+  .level,.hint-tilt{display:none!important}
+  .hl{background-size:100% 58%}
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');document.body.classList.add('js');</script>
+
+<div class="tape" role="note"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></div>
+<div class="lang" role="group" aria-label="Langue / Language">
+  <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+  <button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<div class="rail" aria-hidden="true"><i></i></div>
+
+<main class="wall" id="wall">
+
+<!-- 1 · ENTRÉE -->
+<section class="room hero" id="r1" data-tfr="Entrée" data-ten="Entrance">
+  <div class="piece">
+    <div class="title-wrap">
+      <p class="sub"><span data-fr>Café · galerie · bar — avenue de France, Lausanne</span><span data-en>Café · gallery · bar — avenue de France, Lausanne</span></p>
+      <h1 class="title" aria-label="L'Atelier"><span class="row">L'A<span class="d">-</span>T<span class="d">-</span>E<span class="d">-</span></span><span class="row">L<span class="d">-</span>I<span class="d">-</span>E<span class="d">-</span>R</span></h1>
+    </div>
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="-5.5" aria-label="Tableau 1 : nature morte au cappuccino — glissez pour le redresser">
+      <div class="spot"></div>
+      <span class="level"><b></b></span>
+      <div class="frame">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Illustration : nature morte en papier découpé — cappuccino, tartine, coussin et plante">
+          <rect width="400" height="320" fill="#F6E7C9"/>
+          <rect x="0" y="0" width="190" height="210" fill="#2E6B70"/>
+          <rect x="24" y="22" width="142" height="166" fill="#cfe3df"/>
+          <path d="M95 22v166M24 105h142" stroke="#2E6B70" stroke-width="8"/>
+          <path d="M280 40c-30 40-10 80 4 110M300 30c10 50 30 70 10 120M262 70c-40 10-50 40-36 66" stroke="#2f5a2f" stroke-width="5" fill="none"/>
+          <ellipse cx="270" cy="70" rx="26" ry="11" fill="#3f7a3a" transform="rotate(-30 270 70)"/>
+          <ellipse cx="312" cy="62" rx="24" ry="10" fill="#4f8b44" transform="rotate(40 312 62)"/>
+          <ellipse cx="240" cy="110" rx="24" ry="10" fill="#3f7a3a" transform="rotate(20 240 110)"/>
+          <ellipse cx="318" cy="112" rx="22" ry="9" fill="#2f5a2f" transform="rotate(-35 318 112)"/>
+          <path d="M262 150h56l-8 56h-40z" fill="#DE5639"/>
+          <rect x="0" y="206" width="400" height="114" fill="#C9975A"/>
+          <path d="M0 206h400" stroke="#9B6E39" stroke-width="6"/>
+          <path d="M18 230c40-22 110-24 150-6 8 24 2 52-6 66-50 10-110 8-144-4-8-20-8-40 0-56z" fill="#E7B43A"/>
+          <path d="M40 240c30 10 80 12 110 0M38 270c30 8 80 10 112 0" stroke="#c9952a" stroke-width="3" fill="none"/>
+          <ellipse cx="250" cy="262" rx="70" ry="16" fill="#efe6d4"/>
+          <path d="M206 214h88l-10 46h-68z" fill="#2E6B70"/>
+          <path d="M294 224c22 0 22 26 -4 26" stroke="#2E6B70" stroke-width="8" fill="none"/>
+          <ellipse cx="250" cy="214" rx="44" ry="10" fill="#f7efe0"/>
+          <ellipse cx="250" cy="214" rx="28" ry="6" fill="#b98a5e"/>
+          <path d="M238 196c-6-10 6-16 0-28M258 194c-6-10 6-16 0-28" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+          <path d="M318 270l68-16 6 26-70 18z" fill="#e4bf86"/>
+          <path d="M322 268l62-14 3 12-62 15z" fill="#DE5639"/>
+          <circle cx="340" cy="266" r="6" fill="#fff6ea"/><circle cx="362" cy="261" r="6" fill="#fff6ea"/>
+        </svg>
+      </div>
+      <span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 1 · <span data-fr>Entrée</span><span data-en>Entrance</span></p>
+      <p class="meta"><span data-fr>Café, tartines, bière et cimaises — avenue de France 39, Lausanne</span><span data-en>Coffee, tartines, beer and gallery walls — avenue de France 39, Lausanne</span></p>
+      <p><span data-fr>Un café-galerie-bar un peu caché sur une avenue arborée&nbsp;: deux salles, de grandes fenêtres, des <span class="hl">œuvres d'artistes locaux</span> aux murs et une terrasse.</span><span data-en>A slightly hidden café-gallery-bar on a tree-lined avenue: two rooms, big windows, <span class="hl">work by local artists</span> on the walls and a terrace.</span></p>
+      <div class="btns">
+        <a class="btn primary" href="tel:+41216241637"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>021 624 16 37</a>
+        <a class="btn" href="#r8" data-go="8"><span data-fr>Horaires &amp; adresse</span><span data-en>Hours &amp; address</span></a>
+      </div>
+      <p class="hint hint-tilt"><span data-fr>Les tableaux sont accrochés de travers&nbsp;: faites-les glisser (ou touchez-les) pour les remettre d'aplomb.</span><span data-en>The pictures are hanging crooked: drag (or tap) them to set them straight.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · LA SALLE -->
+<section class="room" id="r2" data-tfr="La salle" data-ten="The room">
+  <div class="piece">
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="4.5" aria-label="Tableau 2 : la salle — glissez pour le redresser">
+      <div class="spot"></div><span class="level"><b></b></span>
+      <div class="frame white">
+        <svg viewBox="0 0 320 400" role="img" aria-label="Illustration : grande fenêtre, banc en pin et coussins colorés">
+          <rect width="320" height="400" fill="#efe6d6"/>
+          <rect x="40" y="30" width="240" height="220" fill="#9cc7c2"/>
+          <circle cx="210" cy="90" r="40" fill="#5b8f5a"/><circle cx="110" cy="120" r="52" fill="#4a7d4a"/><circle cx="250" cy="160" r="36" fill="#3d6c3d"/>
+          <rect x="140" y="140" width="10" height="110" fill="#6d4f2e"/>
+          <path d="M40 30h240v220H40z M160 30v220 M40 140h240" stroke="#f8f3ea" stroke-width="10" fill="none"/>
+          <rect x="0" y="250" width="320" height="150" fill="#d8c8ad"/>
+          <rect x="20" y="268" width="280" height="22" fill="#C9975A"/>
+          <rect x="34" y="290" width="12" height="70" fill="#9B6E39"/><rect x="274" y="290" width="12" height="70" fill="#9B6E39"/>
+          <rect x="40" y="236" width="70" height="34" rx="10" fill="#DE5639"/>
+          <rect x="120" y="232" width="74" height="38" rx="10" fill="#E7B43A"/>
+          <rect x="204" y="236" width="68" height="34" rx="10" fill="#2E6B70"/>
+          <path d="M210 340h60M240 340v50M214 390h52" stroke="#1E1B18" stroke-width="6"/>
+          <path d="M60 330h50v14H60zM64 344v46M106 344v46M64 300v30" stroke="#DE5639" stroke-width="6" fill="none"/>
+        </svg>
+      </div><span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 2 · <span data-fr>La salle</span><span data-en>The room</span></p>
+      <h2><span data-fr>Bancs en pin, coussins de toutes les couleurs</span><span data-en>Pine benches, cushions in every colour</span></h2>
+      <p class="meta"><span data-fr>Technique mixte&nbsp;: mobilier chiné, lumière du jour</span><span data-en>Mixed media: reclaimed furniture, daylight</span></p>
+      <p><span data-fr>Des tables et des chaises dépareillées, du mobilier récupéré, de grandes fenêtres et une terrasse. On y vient pour <span class="hl g">travailler tranquillement</span> la journée, ou pour <span class="hl t">un verre entre amis</span> le soir.</span><span data-en>Mismatched tables and chairs, reclaimed furniture, big windows and a terrace. People come to <span class="hl g">work quietly</span> by day, or for <span class="hl t">a drink with friends</span> in the evening.</span></p>
+      <p class="note"><span data-fr>D'abord une galerie, devenue café (d'après les guides locaux).</span><span data-en>First a gallery, then a café (according to local guides).</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · TARTINES -->
+<section class="room" id="r3" data-tfr="Tartines" data-ten="Tartines">
+  <div class="piece">
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="-3.5" aria-label="Tableau 3 : tartines — glissez pour le redresser">
+      <div class="spot"></div><span class="level"><b></b></span>
+      <div class="frame black">
+        <svg viewBox="0 0 360 360" role="img" aria-label="Illustration vue de dessus : planche avec trois tartines">
+          <rect width="360" height="360" fill="#DE5639"/>
+          <rect x="30" y="46" width="300" height="270" rx="16" fill="#C9975A"/>
+          <path d="M60 80h240M60 150h240M60 220h240M60 290h240" stroke="#b98447" stroke-width="2"/>
+          <g transform="rotate(-6 120 120)"><rect x="56" y="72" width="140" height="80" rx="22" fill="#e9c48c"/><rect x="64" y="80" width="124" height="64" rx="18" fill="#f7f1e4"/>
+            <circle cx="92" cy="104" r="14" fill="#DE5639"/><circle cx="130" cy="118" r="14" fill="#DE5639"/><circle cx="164" cy="100" r="14" fill="#DE5639"/><path d="M84 130l12-6M150 130l10-8" stroke="#3f7a3a" stroke-width="5"/></g>
+          <g transform="rotate(5 240 200)"><rect x="170" y="160" width="140" height="80" rx="22" fill="#e9c48c"/><rect x="178" y="168" width="124" height="64" rx="18" fill="#fbe9e2"/>
+            <path d="M190 190c20-10 40 10 60 0s40 10 46 0M190 212c20-10 40 10 60 0s40 10 46 0" stroke="#e79c86" stroke-width="10" fill="none"/>
+            <circle cx="214" cy="200" r="5" fill="#b3263a"/><circle cx="262" cy="214" r="5" fill="#b3263a"/><circle cx="284" cy="192" r="5" fill="#b3263a"/></g>
+          <g transform="rotate(-3 120 260)"><rect x="50" y="220" width="140" height="80" rx="22" fill="#e9c48c"/><rect x="58" y="228" width="124" height="64" rx="18" fill="#fbf7ee"/>
+            <circle cx="96" cy="258" r="18" fill="#f0e8d6" stroke="#ddd0b6" stroke-width="3"/><circle cx="146" cy="262" r="18" fill="#f0e8d6" stroke="#ddd0b6" stroke-width="3"/>
+            <path d="M80 280c30-8 60 6 92-6" stroke="#c97b2c" stroke-width="6" fill="none"/></g>
+          <circle cx="292" cy="96" r="22" fill="#2E6B70"/><circle cx="286" cy="90" r="6" fill="#3d4a2c"/><circle cx="298" cy="100" r="6" fill="#3d4a2c"/><circle cx="288" cy="104" r="6" fill="#5c7a2c"/>
+        </svg>
+      </div><span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 3 · <span data-fr>Tartines &amp; planchettes</span><span data-en>Tartines &amp; boards</span></p>
+      <h2><span data-fr>Des tartines aux mariages inattendus</span><span data-en>Tartines with unexpected pairings</span></h2>
+      <ul>
+        <li><b><span data-fr>Bondelle fumée</span><span data-en>Smoked bondelle</span></b><small><span data-fr>avec canneberges et fromage frais</span><span data-en>with cranberries and fresh cheese</span></small></li>
+        <li><b><span data-fr>Chèvre</span><span data-en>Goat cheese</span></b><small><span data-fr>chutney de pomme et sirop d'érable</span><span data-en>apple chutney and maple syrup</span></small></li>
+        <li><b><span data-fr>Bruschetta</span><span data-en>Bruschetta</span></b><small><span data-fr>tomates et stracciatella</span><span data-en>tomatoes and stracciatella</span></small></li>
+        <li><b><span data-fr>Planchettes de l'apéro</span><span data-en>Apéro boards</span></b><small><span data-fr>olives, poivrons grillés, artichauts…</span><span data-en>olives, grilled peppers, artichokes…</span></small></li>
+        <li><b><span data-fr>Au matin</span><span data-en>In the morning</span></b><small><span data-fr>tartine de cuchaule, viennoiseries</span><span data-en>cuchaule toast, pastries</span></small></li>
+      </ul>
+      <p class="note"><span data-fr>Aussi&nbsp;: soupes et gâteau sans gluten. Carte et prix à confirmer.</span><span data-en>Also: soups and gluten-free cake. Menu and prices to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · À BOIRE -->
+<section class="room" id="r4" data-tfr="À boire" data-ten="Drinks">
+  <div class="piece">
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="6" aria-label="Tableau 4 : à boire — glissez pour le redresser">
+      <div class="spot"></div><span class="level"><b></b></span>
+      <div class="frame">
+        <svg viewBox="0 0 300 380" role="img" aria-label="Illustration : tasse fumante au citron, verre de bière et thé glacé à l'orange">
+          <rect width="300" height="380" fill="#2E6B70"/>
+          <circle cx="230" cy="80" r="46" fill="#E7B43A"/>
+          <rect x="0" y="282" width="300" height="98" fill="#1f4d51"/>
+          <path d="M36 196h76l-8 86H44z" fill="#f7efe0"/>
+          <path d="M112 214c26 0 26 34-4 34" stroke="#f7efe0" stroke-width="9" fill="none"/>
+          <circle cx="74" cy="198" r="16" fill="#f3d44a" stroke="#fff6c8" stroke-width="3"/>
+          <path d="M66 198h16M74 190v16" stroke="#e2b92a" stroke-width="2"/>
+          <path d="M86 186c10-10 22-8 26 0-10 6-20 6-26 0z" fill="#5aa04b"/>
+          <path d="M58 176c-8-14 8-20 0-36M82 172c-8-14 8-20 0-36" stroke="#f7efe0" stroke-width="3" fill="none" opacity=".7"/>
+          <path d="M134 150h54l-6 132h-42z" fill="#E7B43A" opacity=".95"/>
+          <path d="M134 150h54v22h-54z" fill="#fbf6ea"/>
+          <path d="M150 190v70M170 200v60" stroke="#f5cf6c" stroke-width="3"/>
+          <path d="M206 186h62l-10 96h-42z" fill="#e88a3b" opacity=".85"/>
+          <circle cx="236" cy="186" r="20" fill="#f5a14a" stroke="#ffd59a" stroke-width="4"/>
+          <path d="M220 220c10-8 22-2 26 6-10 6-20 4-26-6z" fill="#5aa04b"/>
+          <path d="M252 120l-10 150" stroke="#DE5639" stroke-width="5"/>
+        </svg>
+      </div><span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 4 · <span data-fr>À boire</span><span data-en>Drinks</span></p>
+      <h2><span data-fr>Le Pun'chaud et compagnie</span><span data-en>The Pun'chaud and friends</span></h2>
+      <ul>
+        <li><b>Pun'chaud</b><small><span data-fr>citron, menthe, gingembre — le coup de cœur des guides locaux</span><span data-en>lemon, mint, ginger — the local guides' favourite</span></small></li>
+        <li><b><span data-fr>Cappuccino bien mousseux</span><span data-en>Frothy cappuccino</span></b><small><span data-fr>souvent cité dans les avis</span><span data-en>often mentioned in reviews</span></small></li>
+        <li><b><span data-fr>Thé froid maison</span><span data-en>Homemade iced tea</span></b><small><span data-fr>orange et basilic</span><span data-en>orange and basil</span></small></li>
+        <li><b><span data-fr>Bière vaudoise, vins</span><span data-en>Vaud beer, wines</span></b><small><span data-fr>pour l'apéro et la soirée</span><span data-en>for apéro and evenings</span></small></li>
+      </ul>
+      <p class="note"><span data-fr>Sélection du moment à confirmer.</span><span data-en>Current selection to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · DIMANCHE -->
+<section class="room" id="r5" data-tfr="Dimanche" data-ten="Sunday">
+  <div class="piece">
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="-6.5" aria-label="Tableau 5 : le brunch du dimanche — glissez pour le redresser">
+      <div class="spot"></div><span class="level"><b></b></span>
+      <div class="frame white">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Illustration : nappe à carreaux au soleil avec croissant, œuf et journal">
+          <rect width="360" height="300" fill="#F6E7C9"/>
+          <circle cx="290" cy="64" r="40" fill="#E7B43A"/>
+          <path d="M290 6v14M290 108v14M232 64h14M334 64h14M250 24l10 10M320 94l10 10M330 24l-10 10M260 94l-10 10" stroke="#E7B43A" stroke-width="5"/>
+          <path d="M0 150h360v150H0z" fill="#fbf6ea"/>
+          <path d="M0 150h360v150H0z" fill="url(#chk)"/>
+          <defs><pattern id="chk" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#DE5639" opacity=".55"/><rect x="20" y="20" width="20" height="20" fill="#DE5639" opacity=".55"/></pattern></defs>
+          <path d="M60 200c30-40 100-40 130 0-20 6-30 26-65 26s-45-20-65-26z" fill="#d58f3c"/>
+          <path d="M92 186l10 30M124 180v40M156 186l-10 30" stroke="#a9692a" stroke-width="4"/>
+          <ellipse cx="250" cy="226" rx="44" ry="20" fill="#2E6B70"/>
+          <ellipse cx="250" cy="214" rx="20" ry="26" fill="#fbf6ea"/>
+          <circle cx="250" cy="212" r="10" fill="#E7B43A"/>
+          <path d="M30 248l110 20-10 30-110-20z" fill="#eae3d3"/>
+          <path d="M44 258l80 14M40 270l80 14" stroke="#b7ad99" stroke-width="3"/>
+        </svg>
+      </div><span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 5 · <span data-fr>Le dimanche</span><span data-en>On Sundays</span></p>
+      <h2><span data-fr>Brunch du dimanche</span><span data-en>Sunday brunch</span></h2>
+      <p class="meta"><span data-fr>Œuvre de saison, exposée le week-end</span><span data-en>Seasonal work, shown at weekends</span></p>
+      <p><span data-fr>Le dimanche, L'Atelier sert un <span class="hl">brunch</span>. Pour savoir s'il faut réserver et ce qui est au menu, le plus simple est d'appeler.</span><span data-en>On Sundays, L'Atelier serves <span class="hl">brunch</span>. To find out whether to book and what's on, the easiest is to call.</span></p>
+      <div class="btns"><a class="btn primary" href="tel:+41216241637"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-fr>Appeler pour réserver</span><span data-en>Call to book</span></a></div>
+      <p class="note"><span data-fr>Horaires et réservation du brunch&nbsp;: à confirmer.</span><span data-en>Brunch hours and booking: to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CIMAISES -->
+<section class="room" id="r6" data-tfr="Cimaises" data-ten="The walls">
+  <div class="piece">
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="3.5" aria-label="Tableau 6 : la prochaine exposition — glissez pour le redresser">
+      <div class="spot"></div><span class="level"><b></b></span>
+      <div class="frame black">
+        <svg viewBox="0 0 320 380" role="img" aria-label="Illustration : un mur de galerie avec trois cadres vides qui attendent la prochaine exposition">
+          <rect width="320" height="380" fill="#f3eee4"/>
+          <path d="M0 40h320" stroke="#B88A3E" stroke-width="6"/>
+          <path d="M70 40l-20 60M70 40l20 60M220 40l-30 40M220 40l30 40" stroke="#7b6a55" stroke-width="1.5"/>
+          <rect x="30" y="100" width="80" height="104" fill="none" stroke="#C9975A" stroke-width="8"/>
+          <rect x="170" y="80" width="100" height="70" fill="none" stroke="#1E1B18" stroke-width="7"/>
+          <rect x="150" y="190" width="140" height="150" fill="none" stroke="#2E6B70" stroke-width="9"/>
+          <rect x="40" y="250" width="70" height="80" fill="none" stroke="#DE5639" stroke-width="7"/>
+          <text x="220" y="276" text-anchor="middle" font-family="Caprasimo, Georgia, serif" font-size="54" fill="#1E1B18">?</text>
+          <rect x="120" y="222" width="22" height="12" fill="#fbf8f2" stroke="#ccc2b0"/>
+        </svg>
+      </div><span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 6 · <span data-fr>Les cimaises</span><span data-en>The gallery walls</span></p>
+      <h2><span data-fr>Ici, les murs changent</span><span data-en>Here, the walls change</span></h2>
+      <p><span data-fr>Les murs de L'Atelier accueillent des <span class="hl t">artistes locaux</span>&nbsp;: un détail que les clients mentionnent souvent dans leurs avis.</span><span data-en>L'Atelier's walls host <span class="hl t">local artists</span> — a detail customers often mention in their reviews.</span></p>
+      <p><span data-fr>Sur un vrai site, cette salle présenterait l'exposition en cours, l'artiste et la date du prochain vernissage.</span><span data-en>On a real site, this room would show the current exhibition, the artist and the next opening date.</span></p>
+      <p class="note"><span data-fr>Programme des expositions&nbsp;: à confirmer.</span><span data-en>Exhibition programme: to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · ON EN DIT -->
+<section class="room" id="r7" data-tfr="On en dit" data-ten="Word of mouth">
+  <div class="piece">
+    <div class="hang" tabindex="0" role="slider" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" data-tilt="-4" aria-label="Tableau 7 : ce qu'on en dit — glissez pour le redresser">
+      <div class="spot"></div><span class="level"><b></b></span>
+      <div class="frame">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Illustration abstraite : bulles de conversation en papier découpé">
+          <rect width="340" height="340" fill="#E7B43A"/>
+          <path d="M30 40h170a20 20 0 0 1 20 20v60a20 20 0 0 1-20 20H90l-30 30v-30H30a20 20 0 0 1-20-20V60a20 20 0 0 1 20-20z" fill="#fbf6ea"/>
+          <path d="M140 160h160a20 20 0 0 1 20 20v60a20 20 0 0 1-20 20h-30v30l-30-30H140a20 20 0 0 1-20-20v-60a20 20 0 0 1 20-20z" fill="#2E6B70"/>
+          <path d="M40 72h120M40 96h90" stroke="#1E1B18" stroke-width="8" stroke-linecap="round"/>
+          <path d="M150 192h130M150 216h90" stroke="#fbf6ea" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="62" cy="264" r="30" fill="#DE5639"/><circle cx="62" cy="264" r="12" fill="#E7B43A"/>
+        </svg>
+      </div><span class="dot" aria-hidden="true"></span>
+    </div>
+    <div class="cartel">
+      <p class="label-no">N° 7 · <span data-fr>Ce qu'on en dit</span><span data-en>What people say</span></p>
+      <h2><span data-fr>Les thèmes qui reviennent</span><span data-en>Recurring themes</span></h2>
+      <p class="meta"><span data-fr>D'après les avis Google (résumés, non cités)</span><span data-en>Based on Google reviews (summarised, not quoted)</span></p>
+      <ul>
+        <li><span data-fr>Un <span class="hl">accueil chaleureux</span> et un service sympathique.</span><span data-en>A <span class="hl">warm welcome</span> and friendly service.</span></li>
+        <li><span data-fr>De bons cappuccinos le jour, de bonnes bières le soir.</span><span data-en>Good cappuccinos by day, good beers in the evening.</span></li>
+        <li><span data-fr>Un endroit cosy pour travailler sur son ordinateur ou se poser entre amis.</span><span data-en>A cosy place to work on a laptop or hang out with friends.</span></li>
+        <li><span data-fr>Les œuvres d'artistes locaux aux murs.</span><span data-en>The local artists' work on the walls.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · PRATIQUE -->
+<section class="room visit" id="r8" data-tfr="Pratique" data-ten="Visit">
+  <div class="piece">
+    <div class="cartel">
+      <p class="label-no">N° 8 · <span data-fr>Pratique</span><span data-en>Visit</span></p>
+      <h2><span data-fr>Avenue de France 39</span><span data-en>Avenue de France 39</span></h2>
+      <p>L'Atelier<br>Avenue de France 39<br>1004 Lausanne</p>
+      <div class="btns">
+        <a class="btn primary" href="tel:+41216241637"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>021 624 16 37</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20France%2039%2C%201004%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a>
+      </div>
+      <table class="hours" aria-label="Horaires">
+        <tbody>
+          <tr data-d="1"><td><span data-fr>Lundi</span><span data-en>Monday</span></td><td>8h – 23h</td></tr>
+          <tr data-d="2"><td><span data-fr>Mardi</span><span data-en>Tuesday</span></td><td>8h – 23h</td></tr>
+          <tr data-d="3"><td><span data-fr>Mercredi</span><span data-en>Wednesday</span></td><td>8h – 23h</td></tr>
+          <tr data-d="4"><td><span data-fr>Jeudi</span><span data-en>Thursday</span></td><td>8h – 23h</td></tr>
+          <tr data-d="5"><td><span data-fr>Vendredi</span><span data-en>Friday</span></td><td>8h – 23h</td></tr>
+          <tr data-d="6"><td><span data-fr>Samedi</span><span data-en>Saturday</span></td><td>9h – 23h</td></tr>
+          <tr data-d="0"><td><span data-fr>Dimanche</span><span data-en>Sunday</span></td><td>10h – 23h</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><span data-fr>Horaires d'après Google — les sources divergent, à confirmer.</span><span data-en>Hours based on Google — sources differ, to be confirmed.</span></p>
+      <footer class="fine"><span data-fr>Maquette proposée par Felix Hancock, étudiant à l'EHL — site non officiel de L'Atelier. Illustrations originales.</span><span data-en>Mock-up proposed by Felix Hancock, EHL student — not L'Atelier's official site. Original illustrations.</span></footer>
+    </div>
+    <div class="map-box">
+      <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Avenue%20de%20France%2039%2C%201004%20Lausanne&amp;output=embed" data-title="Carte : Avenue de France 39, Lausanne"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- audioguide (desktop) -->
+<nav class="guide desk" aria-label="Audioguide">
+  <div class="lcd" aria-live="polite"><span class="n">N° 01</span><span class="ttl">Entrée</span><span class="plumb"></span></div>
+  <div class="keys"></div>
+  <div class="row2">
+    <a href="tel:+41216241637"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-fr>Appeler</span><span data-en>Call</span></a>
+    <button type="button" class="fixall hint-tilt"><span data-fr>Redresser</span><span data-en>Straighten</span></button>
+  </div>
+  <div class="speaker" aria-hidden="true"></div>
+</nav>
+<!-- audioguide (phones) -->
+<nav class="guide mob" aria-label="Audioguide">
+  <button type="button" class="arrow prev" aria-label="Tableau précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
+  <button type="button" class="lcd" aria-expanded="false" aria-controls="sheet"><span class="n">N° 01</span><span class="ttl">Entrée</span></button>
+  <button type="button" class="arrow next" aria-label="Tableau suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
+  <a class="call" href="tel:+41216241637" aria-label="Appeler L'Atelier"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+</nav>
+<div class="guide sheet" id="sheet" role="dialog" aria-label="Clavier de l'audioguide">
+  <p><span data-fr>Tapez le numéro du tableau</span><span data-en>Key in the picture number</span> · <span class="plumb"></span></p>
+  <div class="keys"></div>
+</div>
+<div class="walk-hint" aria-hidden="true"><span data-fr>Faites défiler pour longer le mur</span><span data-en>Scroll to walk along the wall</span><svg viewBox="0 0 34 14"><path d="M0 7h30M24 1l7 6-7 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+
+<script>
+(function(){
+  var body=document.body, wall=document.getElementById('wall');
+  var rooms=[].slice.call(document.querySelectorAll('.room'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desk=window.matchMedia('(min-width:900px) and (min-height:600px)');
+  var lang='fr', cur=0;
+
+  /* ---- language ---- */
+  function setLang(l){lang=l;body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+    updateLcd();updatePlumb();}
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+
+  /* ---- today's hours ---- */
+  var t=document.querySelector('.hours tr[data-d="'+new Date().getDay()+'"]'); if(t)t.classList.add('today');
+
+  /* ---- audioguide ---- */
+  document.querySelectorAll('.keys').forEach(function(k){
+    rooms.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=i+1;
+      b.setAttribute('aria-label',(i+1)+' — '+r.dataset.tfr);
+      b.addEventListener('click',function(){go(i);closeSheet()});k.appendChild(b)});
+  });
+  function go(i){i=Math.max(0,Math.min(rooms.length-1,i));var r=rooms[i];
+    var beh=reduce?'auto':'smooth';
+    if(desk.matches){wall.scrollTo({left:r.offsetLeft,behavior:beh})}
+    else{window.scrollTo({top:r.getBoundingClientRect().top+window.scrollY-60,behavior:beh})}
+    setCur(i);}
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.go-1)})});
+  function setCur(i){cur=i;updateLcd();
+    document.querySelectorAll('.keys').forEach(function(k){[].forEach.call(k.children,function(b,j){b.setAttribute('aria-current',j===i)})});}
+  function updateLcd(){var r=rooms[cur];
+    document.querySelectorAll('.guide .lcd').forEach(function(l){l.querySelector('.n').textContent='N° '+String(cur+1).padStart(2,'0');l.querySelector('.ttl').textContent=r.dataset['t'+lang]})}
+  document.querySelector('.mob .prev').addEventListener('click',function(){go(cur-1)});
+  document.querySelector('.mob .next').addEventListener('click',function(){go(cur+1)});
+  var sheet=document.getElementById('sheet'), lcdBtn=document.querySelector('.mob .lcd');
+  lcdBtn.addEventListener('click',function(){var o=!sheet.classList.contains('open');sheet.classList.toggle('open',o);lcdBtn.setAttribute('aria-expanded',o)});
+  function closeSheet(){sheet.classList.remove('open');lcdBtn.setAttribute('aria-expanded','false')}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+  /* current room */
+  var ratios=new Map();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){ratios.set(e.target,e.intersectionRatio)});
+      var best=-1,bi=cur;rooms.forEach(function(r,i){var v=ratios.get(r)||0;if(v>best){best=v;bi=i}});if(bi!==cur)setCur(bi)},{threshold:[0,.2,.4,.6,.8,1]});
+    rooms.forEach(function(r){io.observe(r)});
+  }
+
+  /* ---- wheel → walk sideways (desktop) + rail progress ---- */
+  wall.addEventListener('wheel',function(e){
+    if(!desk.matches)return;
+    var c=e.target.closest('.cartel');
+    if(c&&c.scrollHeight>c.clientHeight+2)return;
+    if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){wall.scrollLeft+=e.deltaY;e.preventDefault()}
+  },{passive:false});
+  var rail=document.querySelector('.rail i');
+  function prog(){var p;
+    if(desk.matches){p=wall.scrollLeft/Math.max(1,wall.scrollWidth-wall.clientWidth)}
+    else{p=window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+    rail.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(4));}
+  wall.addEventListener('scroll',prog,{passive:true});window.addEventListener('scroll',prog,{passive:true});window.addEventListener('resize',prog);prog();
+
+  /* ---- highlighter (Magic UI adaptation) ---- */
+  var hls=document.querySelectorAll('.hl');
+  if(reduce||!('IntersectionObserver' in window)){hls.forEach(function(h){h.classList.add('on')})}
+  else{var hio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){e.target.classList.add('on')},250);hio.unobserve(e.target)}})},{threshold:1});
+    hls.forEach(function(h){hio.observe(h)});}
+
+  /* ---- accrochage: straighten the crooked pictures ---- */
+  var hangs=[].slice.call(document.querySelectorAll('.hang'));
+  var toast=document.querySelector('.toast'), toastT;
+  function say(fr,en){toast.textContent=lang==='en'?en:fr;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('show')},3600)}
+  function setTilt(h,v){v=Math.max(-10,Math.min(10,v));h._t=v;h.style.setProperty('--tilt',v.toFixed(2)+'deg');
+    h.style.setProperty('--bub',Math.max(-42,Math.min(42,v*7)).toFixed(1));
+    h.setAttribute('aria-valuenow',v.toFixed(1));}
+  function plumbCount(){return hangs.filter(function(h){return h.classList.contains('plumb')}).length}
+  function updatePlumb(){var n=plumbCount(),s=(lang==='en'?'Straight: ':'D’aplomb : ')+n+'/'+hangs.length;
+    document.querySelectorAll('.plumb:not(.hang)').forEach(function(p){if(!p.classList.contains('hang'))p.textContent=s})}
+  function settle(h){
+    if(Math.abs(h._t)<1.2){setTilt(h,0);
+      if(!h.classList.contains('plumb')){h.classList.add('plumb');updatePlumb();
+        var n=plumbCount();
+        if(n===hangs.length){body.classList.add('vernissage');say('Accrochage terminé — place au vernissage. Il ne manque plus que vous.','All hung straight — time for the opening. Only you are missing.')}
+        else say('Clic. D’aplomb ('+n+'/'+hangs.length+').','Click. Straight ('+n+'/'+hangs.length+').');}
+    } else {h.classList.remove('plumb');updatePlumb()}
+  }
+  if(!reduce){
+    hangs.forEach(function(h){
+      setTilt(h,parseFloat(h.dataset.tilt)||0);
+      var sx=0,st=0,moved=false,id=null;
+      h.addEventListener('pointerdown',function(e){if(e.button>0)return;id=e.pointerId;sx=e.clientX;st=h._t;moved=false;h.classList.add('dragging');try{h.setPointerCapture(id)}catch(_){}});
+      h.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;if(moved)setTilt(h,st+dx*0.06)});
+      function up(e){if(e.pointerId!==id)return;id=null;h.classList.remove('dragging');
+        if(!moved){setTilt(h,Math.abs(h._t)<3?0:h._t*0.35)}
+        settle(h)}
+      h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);
+      h.addEventListener('keydown',function(e){
+        if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setTilt(h,h._t-0.5);e.preventDefault();settle(h)}
+        else if(e.key==='ArrowRight'||e.key==='ArrowUp'){setTilt(h,h._t+0.5);e.preventDefault();settle(h)}
+        else if(e.key==='Enter'||e.key===' '){setTilt(h,0);e.preventDefault();settle(h)}
+      });
+    });
+    document.querySelector('.fixall').addEventListener('click',function(){hangs.forEach(function(h,i){setTimeout(function(){setTilt(h,0);settle(h)},i*90)})});
+  } else {
+    hangs.forEach(function(h){h.classList.add('plumb');h.removeAttribute('role');h.removeAttribute('tabindex')});
+  }
+  updatePlumb();setCur(0);
+})();
+</script>
+</body>
+</html>
