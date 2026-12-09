@@ -321,6 +321,22 @@
         "magicui number-ticker ('plus de 35 ans')"
       ],
       "order_button": "no (landline → 'Appeler pour commander' + order note builder)"
+    },
+    {
+      "slug": "cad-cafe-lausanne",
+      "date": "2026-12-09",
+      "archetype": "index-list (the whole site is one numbered typographic menu list 01–20, info rows included)",
+      "nav": "round saucer button fixed bottom-left (bottom-centre on phones) fanning out 5 chapter chips (Tasses / Cookies / À table / Pratique / Appeler)",
+      "hero": "giant DM Serif 'CAD' wordmark + italic 'café' and line-shadow 'l'art de ralentir' on the left; top-down SVG cup on its saucer on the right that you pour into",
+      "palette_family": "vert d'eau/bottle teal/milk foam/espresso/pistachio/lemon",
+      "display_font": "DM Serif Display",
+      "body_font": "Plus Jakarta Sans",
+      "signature": "latte-art pour: press and hold the cup — milk streams in, tulip layers stack, and only a slow, full hold turns into a heart; let go early and you get a plain flat white ('l'art de ralentir'); hover preview 'cup window' following the pointer over list rows",
+      "effects": [
+        "magicui line-shadow-text ('ralentir' motto)",
+        "magicui noise-texture (crema grain + page grain)"
+      ],
+      "order_button": "yes (cookie-box / table picker → wa.me WhatsApp message)"
     }
   ]
 }
