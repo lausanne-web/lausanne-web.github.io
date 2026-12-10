@@ -1,375 +1,375 @@
 {
- "_about": "Design registry for lausanne-web demos. The builder reads this before designing and appends one entry per new demo. A new demo must not repeat the archetype of the last 6 entries, and must differ from every entry in at least 4 of: archetype, nav, hero, palette_family, display_font, signature.",
- "demos": [
-  {
-   "slug": "grin-et-cie",
-   "date": "2026-11-23",
-   "archetype": "classic-landing",
-   "nav": "top bar",
-   "hero": "giant type + cut-out product",
-   "palette_family": "blue/amber",
-   "display_font": "Gloock",
-   "body_font": "Work Sans",
-   "signature": "3D tilt hero + pinned horizontal product panels"
-  },
-  {
-   "slug": "maison-lecointre",
-   "date": "2026-11-24",
-   "archetype": "classic-landing",
-   "nav": "top bar",
-   "hero": "giant serif type + photo",
-   "palette_family": "cocoa/praline dark",
-   "display_font": "Fraunces",
-   "body_font": "Manrope",
-   "signature": "drag-to-spin Paris-Brest plate"
-  },
-  {
-   "slug": "retouches-et-couture",
-   "date": "2026-11-25",
-   "archetype": "classic-landing",
-   "nav": "top bar",
-   "hero": "giant serif type + photo",
-   "palette_family": "chalk/charcoal/red",
-   "display_font": "Bodoni Moda",
-   "body_font": "Karla",
-   "signature": "drag-the-hem trousers + tape-measure marquee"
-  },
-  {
-   "slug": "best-barber-lausanne",
-   "date": "2026-11-25",
-   "archetype": "classic-landing",
-   "nav": "top bar",
-   "hero": "condensed type + photo",
-   "palette_family": "bottle green/brass dark",
-   "display_font": "Big Shoulders Display",
-   "body_font": "Instrument Sans",
-   "signature": "draggable barber pole"
-  },
-  {
-   "slug": "cafe-contemplation",
-   "date": "2026-11-25",
-   "archetype": "object (postcard stack)",
-   "nav": "perforated stamp rail (right) / stamp strip (mobile bottom)",
-   "hero": "flippable illustrated postcard + rotating postmark",
-   "palette_family": "lake teal/apricot/cream",
-   "display_font": "Shrikhand",
-   "body_font": "Instrument Sans + Caveat",
-   "signature": "press-and-hold milk pour draws latte-art tulip",
-   "effects": [
-    "magicui spinning-text",
-    "magicui noise-texture"
-   ],
-   "order_button": "WhatsApp takeaway picker"
-  },
-  {
-   "slug": "epicerie-latine-lausanne",
-   "date": "2026-11-26",
-   "archetype": "shop-window",
-   "nav": "bus-line stops strip (fixed bottom desktop / sticky top mobile) with moving bus progress",
-   "hero": "illustrated CSS storefront: awning, painted window lettering, door with live open/closed sign",
-   "palette_family": "jungle green/marigold/hibiscus",
-   "display_font": "Bungee",
-   "body_font": "Figtree + Patrick Hand",
-   "signature": "tap shelf products to drop them into a kraft paper bag that builds the WhatsApp list",
-   "effects": [
-    "magicui striped-pattern",
-    "magicui marquee"
-   ],
-   "order_button": "WhatsApp shopping-list picker"
-  },
-  {
-   "slug": "boucherie-de-cour",
-   "date": "2026-11-26",
-   "archetype": "menu-board",
-   "nav": "steel meat-hook rail with hanging enamel tags (sticky, sideways-scroll on mobile)",
-   "hero": "wooden-framed chalk slate with chalk-lettered name + side 'Aujourd'hui' slate with live open/closed",
-   "palette_family": "slate/chalk/butcher red",
-   "display_font": "Cabin Sketch",
-   "body_font": "Public Sans + Kalam",
-   "signature": "butcher's dial scale: drag the needle to set grams, builds a list to read out on the phone",
-   "effects": [
-    "magicui highlighter",
-    "magicui blur-fade"
-   ],
-   "order_button": "Call to order (landline tel:) + list-to-dictate picker"
-  },
-  {
-   "slug": "cordonnerie-de-la-sallaz",
-   "date": "2026-11-27",
-   "archetype": "scrollytelling",
-   "nav": "left-gutter waxed-thread stitch line with knot links (desktop) / stitched progress bar + step label (mobile)",
-   "hero": "pinned workshop stage: line-drawn worn shoe on pattern grid + embossed leather label, hero text as first step card",
-   "palette_family": "veg-tan/oxblood/cobalt stitch",
-   "display_font": "Alfa Slab One",
-   "body_font": "Bricolage Grotesque",
-   "signature": "scroll repairs one shoe in 6 steps (diagnose, resole, heel, welt stitch, polish, ticket) + rub-to-polish shine meter",
-   "effects": [
-    "magicui scroll-progress",
-    "magicui text-reveal"
-   ],
-   "order_button": "WhatsApp repair-request picker (item + problem + day)"
-  },
-  {
-   "slug": "fleurs-de-saint-roch",
-   "date": "2026-11-27",
-   "archetype": "index-list",
-   "nav": "swinging kraft gift-tag button (fixed top-right) opening a full-screen typographic sommaire overlay",
-   "hero": "giant serif typographic index of occasions/flowers; desktop hover = photo card follows cursor, tap = inline photo panel",
-   "palette_family": "paper/stem green/poppy",
-   "display_font": "Instrument Serif",
-   "body_font": "Hanken Grotesk",
-   "signature": "tap stems to grow an SVG bouquet in kraft paper + write the gift card live, builds a summary to read out when calling",
-   "effects": [
-    "magicui word-rotate",
-    "magicui number-ticker"
-   ],
-   "order_button": "Call to order (landline tel:) + bouquet composer summary"
-  },
-  {
-   "slug": "chez-yin-renens",
-   "date": "2026-11-30",
-   "archetype": "immersive-3d",
-   "nav": "the 3D lazy Susan itself (drag/arrows) + porcelain-disc chapter chips (floating bottom-left desktop / sticky strip mobile)",
-   "hero": "full-bleed three.js round family table with a turntable of 6 dishes, one per chapter; content card docked right",
-   "palette_family": "celadon/soy-black/chilli",
-   "display_font": "Young Serif",
-   "body_font": "Onest",
-   "signature": "spin the lazy Susan with inertia and detents; the dish in front steams and opens its chapter; takeaway picks drop little boxes on the table and build a list to read out on the phone",
-   "effects": [
-    "magicui particles (steam, three.js points)",
-    "magicui hyper-text"
-   ],
-   "order_button": "Call to order (landline tel:) + takeaway list picker"
-  },
-  {
-   "slug": "atelier-de-jong-photographie",
-   "date": "2026-11-30",
-   "archetype": "bento",
-   "nav": "film-edge frame-number strip with sprocket holes (sticky, sideways-scroll on mobile); numbers open frames",
-   "hero": "2x2 dark contact-sheet frame: wide Syne wordmark circled in china-marker yellow + illustrated Léman negative",
-   "palette_family": "darkroom black/film-base orange/china-marker yellow",
-   "display_font": "Syne",
-   "body_font": "Schibsted Grotesk + Reenie Beanie + Space Mono",
-   "signature": "photographer's loupe over a contact sheet of colour negatives: reveals the magnified positive (pointer on desktop, draggable on phones); frames open as 'agrandissement' dialogs over a safelight-red backdrop",
-   "effects": [
-    "magicui lens",
-    "magicui typing-animation (date-imprint stamp)"
-   ],
-   "order_button": "WhatsApp appointment picker (service chips + detail + when)"
-  },
-  {
-   "slug": "la-cour-interieure",
-   "date": "2026-12-01",
-   "archetype": "neighbourhood-map",
-   "nav": "cartographic legend key (fixed bottom-right desktop) / compass button opening a legend sheet (mobile); numbered map pins",
-   "hero": "full-bleed illustrated SVG plan of the hidden courtyard (two doors n°8, mats, reformer, mural) with ripple pins + map title cartouche bottom-left",
-   "palette_family": "stucco/ink green/terracotta",
-   "display_font": "Unbounded",
-   "body_font": "Nunito",
-   "signature": "drag the reformer carriage along its rail (springs stretch) to pick a weekly class, builds the WhatsApp booking; bonus: ring the right bell of the two n°8 doors",
-   "effects": [
-    "magicui ripple",
-    "magicui morphing-text"
-   ],
-   "order_button": "WhatsApp class picker (reformer carriage) + initiation request",
-   "status": "removed 2026-12-01: owner asked, business closed. Never contact again."
-  },
-  {
-   "slug": "garage-de-sevelin",
-   "date": "2026-12-01",
-   "archetype": "split-screen",
-   "nav": "H-pattern gear gate (1-5 + R) in the fixed dashboard panel; knob slides to current chapter; phones: round gear-knob button opens the gate",
-   "hero": "fixed night dashboard half: SVG speedometer (needle follows scroll, gear-labelled) + 24-h hours tachometer with today's real opening band and live time, LCD with open/closed; name in wide caps on the paper half; photoreal pass: chrome-bezel glass gauges over a dimmed Unsplash dashboard photo",
-   "palette_family": "night dash/amber/signal red/workshop paper",
-   "display_font": "Michroma",
-   "body_font": "Barlow + Barlow Condensed",
-   "signature": "tap the warning lights on your own dashboard (+ symptoms) to light them on the site's cluster and build a note to read out on the phone",
-   "effects": [
-    "magicui retro-grid (CSS road under the cluster)",
-    "magicui border-beam (call card)"
-   ],
-   "order_button": "Call for an appointment (landline tel:) + warning-light note builder",
-   "photos": "5 Unsplash (labelled): night dashboard backdrop, workshop lift, cluster close-up, two mechanics, SUV in garage"
-  },
-  {
-   "slug": "gustoso-renens",
-   "date": "2026-12-02",
-   "archetype": "app",
-   "nav": "phone-app bottom tab bar with raised wood-oven button (mobile) / left icon rail with oven button (tablet+desktop); order lives in a bottom sheet / right drawer / sticky third pane",
-   "hero": "app home card: Italian greeting by time, live open/closed pill, giant Bagel Fat One wordmark, SVG Neapolitan pizza with ingredient chips orbiting it, WhatsApp + call buttons, fact chips",
-   "palette_family": "night aubergine/San Marzano/yellow tomato/burrata",
-   "display_font": "Bagel Fat One",
-   "body_font": "Outfit",
-   "signature": "tap + on an SVG pizza drawn from its real ingredients: it rides a wooden peel into the domed oven in the tab bar/rail, the oven fire glows hotter per pizza, and the sheet builds the French WhatsApp order",
-   "effects": [
-    "magicui orbiting-circles (ingredients around hero pizza)",
-    "magicui shine-border (WhatsApp buttons)"
-   ],
-   "order_button": "WhatsApp order sheet (wa.me/41779833223), takeaway / delivery tbc, time, name; pay in store",
-   "photos": "none — original SVG illustrations"
-  },
-  {
-   "slug": "la-fermiere-lausanne",
-   "date": "2026-12-02",
-   "archetype": "magazine",
-   "nav": "running magazine folio: fixed bottom page-number bar (1 Une … 7 Pratique, active page underlined red); phones: folio pill 'n/7 · page' with ‹ › and a sommaire sheet + call button",
-   "hero": "printed magazine cover on newsprint: giant Abril Fatface masthead, issue strip (N° 86 = house number), SVG dairy still-life (cut wheel, wedge, yoghurt jar, cream jug, cheese wire), cover lines, red 'depuis 2001' roundel, barcode of the phone number",
-   "palette_family": "newsprint cream/pasture green/Swiss red/rind brown/butter",
-   "display_font": "Abril Fatface",
-   "body_font": "Newsreader (+ Work Sans labels)",
-   "signature": "centre-spread 'frise d'affinage': drag the cheese wire along a 4→30+ month timeline; the SVG wedge's paste and rind darken, holes fade, crystals appear and sparkle, tasting note changes; 'Noter' adds the piece (+ classified-ad items) to a list to read out on the phone",
-   "effects": [
-    "magicui sparkles-text (crystals on wedge + word 'cristaux')",
-    "magicui progressive-blur (page edge above the folio bar)"
-   ],
-   "order_button": "call-to-order (landline, no WhatsApp)"
-  },
-  {
-   "slug": "lili-and-co-lausanne",
-   "date": "2026-12-03",
-   "archetype": "poster",
-   "nav": "tear-off flyer fringe: paper tabs with vertical text hanging under the pinned poster (desktop) / fixed dashed-edge fringe strip of 5 tabs (mobile)",
-   "hero": "riso-printed street poster: giant stretched Anybody 'LILI & CO' in blue with pink misregistration over a canvas of flowing hair strands, yellow 5,0 seal, masking-tape mock-up banner",
-   "palette_family": "riso fluo pink/riso blue/paper/sun yellow on charcoal wall",
-   "display_font": "Anybody",
-   "body_font": "Albert Sans",
-   "signature": "comb the poster: pointer/finger parts canvas hair strands with spring physics, shade chips recolour them (Naturel/Balayage/Full Blonde) and show the real service price; scrolling peels each of 4 stacked posters from the bottom-right corner with real fold geometry; last poster has tear-off phone tabs",
-   "effects": [
-    "magicui aurora-text ('Head Spa')",
-    "magicui scroll-based-velocity (service ribbons)"
-   ],
-   "order_button": "Call for an appointment (landline tel:) + link to their real Salonkee booking page",
-   "photos": "none — canvas/CSS/type only"
-  },
-  {
-   "slug": "la-guinguette-de-vidy",
-   "date": "2026-12-03",
-   "archetype": "scrollytelling",
-   "nav": "sun-dial time rail: vertical hour ruler 12h→22h30 with a sun knob that turns into a moon (fixed right, desktop) / bottom clock pill with ticking time, step name, sun track, ‹ › and weather button (mobile)",
-   "hero": "pinned full-bleed illustrated SVG lakeside stage at noon (linden canopy, Léman + Chablais, striped kiosk, transats, A-frame sign) with giant Rammetto One 'La Guinguette de Vidy' painted across the sky",
-   "palette_family": "Léman blue/linden green/terrace sand/sunset coral/bulb yellow/night ink",
-   "display_font": "Rammetto One",
-   "body_font": "DM Sans",
-   "signature": "scrolling is the clock: the sun arcs and sets over the lake, sky/lake/mountains/terrace recolour noon→golden hour→night, linden shadows stretch, string lights switch on at 20:30, stars and moon rise; weather switch rolls in clouds and rain, flips the A-frame sign to 'Fermé si pluie' and pulses the 'Ouvert aujourd'hui ? WhatsApp' button",
-   "effects": [
-    "magicui light-rays (sun shafts through the lime leaves, fade at dusk)",
-    "magicui number-ticker (spring clock in the time rail)"
-   ],
-   "order_button": "WhatsApp question 'Ouvert aujourd'hui ?' (contact only, no ordering)"
-  },
-  {
-   "slug": "buonissimo-lausanne",
-   "date": "2026-12-04",
-   "archetype": "object (deli take-a-number ticket strip)",
-   "nav": "wall-mounted LED 'Nous servons le n°' sign with 7-segment digits + ‹ › (fixed top-left desktop) / fixed bottom LED bar with ‹ n° › and call button (tablet & phone); digits follow the ticket in view",
-   "hero": "red SVG take-a-number dispenser on a white subway-tile wall with a tricolour tile frieze; ticket N° 01 below with stacked Bowlby One 'BUONIS/SIMO !!!' and a 'Tirez un numéro' pull tab",
-   "palette_family": "Napoli red/ticket paper/basil/subway-tile white/LED red on black",
-   "display_font": "Bowlby One",
-   "body_font": "Libre Franklin + Space Mono",
-   "signature": "pull a number from the dispenser: a paper ticket stub drops out of the slot, the LED counter dings to the next number and the page glides to that perforated ticket (8 tickets = 8 chapters); reheating-tips chips on ticket 06",
-   "effects": [
-    "magicui dot-pattern (LED matrix behind the counter digits)",
-    "magicui glare-hover (glossy sheen sweeping across the paper tickets)"
-   ],
-   "order_button": "no WhatsApp (landline only) — 'Appeler pour commander' tel: buttons + traiteur mailto"
-  },
-  {
-   "slug": "ours-cantini",
-   "date": "2026-12-04",
-   "archetype": "bento (workshop shadow board / tool wall)",
-   "nav": "bike rear cassette: 7 sprockets of decreasing size with a sliding chain link (fixed bottom-centre pill on desktop / full-width bottom bar with call button on phones); each cog lifts the matching tool",
-   "hero": "cream enamel workshop sign screwed onto a perforated hardboard pegboard: 'Aux cycles et motos de' + huge red Saira Stencil 'l'Ours' with an original bear-head glyph, odometer 'depuis 1986' and a yellow open/closed hang-tag",
-   "palette_family": "hardboard brown/garage teal/shadow-board yellow/oil black/enamel red",
-   "display_font": "Saira Stencil One",
-   "body_font": "Archivo + Space Mono",
-   "signature": "take a tool off its hook: the SVG tool (spanner, pliers, pump, screwdriver, oil can, tape measure, padlock) swings off and leaves its painted yellow silhouette; the tile spans the board and shows a chalk job card; Dymo-style label tape names each tool; hours drawn as a tape-measure scale",
-   "effects": [
-    "magicui magic-card (workshop-lamp spotlight following the pointer across the pegboard)",
-    "magicui number-ticker (odometer rolling up to 1986)"
-   ],
-   "order_button": "no WhatsApp (landline only) — 'Appeler pour un rendez-vous' tel: buttons"
-  },
-  {
-   "slug": "la-perle-de-bethusy",
-   "date": "2026-12-08",
-   "archetype": "split-screen (oven panel with copper tepsi / flour-dusted chapters)",
-   "nav": "7 copper tokens set around the tepsi rim with a knife hand swinging to the active chapter (fixed left panel, desktop) / round floating tepsi dial bottom-right opening a radial sheet + call pill (tablet & phone)",
-   "hero": "sheet of raw dough (canvas blob) lying over the giant Yeseva One name on cream paper; rub/drag to stretch it thin until 'La Perle de Béthusy' reads through; oven-dark panel with copper tray of dough on the left",
-   "palette_family": "oven charcoal/tepsi copper/phyllo cream/crust gold/ajvar red/spinach",
-   "display_font": "Yeseva One",
-   "body_font": "Rethink Sans",
-   "signature": "stretch the dough to read the name through it; the round tepsi recomposes per chapter (dough → spiral burek → baklava diamonds → loaves & croissants → shared burek with wedges cut out → your own plateau → 24-h clock of today's opening band); 'Votre plateau' qty picker places items on the tray and builds a French order list to read on the phone",
-   "effects": [
-    "magicui spinning-text (product names circling the tray rim)",
-    "magicui blur-fade (chapter reveals)"
-   ],
-   "order_button": "no WhatsApp (021 landline) — 'Appeler pour commander' tel: buttons + plateau list builder with copy button; pay in store",
-   "photos": "none — original SVG/canvas illustrations"
-  },
-  {
-   "slug": "cave-de-cour",
-   "date": "2026-12-08",
-   "archetype": "neighbourhood-map (regional 'carte des vins' of the Léman shore)",
-   "nav": "Swiss yellow wine-route signpost cluster on a steel pole with 7 arrow plates (fixed top-right over the map) collapsing to one signpost 'Itinéraire' button + bottom sheet of plates after the hero and on tablet/phone, plus floating call pill",
-   "hero": "full-bleed engraved-style SVG map Morges → Lausanne → Lavaux → Vevey on cadastral paper with contour lines, hatched Lavaux terraces, horizontal-hatched lake, compass rose, 4 teardrop pins opening label popovers; cream wine-label cartouche bottom-left with IM Fell English SC name; sideways-scrollable map on phones",
-   "palette_family": "cadastral paper/lie-de-vin/Léman slate/vine green/chasselas gold/signpost yellow",
-   "display_font": "IM Fell English SC",
-   "body_font": "Familjen Grotesk + IM Fell English italic",
-   "signature": "swirl the glass: draw circles in an SVG wine glass and the wine tilts, climbs the bowl and leaves tears running down; colour chips (blanc/rosé/rouge/sur conseil) recolour the wine and build a French order note to read out on the phone; hours drawn as a weekly 8h–20h ruler with hatched 'à confirmer' slots",
-   "effects": [
-    "magicui striped-pattern (Lavaux vineyard terraces)",
-    "magicui number-ticker ('plus de 35 ans')"
-   ],
-   "order_button": "no (landline → 'Appeler pour commander' + order note builder)"
-  },
-  {
-   "slug": "cad-cafe-lausanne",
-   "date": "2026-12-09",
-   "archetype": "index-list (the whole site is one numbered typographic menu list 01–20, info rows included)",
-   "nav": "round saucer button fixed bottom-left (bottom-centre on phones) fanning out 5 chapter chips (Tasses / Cookies / À table / Pratique / Appeler)",
-   "hero": "giant DM Serif 'CAD' wordmark + italic 'café' and line-shadow 'l'art de ralentir' on the left; top-down SVG cup on its saucer on the right that you pour into",
-   "palette_family": "vert d'eau/bottle teal/milk foam/espresso/pistachio/lemon",
-   "display_font": "DM Serif Display",
-   "body_font": "Plus Jakarta Sans",
-   "signature": "latte-art pour: press and hold the cup — milk streams in, tulip layers stack, and only a slow, full hold turns into a heart; let go early and you get a plain flat white ('l'art de ralentir'); hover preview 'cup window' following the pointer over list rows",
-   "effects": [
-    "magicui line-shadow-text ('ralentir' motto)",
-    "magicui noise-texture (crema grain + page grain)"
-   ],
-   "order_button": "yes (cookie-box / table picker → wa.me WhatsApp message)"
-  },
-  {
-   "slug": "latelier-cafe-galerie-lausanne",
-   "date": "2026-12-09",
-   "archetype": "shop-window (one long gallery wall / cimaise you walk along sideways; vertical stack on phones; each chapter a framed cut-paper painting + museum wall label)",
-   "nav": "museum audioguide device: LCD 'N° 03 · Tartines' + keypad 1–8 + call/straighten keys (fixed bottom-left desktop) / bottom audioguide bar with ‹ LCD › and call, LCD opens a keypad sheet (tablet & phone)",
-   "hero": "giant hyphen-spaced Caprasimo 'L'A-T-E-L-I-E-R' painted on the gallery wall with red dashes, a crooked pine frame hanging from it on two wires holding a cut-paper still life (window, plant, cappuccino, tartine, mustard cushion) + museum cartel with call button",
-   "palette_family": "gallery wall cream/pine frame/cushion tomato/teal/mustard",
-   "display_font": "Caprasimo",
-   "body_font": "Hanken Grotesk",
-   "signature": "accrochage: every picture hangs crooked; drag it (or tap / arrow keys) level with a spirit-level bubble, it clicks plumb and gets a red 'sold' dot; the audioguide counts 'D'aplomb n/7' and when all hang straight gallery spotlights switch on for the vernissage",
-   "effects": [
-    "magicui highlighter (marker strokes on cartel keywords)",
-    "magicui scroll-progress (brass picture rail fills as you walk the wall)"
-   ],
-   "order_button": "no (landline only — call buttons, 'Appeler pour réserver' for Sunday brunch)"
-  },
-  {
-   "slug": "saigon686-lausanne",
-   "date": "2026-12-10",
-   "archetype": "menu-board (glowing Saigon street-stall signboard at night: red lightbox sign + one lacquered rice-paper board of numbered dish columns with dotted leaders, items expand, '+' fills a take-away bag)",
-   "nav": "blue enamel Saigon house-number plates '686/1 … 686/6' screwed down a dark alley-wall rail (fixed left, desktop) / bottom strip of plates with a pinned 'Commander' plate + bag counter (tablet & phone)",
-   "hero": "red neon-lit lightbox sign with giant Anton 'SAIGON686' (686 in yellow) over a flickering yellow LED-dot grid, black LED ticker of dish names below; SVG xe đẩy street cart with conical hat, steaming pot and plastic stools beside the intro",
-   "palette_family": "night alley/lacquer red/sign yellow/house-plate blue/herb green/rice paper",
-   "display_font": "Anton",
-   "body_font": "Be Vietnam Pro + Patrick Hand",
-   "signature": "season your phở 'comme au Sud': tap or drag bean sprouts, herbs and chilli from the side plate into a top-down SVG bowl, they drop onto the broth, steam thickens, 'Remuer' swirls them, and the dressed bowl goes into the WhatsApp bag; plus base×sauce chip builder for the sauce dishes, review themes on little marker whiteboards (like the real decor), live 'MỞ CỬA / ĐÓNG CỬA' hanging sign from Lausanne time",
-   "effects": [
-    "magicui marquee (LED dish ticker under the lightbox)",
-    "magicui flickering-grid (LED-dot glow inside the lightbox)"
-   ],
-   "order_button": "yes (menu '+' bag + phở + base/sauce builder → wa.me WhatsApp take-away order with pick-up time and name; pay in store)",
-   "photos": "none — original SVG illustrations"
-  }
- ]
+  "_about": "Design registry for lausanne-web demos. The builder reads this before designing and appends one entry per new demo. A new demo must not repeat the archetype of the last 6 entries, and must differ from every entry in at least 4 of: archetype, nav, hero, palette_family, display_font, signature.",
+  "demos": [
+    {
+      "slug": "grin-et-cie",
+      "date": "2026-11-23",
+      "archetype": "classic-landing",
+      "nav": "top bar",
+      "hero": "giant type + cut-out product",
+      "palette_family": "blue/amber",
+      "display_font": "Gloock",
+      "body_font": "Work Sans",
+      "signature": "3D tilt hero + pinned horizontal product panels"
+    },
+    {
+      "slug": "maison-lecointre",
+      "date": "2026-11-24",
+      "archetype": "classic-landing",
+      "nav": "top bar",
+      "hero": "giant serif type + photo",
+      "palette_family": "cocoa/praline dark",
+      "display_font": "Fraunces",
+      "body_font": "Manrope",
+      "signature": "drag-to-spin Paris-Brest plate"
+    },
+    {
+      "slug": "retouches-et-couture",
+      "date": "2026-11-25",
+      "archetype": "classic-landing",
+      "nav": "top bar",
+      "hero": "giant serif type + photo",
+      "palette_family": "chalk/charcoal/red",
+      "display_font": "Bodoni Moda",
+      "body_font": "Karla",
+      "signature": "drag-the-hem trousers + tape-measure marquee"
+    },
+    {
+      "slug": "best-barber-lausanne",
+      "date": "2026-11-25",
+      "archetype": "classic-landing",
+      "nav": "top bar",
+      "hero": "condensed type + photo",
+      "palette_family": "bottle green/brass dark",
+      "display_font": "Big Shoulders Display",
+      "body_font": "Instrument Sans",
+      "signature": "draggable barber pole"
+    },
+    {
+      "slug": "cafe-contemplation",
+      "date": "2026-11-25",
+      "archetype": "object (postcard stack)",
+      "nav": "perforated stamp rail (right) / stamp strip (mobile bottom)",
+      "hero": "flippable illustrated postcard + rotating postmark",
+      "palette_family": "lake teal/apricot/cream",
+      "display_font": "Shrikhand",
+      "body_font": "Instrument Sans + Caveat",
+      "signature": "press-and-hold milk pour draws latte-art tulip",
+      "effects": [
+        "magicui spinning-text",
+        "magicui noise-texture"
+      ],
+      "order_button": "WhatsApp takeaway picker"
+    },
+    {
+      "slug": "epicerie-latine-lausanne",
+      "date": "2026-11-26",
+      "archetype": "shop-window",
+      "nav": "bus-line stops strip (fixed bottom desktop / sticky top mobile) with moving bus progress",
+      "hero": "illustrated CSS storefront: awning, painted window lettering, door with live open/closed sign",
+      "palette_family": "jungle green/marigold/hibiscus",
+      "display_font": "Bungee",
+      "body_font": "Figtree + Patrick Hand",
+      "signature": "tap shelf products to drop them into a kraft paper bag that builds the WhatsApp list",
+      "effects": [
+        "magicui striped-pattern",
+        "magicui marquee"
+      ],
+      "order_button": "WhatsApp shopping-list picker"
+    },
+    {
+      "slug": "boucherie-de-cour",
+      "date": "2026-11-26",
+      "archetype": "menu-board",
+      "nav": "steel meat-hook rail with hanging enamel tags (sticky, sideways-scroll on mobile)",
+      "hero": "wooden-framed chalk slate with chalk-lettered name + side 'Aujourd'hui' slate with live open/closed",
+      "palette_family": "slate/chalk/butcher red",
+      "display_font": "Cabin Sketch",
+      "body_font": "Public Sans + Kalam",
+      "signature": "butcher's dial scale: drag the needle to set grams, builds a list to read out on the phone",
+      "effects": [
+        "magicui highlighter",
+        "magicui blur-fade"
+      ],
+      "order_button": "Call to order (landline tel:) + list-to-dictate picker"
+    },
+    {
+      "slug": "cordonnerie-de-la-sallaz",
+      "date": "2026-11-27",
+      "archetype": "scrollytelling",
+      "nav": "left-gutter waxed-thread stitch line with knot links (desktop) / stitched progress bar + step label (mobile)",
+      "hero": "pinned workshop stage: line-drawn worn shoe on pattern grid + embossed leather label, hero text as first step card",
+      "palette_family": "veg-tan/oxblood/cobalt stitch",
+      "display_font": "Alfa Slab One",
+      "body_font": "Bricolage Grotesque",
+      "signature": "scroll repairs one shoe in 6 steps (diagnose, resole, heel, welt stitch, polish, ticket) + rub-to-polish shine meter",
+      "effects": [
+        "magicui scroll-progress",
+        "magicui text-reveal"
+      ],
+      "order_button": "WhatsApp repair-request picker (item + problem + day)"
+    },
+    {
+      "slug": "fleurs-de-saint-roch",
+      "date": "2026-11-27",
+      "archetype": "index-list",
+      "nav": "swinging kraft gift-tag button (fixed top-right) opening a full-screen typographic sommaire overlay",
+      "hero": "giant serif typographic index of occasions/flowers; desktop hover = photo card follows cursor, tap = inline photo panel",
+      "palette_family": "paper/stem green/poppy",
+      "display_font": "Instrument Serif",
+      "body_font": "Hanken Grotesk",
+      "signature": "tap stems to grow an SVG bouquet in kraft paper + write the gift card live, builds a summary to read out when calling",
+      "effects": [
+        "magicui word-rotate",
+        "magicui number-ticker"
+      ],
+      "order_button": "Call to order (landline tel:) + bouquet composer summary"
+    },
+    {
+      "slug": "chez-yin-renens",
+      "date": "2026-11-30",
+      "archetype": "immersive-3d",
+      "nav": "the 3D lazy Susan itself (drag/arrows) + porcelain-disc chapter chips (floating bottom-left desktop / sticky strip mobile)",
+      "hero": "full-bleed three.js round family table with a turntable of 6 dishes, one per chapter; content card docked right",
+      "palette_family": "celadon/soy-black/chilli",
+      "display_font": "Young Serif",
+      "body_font": "Onest",
+      "signature": "spin the lazy Susan with inertia and detents; the dish in front steams and opens its chapter; takeaway picks drop little boxes on the table and build a list to read out on the phone",
+      "effects": [
+        "magicui particles (steam, three.js points)",
+        "magicui hyper-text"
+      ],
+      "order_button": "Call to order (landline tel:) + takeaway list picker"
+    },
+    {
+      "slug": "atelier-de-jong-photographie",
+      "date": "2026-11-30",
+      "archetype": "bento",
+      "nav": "film-edge frame-number strip with sprocket holes (sticky, sideways-scroll on mobile); numbers open frames",
+      "hero": "2x2 dark contact-sheet frame: wide Syne wordmark circled in china-marker yellow + illustrated Léman negative",
+      "palette_family": "darkroom black/film-base orange/china-marker yellow",
+      "display_font": "Syne",
+      "body_font": "Schibsted Grotesk + Reenie Beanie + Space Mono",
+      "signature": "photographer's loupe over a contact sheet of colour negatives: reveals the magnified positive (pointer on desktop, draggable on phones); frames open as 'agrandissement' dialogs over a safelight-red backdrop",
+      "effects": [
+        "magicui lens",
+        "magicui typing-animation (date-imprint stamp)"
+      ],
+      "order_button": "WhatsApp appointment picker (service chips + detail + when)"
+    },
+    {
+      "slug": "la-cour-interieure",
+      "date": "2026-12-01",
+      "archetype": "neighbourhood-map",
+      "nav": "cartographic legend key (fixed bottom-right desktop) / compass button opening a legend sheet (mobile); numbered map pins",
+      "hero": "full-bleed illustrated SVG plan of the hidden courtyard (two doors n°8, mats, reformer, mural) with ripple pins + map title cartouche bottom-left",
+      "palette_family": "stucco/ink green/terracotta",
+      "display_font": "Unbounded",
+      "body_font": "Nunito",
+      "signature": "drag the reformer carriage along its rail (springs stretch) to pick a weekly class, builds the WhatsApp booking; bonus: ring the right bell of the two n°8 doors",
+      "effects": [
+        "magicui ripple",
+        "magicui morphing-text"
+      ],
+      "order_button": "WhatsApp class picker (reformer carriage) + initiation request",
+      "status": "removed 2026-12-01: owner asked, business closed. Never contact again."
+    },
+    {
+      "slug": "garage-de-sevelin",
+      "date": "2026-12-01",
+      "archetype": "split-screen",
+      "nav": "H-pattern gear gate (1-5 + R) in the fixed dashboard panel; knob slides to current chapter; phones: round gear-knob button opens the gate",
+      "hero": "fixed night dashboard half: SVG speedometer (needle follows scroll, gear-labelled) + 24-h hours tachometer with today's real opening band and live time, LCD with open/closed; name in wide caps on the paper half; photoreal pass: chrome-bezel glass gauges over a dimmed Unsplash dashboard photo",
+      "palette_family": "night dash/amber/signal red/workshop paper",
+      "display_font": "Michroma",
+      "body_font": "Barlow + Barlow Condensed",
+      "signature": "tap the warning lights on your own dashboard (+ symptoms) to light them on the site's cluster and build a note to read out on the phone",
+      "effects": [
+        "magicui retro-grid (CSS road under the cluster)",
+        "magicui border-beam (call card)"
+      ],
+      "order_button": "Call for an appointment (landline tel:) + warning-light note builder",
+      "photos": "5 Unsplash (labelled): night dashboard backdrop, workshop lift, cluster close-up, two mechanics, SUV in garage"
+    },
+    {
+      "slug": "gustoso-renens",
+      "date": "2026-12-02",
+      "archetype": "app",
+      "nav": "phone-app bottom tab bar with raised wood-oven button (mobile) / left icon rail with oven button (tablet+desktop); order lives in a bottom sheet / right drawer / sticky third pane",
+      "hero": "app home card: Italian greeting by time, live open/closed pill, giant Bagel Fat One wordmark, SVG Neapolitan pizza with ingredient chips orbiting it, WhatsApp + call buttons, fact chips",
+      "palette_family": "night aubergine/San Marzano/yellow tomato/burrata",
+      "display_font": "Bagel Fat One",
+      "body_font": "Outfit",
+      "signature": "tap + on an SVG pizza drawn from its real ingredients: it rides a wooden peel into the domed oven in the tab bar/rail, the oven fire glows hotter per pizza, and the sheet builds the French WhatsApp order",
+      "effects": [
+        "magicui orbiting-circles (ingredients around hero pizza)",
+        "magicui shine-border (WhatsApp buttons)"
+      ],
+      "order_button": "WhatsApp order sheet (wa.me/41779833223), takeaway / delivery tbc, time, name; pay in store",
+      "photos": "none — original SVG illustrations"
+    },
+    {
+      "slug": "la-fermiere-lausanne",
+      "date": "2026-12-02",
+      "archetype": "magazine",
+      "nav": "running magazine folio: fixed bottom page-number bar (1 Une … 7 Pratique, active page underlined red); phones: folio pill 'n/7 · page' with ‹ › and a sommaire sheet + call button",
+      "hero": "printed magazine cover on newsprint: giant Abril Fatface masthead, issue strip (N° 86 = house number), SVG dairy still-life (cut wheel, wedge, yoghurt jar, cream jug, cheese wire), cover lines, red 'depuis 2001' roundel, barcode of the phone number",
+      "palette_family": "newsprint cream/pasture green/Swiss red/rind brown/butter",
+      "display_font": "Abril Fatface",
+      "body_font": "Newsreader (+ Work Sans labels)",
+      "signature": "centre-spread 'frise d'affinage': drag the cheese wire along a 4→30+ month timeline; the SVG wedge's paste and rind darken, holes fade, crystals appear and sparkle, tasting note changes; 'Noter' adds the piece (+ classified-ad items) to a list to read out on the phone",
+      "effects": [
+        "magicui sparkles-text (crystals on wedge + word 'cristaux')",
+        "magicui progressive-blur (page edge above the folio bar)"
+      ],
+      "order_button": "call-to-order (landline, no WhatsApp)"
+    },
+    {
+      "slug": "lili-and-co-lausanne",
+      "date": "2026-12-03",
+      "archetype": "poster",
+      "nav": "tear-off flyer fringe: paper tabs with vertical text hanging under the pinned poster (desktop) / fixed dashed-edge fringe strip of 5 tabs (mobile)",
+      "hero": "riso-printed street poster: giant stretched Anybody 'LILI & CO' in blue with pink misregistration over a canvas of flowing hair strands, yellow 5,0 seal, masking-tape mock-up banner",
+      "palette_family": "riso fluo pink/riso blue/paper/sun yellow on charcoal wall",
+      "display_font": "Anybody",
+      "body_font": "Albert Sans",
+      "signature": "comb the poster: pointer/finger parts canvas hair strands with spring physics, shade chips recolour them (Naturel/Balayage/Full Blonde) and show the real service price; scrolling peels each of 4 stacked posters from the bottom-right corner with real fold geometry; last poster has tear-off phone tabs",
+      "effects": [
+        "magicui aurora-text ('Head Spa')",
+        "magicui scroll-based-velocity (service ribbons)"
+      ],
+      "order_button": "Call for an appointment (landline tel:) + link to their real Salonkee booking page",
+      "photos": "none — canvas/CSS/type only"
+    },
+    {
+      "slug": "la-guinguette-de-vidy",
+      "date": "2026-12-03",
+      "archetype": "scrollytelling",
+      "nav": "sun-dial time rail: vertical hour ruler 12h→22h30 with a sun knob that turns into a moon (fixed right, desktop) / bottom clock pill with ticking time, step name, sun track, ‹ › and weather button (mobile)",
+      "hero": "pinned full-bleed illustrated SVG lakeside stage at noon (linden canopy, Léman + Chablais, striped kiosk, transats, A-frame sign) with giant Rammetto One 'La Guinguette de Vidy' painted across the sky",
+      "palette_family": "Léman blue/linden green/terrace sand/sunset coral/bulb yellow/night ink",
+      "display_font": "Rammetto One",
+      "body_font": "DM Sans",
+      "signature": "scrolling is the clock: the sun arcs and sets over the lake, sky/lake/mountains/terrace recolour noon→golden hour→night, linden shadows stretch, string lights switch on at 20:30, stars and moon rise; weather switch rolls in clouds and rain, flips the A-frame sign to 'Fermé si pluie' and pulses the 'Ouvert aujourd'hui ? WhatsApp' button",
+      "effects": [
+        "magicui light-rays (sun shafts through the lime leaves, fade at dusk)",
+        "magicui number-ticker (spring clock in the time rail)"
+      ],
+      "order_button": "WhatsApp question 'Ouvert aujourd'hui ?' (contact only, no ordering)"
+    },
+    {
+      "slug": "buonissimo-lausanne",
+      "date": "2026-12-04",
+      "archetype": "object (deli take-a-number ticket strip)",
+      "nav": "wall-mounted LED 'Nous servons le n°' sign with 7-segment digits + ‹ › (fixed top-left desktop) / fixed bottom LED bar with ‹ n° › and call button (tablet & phone); digits follow the ticket in view",
+      "hero": "red SVG take-a-number dispenser on a white subway-tile wall with a tricolour tile frieze; ticket N° 01 below with stacked Bowlby One 'BUONIS/SIMO !!!' and a 'Tirez un numéro' pull tab",
+      "palette_family": "Napoli red/ticket paper/basil/subway-tile white/LED red on black",
+      "display_font": "Bowlby One",
+      "body_font": "Libre Franklin + Space Mono",
+      "signature": "pull a number from the dispenser: a paper ticket stub drops out of the slot, the LED counter dings to the next number and the page glides to that perforated ticket (8 tickets = 8 chapters); reheating-tips chips on ticket 06",
+      "effects": [
+        "magicui dot-pattern (LED matrix behind the counter digits)",
+        "magicui glare-hover (glossy sheen sweeping across the paper tickets)"
+      ],
+      "order_button": "no WhatsApp (landline only) — 'Appeler pour commander' tel: buttons + traiteur mailto"
+    },
+    {
+      "slug": "ours-cantini",
+      "date": "2026-12-04",
+      "archetype": "bento (workshop shadow board / tool wall)",
+      "nav": "bike rear cassette: 7 sprockets of decreasing size with a sliding chain link (fixed bottom-centre pill on desktop / full-width bottom bar with call button on phones); each cog lifts the matching tool",
+      "hero": "cream enamel workshop sign screwed onto a perforated hardboard pegboard: 'Aux cycles et motos de' + huge red Saira Stencil 'l'Ours' with an original bear-head glyph, odometer 'depuis 1986' and a yellow open/closed hang-tag",
+      "palette_family": "hardboard brown/garage teal/shadow-board yellow/oil black/enamel red",
+      "display_font": "Saira Stencil One",
+      "body_font": "Archivo + Space Mono",
+      "signature": "take a tool off its hook: the SVG tool (spanner, pliers, pump, screwdriver, oil can, tape measure, padlock) swings off and leaves its painted yellow silhouette; the tile spans the board and shows a chalk job card; Dymo-style label tape names each tool; hours drawn as a tape-measure scale",
+      "effects": [
+        "magicui magic-card (workshop-lamp spotlight following the pointer across the pegboard)",
+        "magicui number-ticker (odometer rolling up to 1986)"
+      ],
+      "order_button": "no WhatsApp (landline only) — 'Appeler pour un rendez-vous' tel: buttons"
+    },
+    {
+      "slug": "la-perle-de-bethusy",
+      "date": "2026-12-08",
+      "archetype": "split-screen (oven panel with copper tepsi / flour-dusted chapters)",
+      "nav": "7 copper tokens set around the tepsi rim with a knife hand swinging to the active chapter (fixed left panel, desktop) / round floating tepsi dial bottom-right opening a radial sheet + call pill (tablet & phone)",
+      "hero": "sheet of raw dough (canvas blob) lying over the giant Yeseva One name on cream paper; rub/drag to stretch it thin until 'La Perle de Béthusy' reads through; oven-dark panel with copper tray of dough on the left",
+      "palette_family": "oven charcoal/tepsi copper/phyllo cream/crust gold/ajvar red/spinach",
+      "display_font": "Yeseva One",
+      "body_font": "Rethink Sans",
+      "signature": "stretch the dough to read the name through it; the round tepsi recomposes per chapter (dough → spiral burek → baklava diamonds → loaves & croissants → shared burek with wedges cut out → your own plateau → 24-h clock of today's opening band); 'Votre plateau' qty picker places items on the tray and builds a French order list to read on the phone",
+      "effects": [
+        "magicui spinning-text (product names circling the tray rim)",
+        "magicui blur-fade (chapter reveals)"
+      ],
+      "order_button": "no WhatsApp (021 landline) — 'Appeler pour commander' tel: buttons + plateau list builder with copy button; pay in store",
+      "photos": "none — original SVG/canvas illustrations"
+    },
+    {
+      "slug": "cave-de-cour",
+      "date": "2026-12-08",
+      "archetype": "neighbourhood-map (regional 'carte des vins' of the Léman shore)",
+      "nav": "Swiss yellow wine-route signpost cluster on a steel pole with 7 arrow plates (fixed top-right over the map) collapsing to one signpost 'Itinéraire' button + bottom sheet of plates after the hero and on tablet/phone, plus floating call pill",
+      "hero": "full-bleed engraved-style SVG map Morges → Lausanne → Lavaux → Vevey on cadastral paper with contour lines, hatched Lavaux terraces, horizontal-hatched lake, compass rose, 4 teardrop pins opening label popovers; cream wine-label cartouche bottom-left with IM Fell English SC name; sideways-scrollable map on phones",
+      "palette_family": "cadastral paper/lie-de-vin/Léman slate/vine green/chasselas gold/signpost yellow",
+      "display_font": "IM Fell English SC",
+      "body_font": "Familjen Grotesk + IM Fell English italic",
+      "signature": "swirl the glass: draw circles in an SVG wine glass and the wine tilts, climbs the bowl and leaves tears running down; colour chips (blanc/rosé/rouge/sur conseil) recolour the wine and build a French order note to read out on the phone; hours drawn as a weekly 8h–20h ruler with hatched 'à confirmer' slots",
+      "effects": [
+        "magicui striped-pattern (Lavaux vineyard terraces)",
+        "magicui number-ticker ('plus de 35 ans')"
+      ],
+      "order_button": "no (landline → 'Appeler pour commander' + order note builder)"
+    },
+    {
+      "slug": "cad-cafe-lausanne",
+      "date": "2026-12-09",
+      "archetype": "index-list (the whole site is one numbered typographic menu list 01–20, info rows included)",
+      "nav": "round saucer button fixed bottom-left (bottom-centre on phones) fanning out 5 chapter chips (Tasses / Cookies / À table / Pratique / Appeler)",
+      "hero": "giant DM Serif 'CAD' wordmark + italic 'café' and line-shadow 'l'art de ralentir' on the left; top-down SVG cup on its saucer on the right that you pour into",
+      "palette_family": "vert d'eau/bottle teal/milk foam/espresso/pistachio/lemon",
+      "display_font": "DM Serif Display",
+      "body_font": "Plus Jakarta Sans",
+      "signature": "latte-art pour: press and hold the cup — milk streams in, tulip layers stack, and only a slow, full hold turns into a heart; let go early and you get a plain flat white ('l'art de ralentir'); hover preview 'cup window' following the pointer over list rows",
+      "effects": [
+        "magicui line-shadow-text ('ralentir' motto)",
+        "magicui noise-texture (crema grain + page grain)"
+      ],
+      "order_button": "yes (cookie-box / table picker → wa.me WhatsApp message)"
+    },
+    {
+      "slug": "latelier-cafe-galerie-lausanne",
+      "date": "2026-12-09",
+      "archetype": "shop-window (one long gallery wall / cimaise you walk along sideways; vertical stack on phones; each chapter a framed cut-paper painting + museum wall label)",
+      "nav": "museum audioguide device: LCD 'N° 03 · Tartines' + keypad 1–8 + call/straighten keys (fixed bottom-left desktop) / bottom audioguide bar with ‹ LCD › and call, LCD opens a keypad sheet (tablet & phone)",
+      "hero": "giant hyphen-spaced Caprasimo 'L'A-T-E-L-I-E-R' painted on the gallery wall with red dashes, a crooked pine frame hanging from it on two wires holding a cut-paper still life (window, plant, cappuccino, tartine, mustard cushion) + museum cartel with call button",
+      "palette_family": "gallery wall cream/pine frame/cushion tomato/teal/mustard",
+      "display_font": "Caprasimo",
+      "body_font": "Hanken Grotesk",
+      "signature": "accrochage: every picture hangs crooked; drag it (or tap / arrow keys) level with a spirit-level bubble, it clicks plumb and gets a red 'sold' dot; the audioguide counts 'D'aplomb n/7' and when all hang straight gallery spotlights switch on for the vernissage",
+      "effects": [
+        "magicui highlighter (marker strokes on cartel keywords)",
+        "magicui scroll-progress (brass picture rail fills as you walk the wall)"
+      ],
+      "order_button": "no (landline only — call buttons, 'Appeler pour réserver' for Sunday brunch)"
+    },
+    {
+      "slug": "saigon686-lausanne",
+      "date": "2026-12-10",
+      "archetype": "menu-board (glowing Saigon street-stall signboard at night: red lightbox sign + one lacquered rice-paper board of numbered dish columns with dotted leaders, items expand, '+' fills a take-away bag)",
+      "nav": "blue enamel Saigon house-number plates '686/1 … 686/6' screwed down a dark alley-wall rail (fixed left, desktop) / bottom strip of plates with a pinned 'Commander' plate + bag counter (tablet & phone)",
+      "hero": "red neon-lit lightbox sign with giant Anton 'SAIGON686' (686 in yellow) over a flickering yellow LED-dot grid, black LED ticker of dish names below; SVG xe đẩy street cart with conical hat, steaming pot and plastic stools beside the intro",
+      "palette_family": "night alley/lacquer red/sign yellow/house-plate blue/herb green/rice paper",
+      "display_font": "Anton",
+      "body_font": "Be Vietnam Pro + Patrick Hand",
+      "signature": "season your phở 'comme au Sud': tap or drag bean sprouts, herbs and chilli from the side plate into a top-down SVG bowl, they drop onto the broth, steam thickens, 'Remuer' swirls them, and the dressed bowl goes into the WhatsApp bag; plus base×sauce chip builder for the sauce dishes, review themes on little marker whiteboards (like the real decor), live 'MỞ CỬA / ĐÓNG CỬA' hanging sign from Lausanne time",
+      "effects": [
+        "magicui marquee (LED dish ticker under the lightbox)",
+        "magicui flickering-grid (LED-dot glow inside the lightbox)"
+      ],
+      "order_button": "yes (menu '+' bag + phở + base/sauce builder → wa.me WhatsApp take-away order with pick-up time and name; pay in store)",
+      "photos": "none — original SVG illustrations"
+    }
+  ]
 }
