@@ -370,6 +370,22 @@
       ],
       "order_button": "yes (menu '+' bag + phở + base/sauce builder → wa.me WhatsApp take-away order with pick-up time and name; pay in store)",
       "photos": "none — original SVG illustrations"
+    },
+    {
+      "slug": "kanpai-lausanne",
+      "date": "2026-12-10",
+      "archetype": "object (the whole page is one sealed bubble-tea cup seen from the side: printed lid film on top, then foam, tea, floating snacks and a tapioca-pearl bottom layer)",
+      "nav": "fat striped straw fixed beside the cup with a pearl sliding as scroll progress + 4 layer stops (desktop) / horizontal straw bar + WhatsApp at the bottom (mobile)",
+      "hero": "round printed sealing film (opercule) with circular text ring and flipping 'cheers' words; 'Percer l'opercule' drops a straw that tears the film open",
+      "palette_family": "taro lilac/strawberry seal pink/milk tea/brown sugar/matcha straw/cream",
+      "display_font": "Dela Gothic One",
+      "body_font": "M PLUS Rounded 1c",
+      "signature": "pierce-the-seal straw + drink composer (tea, sugar % slider, ice, quantity, snacks) whose mini cup refills, adds ice and pearls live and writes the WhatsApp order",
+      "effects": [
+        "magicui text-3d-flip (Santé!/Kanpai!/Cheers! flipping on the seal)",
+        "magicui ripple (rings spreading from the pierce point)"
+      ],
+      "order_button": "whatsapp (076 405 47 66, composer builds the message)"
     }
   ]
 }
