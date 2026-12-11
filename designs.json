@@ -386,6 +386,22 @@
         "magicui ripple (rings spreading from the pierce point)"
       ],
       "order_button": "whatsapp (076 405 47 66, composer builds the message)"
+    },
+    {
+      "slug": "adna-lausanne",
+      "date": "2026-12-11",
+      "archetype": "scrollytelling (the whole meal told on one injera: it cooks on the mitad, stews are ladled on, veg dishes join, rolls for sharing, then it shrinks away for the coffee tray)",
+      "nav": "embroidered tibeb ribbon (woven zigzag border of a netsela shawl) fixed along the top edge with 7 geometric woven motifs = chapters, label tag under the active motif, mock-up banner as a stitched cloth label on its left (desktop) / same ribbon fixed at the bottom with a round call button (tablet & phone)",
+      "hero": "huge top-down injera on its dark clay mitad, cropped off the right edge, its little 'eyes' bubbling open on load under a warm backlight glow; giant Ultra 'Adna.' (magenta dot) overlapping it; morphing 'Selam · Bienvenue · Welcome'",
+      "palette_family": "teff cream/berbere red/mesob magenta/basket indigo/turmeric/roast coffee",
+      "display_font": "Ultra",
+      "body_font": "Figtree",
+      "signature": "build your shared platter: tap + on real menu dishes and each is ladled onto the live injera (procedural stew blobs with texture per dish: okra rings, green chilli strips, lentils, spinach…), filling dashed slots; writes a French booking note to read out on the phone; bonus: pour 6 cups × 3 rounds from a tilting clay jebena",
+      "effects": [
+        "magicui morphing-text (Selam/Bienvenue/Welcome greeting)",
+        "magicui backlight (saturated glow under the injera disc)"
+      ],
+      "order_button": "no (landline only) — 'Appeler pour réserver' tel: buttons + platter note"
     }
   ]
 }

@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Adna — restaurant-café érythréen, Lausanne (maquette)</title>
+<meta name="description" content="Maquette proposée par Felix Hancock — site non officiel. Cuisine érythréenne et éthiopienne, Route Aloys-Fauquez 7, Lausanne.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --teff:#F1E6D0; --teff2:#E7D7B6; --paper:#FBF6EC;
+  --berbere:#9E2F1C; --magenta:#B4306B; --indigo:#2E3A7A; --turmeric:#E2A62B; --coffee:#24160F;
+  --ink:#2B1D16; --muted:#6B5546; --line:rgba(36,22,15,.14);
+  --rib:58px;
+  --display:'Ultra',Georgia,serif; --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--teff);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- tibeb ribbon (nav) ---------- */
+.ribbon{position:fixed;left:0;right:0;top:0;height:var(--rib);z-index:50;display:flex;align-items:center;gap:14px;padding:0 14px;
+  background:var(--indigo);color:var(--paper);box-shadow:0 2px 0 var(--turmeric),0 6px 18px rgba(36,22,15,.18)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;left:0;right:0;height:7px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Cpath d='M0 7 7 0l7 7z' fill='%23E2A62B'/%3E%3Cpath d='M3.5 7 7 3.5 10.5 7z' fill='%23B4306B'/%3E%3C/svg%3E") repeat-x}
+.ribbon::before{top:0;transform:scaleY(-1)}
+.ribbon::after{bottom:0}
+.tag{flex:0 1 220px;font-size:11.5px;line-height:1.25;font-weight:600;background:var(--paper);color:var(--coffee);padding:5px 10px 5px 12px;border-radius:3px;
+  border:1px dashed rgba(36,22,15,.45);box-shadow:0 0 0 3px var(--paper)}
+.motifs{flex:1;display:flex;justify-content:center;gap:4px;list-style:none;margin:0;padding:0}
+.motifs button{position:relative;width:44px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.motifs svg{width:28px;height:28px;transition:transform .25s}
+.motifs svg *{fill:none;stroke:var(--paper);stroke-width:2.2;stroke-linejoin:round}
+.motifs button[aria-current="step"] svg{transform:scale(1.15)}
+.motifs button[aria-current="step"] svg *{stroke:var(--turmeric)}
+.motifs button[aria-current="step"] svg .f{fill:var(--magenta)}
+.motifs .lbl{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--turmeric);color:var(--coffee);padding:3px 8px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s}
+.motifs button[aria-current="step"] .lbl,.motifs button:hover .lbl,.motifs button:focus-visible .lbl{opacity:1}
+.rib-end{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.lang{display:flex;border:1.5px solid var(--paper);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;color:var(--paper)}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--indigo)}
+.rib-call{display:inline-flex;align-items:center;gap:7px;background:var(--turmeric);color:var(--coffee);text-decoration:none;font-weight:800;font-size:14px;padding:8px 13px;border-radius:999px}
+.rib-call svg{width:16px;height:16px}
+.toplabel{display:none}
+
+/* ---------- story / scrollytelling ---------- */
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;padding-top:var(--rib)}
+.steps{grid-column:1;grid-row:1;position:relative;z-index:3;padding:0 0 0 clamp(20px,5vw,80px)}
+.stage{grid-column:2;grid-row:1;position:sticky;top:var(--rib);height:calc(100vh - var(--rib));height:calc(100svh - var(--rib));overflow:hidden;z-index:1}
+.stage svg.plate{position:absolute;top:50%;left:2%;height:min(112%, 128vw * .52);aspect-ratio:1;transform:translateY(-50%)}
+.step{min-height:calc(100vh - var(--rib));min-height:calc(100svh - var(--rib));display:flex;flex-direction:column;justify-content:center;padding:56px clamp(16px,3vw,48px) 56px 0;max-width:640px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--berbere);margin:0 0 12px}
+.num{display:inline-flex;align-items:center;gap:10px}
+.num b{font-family:var(--display);font-weight:400;font-size:15px;width:34px;height:34px;display:grid;place-items:center;background:var(--indigo);color:var(--paper);border-radius:50%;letter-spacing:0}
+h1,h2{font-family:var(--display);font-weight:400;line-height:.95;margin:0;color:var(--coffee)}
+h1{font-size:clamp(110px,18vw,300px);letter-spacing:-.02em;line-height:.85;margin-left:-.04em;position:relative;z-index:4;width:max-content;max-width:150%}
+h1 .dot{color:var(--magenta)}
+h2{font-size:clamp(36px,4.4vw,64px);margin-bottom:18px}
+h2 em{font-style:normal;color:var(--berbere)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:36ch;margin:18px 0 0}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:14.5px}
+
+/* morphing greeting — Effect adapted from Magic UI (MIT), see /assets/vendor/LICENSE-magicui.txt */
+.morph{position:relative;height:1.15em;font-family:var(--display);font-size:clamp(28px,3.2vw,46px);color:var(--magenta);margin-top:14px;filter:url(#threshold) blur(.5px);width:12ch}
+.morph span{position:absolute;left:0;top:0;white-space:nowrap}
+.morph .static{position:static}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--coffee);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;background:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--coffee);cursor:pointer;background:transparent;font-size:16px}
+.btn.pri{background:var(--berbere);border-color:var(--berbere);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+.hint{margin-top:26px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hint i{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:inline-block;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:4px;width:4px;height:6px;margin-left:-2px;border-radius:2px;background:var(--muted);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(7px);opacity:0}}
+
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px;max-width:520px}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:var(--indigo)}
+.facts span{font-size:13.5px;color:var(--muted)}
+
+/* dish rows */
+.dishes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:560px}
+.dish{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px 10px 9px 12px}
+.dish .sw{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 0 0 2px var(--teff2)}
+.dish h3{font-size:16px;margin:0;line-height:1.2}
+.dish h3 small{font-weight:600;color:var(--muted);font-size:13px;margin-left:6px}
+.dish p{font-size:13.5px;color:var(--muted);margin:2px 0 0;line-height:1.35}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--coffee);background:transparent;font-weight:800;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.qty button.add{background:var(--coffee);color:var(--paper)}
+.qty output{min-width:18px;text-align:center;font-weight:800}
+.qty button:disabled{opacity:.3;cursor:default}
+.note-hint{font-size:13.5px;color:var(--muted);margin-top:12px}
+
+/* review themes */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px;max-width:600px;align-items:start}
+.theme{background:var(--paper);border-radius:4px;padding:16px 16px 14px;border-top:6px solid var(--magenta);position:relative}
+.theme:nth-child(2){border-color:var(--turmeric)} .theme:nth-child(3){border-color:var(--indigo)} .theme:nth-child(4){border-color:var(--berbere)}
+.theme b{display:block;font-size:16.5px;margin-bottom:4px}
+.theme p{font-size:14.5px;margin:0;color:var(--muted)}
+
+/* coffee */
+.pour-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.rounds{display:flex;gap:6px}
+.rounds span{width:14px;height:14px;border-radius:50%;border:2px solid var(--coffee)}
+.rounds span.on{background:var(--coffee)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px;align-items:start;max-width:620px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 8px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--berbere)}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;margin-bottom:8px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.status.open::before{background:#3E8E41;box-shadow:0 0 0 4px rgba(62,142,65,.18)}
+.status.closed::before{background:var(--berbere)}
+table.hours{width:100%;border-collapse:collapse;font-size:14px}
+.hours td{padding:4px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.hours td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:800;color:var(--indigo)}
+.mapbox{grid-column:1/-1;height:260px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.platter-note{grid-column:1/-1;background:var(--coffee);color:var(--paper);border-radius:14px;padding:16px}
+.platter-note h3{color:var(--turmeric)}
+.platter-note blockquote{margin:6px 0 12px;font-size:15.5px;line-height:1.45;border-left:3px solid var(--turmeric);padding-left:12px}
+.persons{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px}
+.persons button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--paper);background:transparent;color:var(--paper);font-weight:800;cursor:pointer}
+.platter-note .btn{border-color:var(--paper);color:var(--paper);padding:10px 16px;font-size:15px}
+.platter-note .btn.pri{background:var(--turmeric);border-color:var(--turmeric);color:var(--coffee)}
+
+/* stage SVG states */
+.plate .inj{transform-origin:0 0;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.stage[data-step="5"] .inj{transform:translate(28px,30px) scale(.34)}
+.plate .eye{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0}
+.plate.cooked .eye{animation:pop .5s ease-out forwards}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.35);opacity:.9}100%{transform:scale(1);opacity:.75}}
+.plate .ghost{opacity:0;transition:opacity .4s}
+.stage[data-step="2"] .ghost.show,.stage[data-step="3"] .ghost.show{opacity:1}
+.plate .rolls g{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6);transition:opacity .4s,transform .5s}
+.stage[data-step="4"] .rolls g{opacity:1;transform:scale(1)}
+.plate .coffee{opacity:0;transition:opacity .6s .2s;pointer-events:none}
+.stage[data-step="5"] .coffee{opacity:1}
+.plate .dish-g{transform-box:fill-box;transform-origin:center;animation:ladle .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes ladle{0%{transform:scale(.2) translateY(-60px);opacity:0}100%{transform:none;opacity:1}}
+.plate .jebena{transform-origin:660px 840px;transition:transform .35s}
+.plate .jebena.tilt{transform:rotate(-14deg)}
+.plate .stream{stroke-dasharray:400;stroke-dashoffset:400}
+.plate .stream.on{animation:stream .7s ease-in forwards}
+@keyframes stream{0%{stroke-dashoffset:400;opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-400;opacity:0}}
+.plate .fill{transition:transform .6s .25s;transform-box:fill-box;transform-origin:bottom}
+.caption{position:absolute;left:clamp(14px,3vw,36px);bottom:22px;z-index:2;background:var(--paper);border:1.5px solid var(--coffee);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;max-width:calc(100% - 28px)}
+.caption .ill{font-weight:500;color:var(--muted)}
+
+/* footer */
+footer{background:var(--coffee);color:var(--teff);padding:56px clamp(20px,5vw,80px) 110px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 0h24L12 12z' fill='%232E3A7A'/%3E%3Cpath d='M6 0h12l-6 6z' fill='%23E2A62B'/%3E%3C/svg%3E") repeat-x}
+footer .big{font-family:var(--display);font-size:clamp(54px,9vw,120px);line-height:.9;color:var(--turmeric);margin:0 0 18px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px;align-items:start}
+.fgrid b{display:block;color:var(--turmeric);margin-bottom:4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+footer small{display:block;margin-top:30px;opacity:.7;font-size:13px;max-width:70ch}
+
+/* ---------- tablet & phone ---------- */
+@media (max-width:899px){
+  :root{--rib:60px}
+  .toplabel{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--indigo);color:var(--paper)}
+  .toplabel .tag{flex:1 1 auto;min-width:0;font-size:12px}
+  .toplabel .lang{flex:0 0 auto}
+  .motifs button[aria-current="step"] .lbl{opacity:0}
+  .motifs button:hover .lbl,.motifs button:focus-visible .lbl{opacity:1}
+  .ribbon{top:auto;bottom:0;padding:0 8px 0 10px;padding-bottom:env(safe-area-inset-bottom);height:calc(var(--rib) + env(safe-area-inset-bottom));gap:8px}
+  .ribbon .tag,.ribbon .lang{display:none}
+  .motifs{justify-content:flex-start;gap:0}
+  .motifs button{width:38px}
+  .motifs svg{width:24px;height:24px}
+  .motifs .lbl{top:auto;bottom:calc(100% + 10px)}
+  .rib-call{padding:0;width:46px;height:46px;justify-content:center}
+  .rib-call span{display:none}
+  .story{display:block;padding-top:0}
+  .stage{position:sticky;top:0;height:44vh;height:44svh;background:var(--teff);border-bottom:2px solid var(--coffee);z-index:5}
+  .stage svg.plate{left:50%;height:100%;transform:translate(-50%,-50%)}
+  .caption{bottom:10px;font-size:12px;padding:4px 10px}
+  .steps{padding:0 16px}
+  .step{min-height:auto;padding:44px 0 52px;justify-content:flex-start}
+  .step:first-child{padding-top:24px}
+  h1{font-size:clamp(84px,25vw,190px);max-width:100%}
+  .themes,.visit,.facts{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  footer{padding-bottom:calc(var(--rib) + 40px)}
+}
+@media (max-width:899px) and (min-width:600px){
+  .themes,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .visit{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .plate .eye{transform:none;opacity:.75}
+  .morph{filter:none}
+}
+</style>
+</head>
+<body>
+
+<div class="toplabel">
+  <div class="tag"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></div>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+
+<nav class="ribbon" aria-label="Chapitres">
+  <div class="tag"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></div>
+  <ul class="motifs">
+    <li><button type="button" data-go="0" aria-current="step"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 25 14 14 25 3 14z"/><path class="f" d="M14 10l4 4-4 4-4-4z"/></svg><span class="lbl"><span data-fr>Selam</span><span data-en>Selam</span></span><span class="sr">Accueil</span></button></li>
+    <li><button type="button" data-go="1"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><circle class="f" cx="14" cy="14" r="3"/></svg><span class="lbl">Injera</span><span class="sr">Injera</span></button></li>
+    <li><button type="button" data-go="2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 20 8.5 9 14 20 19.5 9 25 20"/><path class="f" d="M11 20h6l-3-6z"/></svg><span class="lbl"><span data-fr>Mijotés</span><span data-en>Stews</span></span><span class="sr">Mijotés</span></button></li>
+    <li><button type="button" data-go="3"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 21 14 14 25 7 14z"/><path class="f" d="M14 9l3 5-3 5-3-5z"/><path d="M3 14h4M21 14h4"/></svg><span class="lbl"><span data-fr>Végétarien</span><span data-en>Vegetarian</span></span><span class="sr">Végétarien</span></button></li>
+    <li><button type="button" data-go="4"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8 14 14 4 20zM24 8 14 14 24 20z"/><circle class="f" cx="14" cy="14" r="2.5"/></svg><span class="lbl"><span data-fr>Partager</span><span data-en>Share</span></span><span class="sr">Partager</span></button></li>
+    <li><button type="button" data-go="5"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 25h10M8 23c-3-3-3-9 2-11V5h8v7c5 2 5 8 2 11z"/><path class="f" d="M11 18h6v3h-6z"/></svg><span class="lbl"><span data-fr>Café</span><span data-en>Coffee</span></span><span class="sr">Café</span></button></li>
+    <li><button type="button" data-go="6"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 25s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/><circle class="f" cx="14" cy="12" r="3"/></svg><span class="lbl"><span data-fr>Venir</span><span data-en>Visit</span></span><span class="sr">Venir</span></button></li>
+  </ul>
+  <div class="rib-end">
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="rib-call" href="tel:+41216475702" aria-label="Appeler Adna : 021 647 57 02"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>021 647 57 02</span></a>
+  </div>
+</nav>
+
+<main>
+<section class="story" aria-label="Adna">
+
+  <!-- pinned stage -->
+  <div class="stage" id="stage" data-step="0" aria-hidden="true">
+    <svg class="plate" id="plate" viewBox="0 0 1000 1000" role="img">
+      <defs>
+        <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+        <filter id="backlight" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="34" result="blurred"/>
+          <feColorMatrix type="saturate" in="blurred" values="4"/>
+          <feComposite in="SourceGraphic" operator="over"/>
+        </filter>
+        <radialGradient id="teffG" cx="50%" cy="46%" r="55%">
+          <stop offset="0" stop-color="#EDE0C4"/><stop offset=".72" stop-color="#DECBA4"/><stop offset=".93" stop-color="#C9AE80"/><stop offset="1" stop-color="#B8996A"/>
+        </radialGradient>
+        <radialGradient id="mitadG" cx="50%" cy="45%" r="55%">
+          <stop offset="0" stop-color="#4A3428"/><stop offset=".85" stop-color="#2A1C15"/><stop offset="1" stop-color="#170E0A"/>
+        </radialGradient>
+        <linearGradient id="clayG" x1="0" x2="1"><stop offset="0" stop-color="#3A2117"/><stop offset=".45" stop-color="#6E3F27"/><stop offset="1" stop-color="#2B1810"/></linearGradient>
+        <filter id="threshold"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter>
+      </defs>
+
+      <g class="inj">
+        <circle cx="500" cy="500" r="488" fill="url(#mitadG)"/>
+        <circle cx="500" cy="500" r="470" fill="none" stroke="#5A3E2E" stroke-width="3" opacity=".6"/>
+        <g filter="url(#backlight)"><circle cx="500" cy="500" r="440" fill="url(#teffG)"/></g>
+        <g id="eyes"></g>
+        <g class="ghosts" id="ghosts"></g>
+        <g id="dishes"></g>
+        <g class="rolls" id="rolls"></g>
+      </g>
+
+      <g class="coffee">
+        <ellipse cx="420" cy="846" rx="360" ry="22" fill="#24160F" opacity=".16"/>
+        <rect x="80" y="760" width="490" height="34" rx="8" fill="#2E3A7A"/>
+        <rect x="80" y="760" width="490" height="9" rx="4" fill="#E2A62B"/>
+        <path d="M112 794h20l-8 46h-6zM518 794h20l-6 46h-6z" fill="#2E3A7A"/>
+        <g id="cups"></g>
+        <path id="stream" class="stream" d="M0 0" fill="none" stroke="#3B2216" stroke-width="7" stroke-linecap="round"/>
+        <g class="jebena" id="jebena">
+          <path d="M612 712C590 690 578 650 556 604" fill="none" stroke="#5A321F" stroke-width="15" stroke-linecap="round"/>
+          <path d="M660 676V586" fill="none" stroke="#4A2A1A" stroke-width="30" stroke-linecap="round"/>
+          <rect x="634" y="560" width="52" height="22" rx="8" fill="#3A2117"/>
+          <path d="M736 716c34 2 38 62 4 76" fill="none" stroke="#3A2117" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="660" cy="750" r="90" fill="url(#clayG)"/>
+          <path d="M586 716c34-22 114-22 148 0" fill="none" stroke="#E2A62B" stroke-width="5" opacity=".85"/>
+          <path d="M592 740c34-18 102-18 136 0" fill="none" stroke="#B4306B" stroke-width="4" opacity=".75" stroke-dasharray="10 8"/>
+          <ellipse cx="628" cy="728" rx="18" ry="34" fill="#fff" opacity=".1"/>
+        </g>
+      </g>
+    </svg>
+    <p class="caption" id="caption"><span id="capTxt"><span data-fr>L'injera cuit sur le mitad</span><span data-en>The injera cooks on the mitad</span></span> · <span class="ill"><span data-fr>illustration</span><span data-en>illustration</span></span></p>
+  </div>
+
+  <div class="steps" id="steps">
+
+    <!-- 0 · hero -->
+    <article class="step" data-step="0" id="selam">
+      <p class="eyebrow"><span data-fr>Cuisine érythréenne &amp; éthiopienne · Lausanne</span><span data-en>Eritrean &amp; Ethiopian cuisine · Lausanne</span></p>
+      <h1>Adna<span class="dot">.</span></h1>
+      <!-- Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt -->
+      <div class="morph" id="morph" aria-label="Selam, bienvenue, welcome"><span class="static">Selam · Bienvenue</span></div>
+      <p class="lead"><span data-fr>Des plats mijotés au beurre et au berbéré, servis sur l'injera et partagés au centre de la table — route Aloys-Fauquez&nbsp;7, au nord de Lausanne.</span><span data-en>Stews slow-cooked with butter and berbere, served on injera and shared in the middle of the table — Route Aloys-Fauquez 7, in the north of Lausanne.</span></p>
+      <ul class="chips">
+        <li><span data-fr>4,8/5 sur Google · 38 avis</span><span data-en>4.8/5 on Google · 38 reviews</span></li>
+        <li><span data-fr>Plats végétariens</span><span data-en>Vegetarian dishes</span></li>
+        <li><span data-fr>Ouvert 7 j/7*</span><span data-en>Open 7 days*</span></li>
+      </ul>
+      <div class="btns">
+        <a class="btn pri" href="tel:+41216475702"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-fr>Appeler pour réserver</span><span data-en>Call to book</span></a>
+        <a class="btn" href="#venir"><span data-fr>Horaires &amp; adresse</span><span data-en>Hours &amp; address</span></a>
+      </div>
+      <p class="hint"><i></i><span data-fr>Faites défiler&nbsp;: le repas se raconte sur une seule injera.</span><span data-en>Scroll: the whole meal is told on a single injera.</span></p>
+    </article>
+
+    <!-- 1 · injera -->
+    <article class="step" data-step="1" id="injera">
+      <p class="eyebrow num"><b>1</b><span data-fr>La base</span><span data-en>The base</span></p>
+      <h2><span data-fr>Tout commence par l'<em>injera</em></span><span data-en>It all starts with <em>injera</em></span></h2>
+      <p><span data-fr>Chez Adna, les plats arrivent servis sur l'injera, la grande galette souple et légèrement acidulée de la Corne de l'Afrique. Ses petits «&nbsp;yeux&nbsp;» se forment à la cuisson et retiennent la sauce. Traditionnellement, on en déchire un morceau et on mange avec les doigts.</span><span data-en>At Adna, dishes come served on injera, the large, soft, slightly tangy flatbread of the Horn of Africa. Its little "eyes" form as it cooks and soak up the sauce. Traditionally, you tear off a piece and eat with your fingers.</span></p>
+      <ul class="dishes" data-group="base"></ul>
+      <div class="facts">
+        <div><b>16.90</b><span data-fr>CHF — plats principaux dès</span><span data-en>CHF — mains from</span></div>
+        <div><b>≈ 42</b><span data-fr>CHF — prix moyen d'un repas (TheFork)</span><span data-en>CHF — average meal (TheFork)</span></div>
+      </div>
+    </article>
+
+    <!-- 2 · stews -->
+    <article class="step" data-step="2" id="mijotes">
+      <p class="eyebrow num"><b>2</b><span data-fr>Les plats mijotés</span><span data-en>Slow-cooked dishes</span></p>
+      <h2><span data-fr>Au beurre, au <em>berbéré</em>, à l'ail</span><span data-en>Butter, <em>berbere</em>, garlic</span></h2>
+      <p><span data-fr>Composez votre plateau&nbsp;: touchez <b>+</b> et le plat est servi sur l'injera, comme on le pose au centre de la table.</span><span data-en>Build your platter: tap <b>+</b> and the dish is ladled onto the injera, the way it lands in the middle of the table.</span></p>
+      <ul class="dishes" data-group="meat"></ul>
+      <p class="note-hint"><span data-fr>Prix d'après la carte publiée sur TheFork (avril 2026) — à confirmer sur place.</span><span data-en>Prices from the menu published on TheFork (April 2026) — to be confirmed in person.</span></p>
+    </article>
+
+    <!-- 3 · veg -->
+    <article class="step" data-step="3" id="vegetarien">
+      <p class="eyebrow num"><b>3</b><span data-fr>Le côté végétarien</span><span data-en>The vegetarian side</span></p>
+      <h2><span data-fr>Lentilles, épinards, <em>pois chiches</em></span><span data-en>Lentils, spinach, <em>chickpeas</em></span></h2>
+      <p><span data-fr>Les clients le relèvent souvent&nbsp;: on mange très bien sans viande chez Adna, des sambusas au plateau végétarien du chef.</span><span data-en>Guests often point it out: you eat very well without meat at Adna, from sambusas to the chef's vegetarian platter.</span></p>
+      <ul class="dishes" data-group="veg"></ul>
+    </article>
+
+    <!-- 4 · share / reviews -->
+    <article class="step" data-step="4" id="partager">
+      <p class="eyebrow num"><b>4</b><span data-fr>On partage</span><span data-en>We share</span></p>
+      <h2><span data-fr>Ce que les clients <em>racontent</em></span><span data-en>What guests <em>talk about</em></span></h2>
+      <div class="themes">
+        <div class="theme"><b><span data-fr>Comme à la maison</span><span data-en>Like at home</span></b><p><span data-fr>Un accueil chaleureux qui revient dans presque tous les avis.</span><span data-en>A warm welcome that comes up in almost every review.</span></p></div>
+        <div class="theme"><b><span data-fr>Savoureux et soigné</span><span data-en>Flavourful and neat</span></b><p><span data-fr>Des plats frais, parfumés et joliment présentés.</span><span data-en>Fresh, fragrant dishes, nicely presented.</span></p></div>
+        <div class="theme"><b><span data-fr>Petites attentions</span><span data-en>Little touches</span></b><p><span data-fr>Des amuse-bouches offerts, un geste que les clients remarquent.</span><span data-en>Complimentary starters, a touch guests notice.</span></p></div>
+        <div class="theme"><b><span data-fr>Décor &amp; service</span><span data-en>Decor &amp; service</span></b><p><span data-fr>Un décor qui respecte la culture érythréenne, un service attentif et rapide, des prix raisonnables.</span><span data-en>Decor that honours Eritrean culture, attentive and quick service, fair prices.</span></p></div>
+      </div>
+      <p class="muted" style="margin-top:12px"><span data-fr>Thèmes reformulés d'après les avis Google (4,8/5, 38 avis, décembre 2026) — pas de citations.</span><span data-en>Themes paraphrased from Google reviews (4.8/5, 38 reviews, December 2026) — not quotes.</span></p>
+    </article>
+
+    <!-- 5 · coffee -->
+    <article class="step" data-step="5" id="cafe">
+      <p class="eyebrow num"><b>5</b><span data-fr>Pour finir</span><span data-en>To finish</span></p>
+      <h2><span data-fr>Le <em>café</em> érythréen</span><span data-en>Eritrean <em>coffee</em></span></h2>
+      <p><span data-fr>Dans la tradition érythréenne, le café se prépare dans une jebena en terre cuite et se sert dans de petites tasses, souvent en trois tournées. Chez Adna, il figure à la carte (7&nbsp;CHF), à côté d'un thé fait maison (6&nbsp;CHF).</span><span data-en>In Eritrean tradition, coffee is brewed in a clay jebena and served in small cups, often in three rounds. At Adna it's on the menu (CHF 7), next to a homemade tea (CHF 6).</span></p>
+      <div class="pour-row">
+        <button type="button" class="btn pri" id="pour"><span data-fr>Verser une tasse</span><span data-en>Pour a cup</span></button>
+        <div class="rounds" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="muted" id="roundTxt" aria-live="polite"><span data-fr>6 tasses, 3 tournées</span><span data-en>6 cups, 3 rounds</span></span>
+      </div>
+    </article>
+
+    <!-- 6 · visit -->
+    <article class="step" data-step="6" id="venir">
+      <p class="eyebrow num"><b>6</b><span data-fr>Venir</span><span data-en>Visit</span></p>
+      <h2><span data-fr>Route Aloys-Fauquez&nbsp;7</span><span data-en>Route Aloys-Fauquez 7</span></h2>
+      <div class="visit">
+        <div class="card">
+          <h3><span data-fr>Horaires</span><span data-en>Hours</span></h3>
+          <div class="status" id="status"><span data-fr>Horaires</span><span data-en>Hours</span></div>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td><span data-fr>Lundi</span><span data-en>Monday</span></td><td>8:30–14:00<br>16:00–23:30</td></tr>
+            <tr data-d="2"><td><span data-fr>Mardi</span><span data-en>Tuesday</span></td><td>8:30–14:00<br>16:00–23:30</td></tr>
+            <tr data-d="3"><td><span data-fr>Mercredi</span><span data-en>Wednesday</span></td><td>8:30–14:00<br>16:00–23:30</td></tr>
+            <tr data-d="4"><td><span data-fr>Jeudi</span><span data-en>Thursday</span></td><td>8:30–14:00<br>16:00–23:30</td></tr>
+            <tr data-d="5"><td><span data-fr>Vendredi</span><span data-en>Friday</span></td><td>8:30–14:00<br>16:00–23:30</td></tr>
+            <tr data-d="6"><td><span data-fr>Samedi</span><span data-en>Saturday</span></td><td>10:00–14:30<br>17:00–24:00</td></tr>
+            <tr data-d="0"><td><span data-fr>Dimanche</span><span data-en>Sunday</span></td><td>10:00–14:30<br>17:00–24:00</td></tr>
+          </table>
+          <p class="muted" style="margin:8px 0 0">* <span data-fr>Horaires d'après Google — à confirmer.</span><span data-en>Hours from Google — to be confirmed.</span></p>
+        </div>
+        <div class="card">
+          <h3><span data-fr>Adresse</span><span data-en>Address</span></h3>
+          <p>Route Aloys-Fauquez 7<br>1018 Lausanne</p>
+          <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Route%20Aloys-Fauquez%207%2C%201018%20Lausanne" target="_blank" rel="noopener"><span data-fr>Itinéraire →</span><span data-en>Directions →</span></a></p>
+          <p><a href="tel:+41216475702"><b>021 647 57 02</b></a></p>
+          <p class="muted"><span data-fr>Parking facile à proximité (d'après local.ch et Passeport Gourmand).</span><span data-en>Easy parking nearby (according to local.ch and Passeport Gourmand).</span></p>
+        </div>
+        <div class="mapbox">
+          <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Route%20Aloys-Fauquez%207%2C%201018%20Lausanne&amp;output=embed" data-title="Carte : Route Aloys-Fauquez 7, Lausanne"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+        </div>
+        <div class="platter-note">
+          <h3><span data-fr>Votre plateau</span><span data-en>Your platter</span></h3>
+          <div class="persons"><span data-fr>Personnes</span><span data-en>People</span> <button type="button" id="pMinus" aria-label="−">−</button><output id="pCount">2</output><button type="button" id="pPlus" aria-label="+">+</button></div>
+          <blockquote id="note"><span data-fr>Ajoutez des plats plus haut&nbsp;: votre plateau s'écrit ici, à lire au téléphone en réservant.</span><span data-en>Add dishes above: your platter is written here, to read out on the phone when booking.</span></blockquote>
+          <div class="btns" style="margin-top:0">
+            <a class="btn pri" href="tel:+41216475702"><span data-fr>Appeler pour réserver</span><span data-en>Call to book</span></a>
+            <button type="button" class="btn" id="copy"><span data-fr>Copier le texte</span><span data-en>Copy text</span></button>
+          </div>
+          <p class="muted" style="color:#d9c9b4;margin:10px 0 0"><span data-fr>Aucune commande en ligne&nbsp;: réservation et paiement sur place.</span><span data-en>No online ordering: booking by phone, pay in the restaurant.</span></p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</section>
+</main>
+
+<footer>
+  <p class="big">Adna.</p>
+  <div class="fgrid">
+    <div><b><span data-fr>Restaurant-café</span><span data-en>Restaurant-café</span></b><span data-fr>Cuisine érythréenne et éthiopienne</span><span data-en>Eritrean and Ethiopian cuisine</span><br>Route Aloys-Fauquez 7, 1018 Lausanne</div>
+    <div><b><span data-fr>Réserver</span><span data-en>Book</span></b><a href="tel:+41216475702">021 647 57 02</a></div>
+    <div><b><span data-fr>Cette page</span><span data-en>This page</span></b><span data-fr>Maquette proposée par Felix Hancock — site non officiel.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site.</span></div>
+  </div>
+  <small><span data-fr>Illustrations originales, aucune photo ni logo de l'établissement. Carte et prix d'après TheFork (avril 2026), horaires d'après Google, avis résumés d'après Google — tout est à confirmer avec Adna.</span><span data-en>Original illustrations, no photos or logo of the restaurant. Menu and prices from TheFork (April 2026), hours from Google, reviews summarised from Google — everything to be confirmed with Adna.</span></small>
+</footer>
+
+<style>.map-consent{width:100%;height:100%;min-height:260px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}</style>
+<script>document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:260px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});</script>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var body=document.body;
+function en(){return body.classList.contains('en')}
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function rng(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
+
+/* ---------- language ---------- */
+function setLang(l){
+  body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+  try{localStorage.setItem('adna-lang',l)}catch(e){}
+  renderNote();
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+
+/* ---------- dishes (menu from TheFork, April 2026) ---------- */
+var D={
+  qicha:{g:'base',fr:'Qicha fitfit',en:'Qicha fitfit',p:'15.90 / 17.90',dfr:'Pain sans levain fait maison mélangé à une sauce tomate ou viande',den:'Homemade unleavened bread tossed in a tomato or meat sauce',c:'#B5432A',t:['bits']},
+  zigni:{g:'meat',fr:'Zigni',en:'Zigni',p:'23.90',dfr:'Bœuf mijoté au beurre, épices et ail',den:'Beef simmered with butter, spices and garlic',c:'#8A2716',t:['sheen','chunks']},
+  tibsi:{g:'meat',fr:'Tibsi agneau ou bœuf',en:'Lamb or beef tibsi',p:'23.90',dfr:'Viande sautée au beurre, oignons, piments verts, romarin',den:'Meat sautéed in butter, onions, green chilli, rosemary',c:'#7A4524',t:['chunks','peppers','onion']},
+  tsebhi:{g:'meat',fr:'Tsebhi derho',en:'Tsebhi derho',p:'23.90',dfr:'Poulet mariné au citron, sauce berbéré au gingembre',den:'Lemon-marinated chicken in a ginger berbere sauce',c:'#7E2617',t:['sheen','light']},
+  derq:{g:'meat',fr:'Derq tibsi',en:'Derq tibsi',p:'23.90',dfr:'Bœuf sauté au beurre, oignons, piments verts et poivre',den:'Beef sautéed in butter, onions, green chilli and pepper',c:'#6A3A1C',t:['chunks','peppers']},
+  firfir:{g:'meat',fr:'Quanta firfir',en:'Quanta firfir',p:'23.90',dfr:'Bœuf séché mijoté au paprika, mélangé à l\'injera',den:'Dried beef simmered with paprika, tossed with injera',c:'#B04A22',t:['bits','peppers']},
+  bamya:{g:'meat',fr:'Bamya b\'sga',en:'Bamya b\'sga',p:'23.90',dfr:'Bœuf mijoté dans une sauce à l\'okra',den:'Beef simmered in an okra sauce',c:'#6E3B1F',t:['okra']},
+  kitfo:{g:'meat',fr:'Kitfo',en:'Kitfo',p:'24.90',dfr:'Tartare assaisonné au beurre aux herbes et piments',den:'Tartare seasoned with herb butter and chillies',c:'#A8392B',t:['mince','specks']},
+  ades:{g:'veg',fr:'Ades',en:'Ades',p:'16.90',dfr:'Lentilles aux oignons et à l\'ail',den:'Lentils with onion and garlic',c:'#B07A2C',t:['lentil']},
+  hamli:{g:'veg',fr:'Hamli',en:'Hamli',p:'16.90',dfr:'Épinards sautés au beurre, oignons, ail, poivrons',den:'Spinach sautéed in butter, onion, garlic, peppers',c:'#3E5E26',t:['leafy','onion']},
+  shiro:{g:'veg',fr:'Shiro',en:'Shiro',p:'16.90',dfr:'Purée de pois chiches mijotée au berbéré',den:'Chickpea purée simmered with berbere',c:'#C3632A',t:['sheen']},
+  tsom:{g:'veg',fr:'Qntibtab tsom',en:'Qntibtab tsom',p:'32.90',dfr:'Plateau végétarien de dégustation du chef',den:'The chef\'s vegetarian tasting platter',c:'#B07A2C',t:['trio']},
+  sambusa:{g:'veg',fr:'Sambusa (2 pièces)',en:'Sambusa (2 pieces)',p:'5.90 / 7.00',dfr:'Végétarien (épinards, lentilles) ou au bœuf',den:'Vegetarian (spinach, lentils) or beef',c:'#D19A45',t:['triangles']}
+};
+var order=[];var count={};
+Object.keys(D).forEach(function(k){count[k]=0});
+
+document.querySelectorAll('.dishes').forEach(function(ul){
+  var g=ul.dataset.group;
+  Object.keys(D).forEach(function(k){
+    var d=D[k];if(d.g!==g)return;
+    var li=document.createElement('li');li.className='dish';
+    li.innerHTML='<span class="sw" style="background:'+d.c+'"></span>'+
+      '<div><h3><span data-fr>'+d.fr+'</span><span data-en>'+d.en+'</span><small>'+d.p+'</small></h3>'+
+      '<p><span data-fr>'+d.dfr+'</span><span data-en>'+d.den+'</span></p></div>'+
+      '<div class="qty"><button type="button" class="rem" aria-label="Retirer '+d.fr+'" disabled>−</button><output aria-live="off">0</output><button type="button" class="add" aria-label="Ajouter '+d.fr+'">+</button></div>';
+    li.querySelector('.add').addEventListener('click',function(){change(k,1)});
+    li.querySelector('.rem').addEventListener('click',function(){change(k,-1)});
+    ul.appendChild(li);d.li=li;
+  });
+});
+
+/* ---------- stage drawing ---------- */
+var plate=document.getElementById('plate'),stage=document.getElementById('stage');
+// injera eyes
+(function(){
+  var g=document.getElementById('eyes'),r=rng(7),n=window.innerWidth<600?170:300;
+  for(var i=0;i<n;i++){
+    var a=r()*Math.PI*2,rad=Math.sqrt(r())*420,x=500+Math.cos(a)*rad,y=500+Math.sin(a)*rad,s=2+r()*5.5;
+    var c=el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:s.toFixed(1),fill:r()<.5?'#B49A6E':'#A88C5E','class':'eye'},g);
+    c.style.animationDelay=(rad/420*1.4+r()*.5).toFixed(2)+'s';
+  }
+  requestAnimationFrame(function(){plate.classList.add('cooked')});
+})();
+// slots
+var SLOTS=[[500,500,118]];
+(function(){var ang=[180,135,225,90,270,45,315,0];ang.forEach(function(a){var t=a*Math.PI/180;SLOTS.push([500+Math.cos(t)*262,500+Math.sin(t)*262,98])})})();
+var ghosts=document.getElementById('ghosts');
+SLOTS.slice(0,5).forEach(function(s){el('circle',{cx:s[0],cy:s[1],r:s[2]-8,fill:'none',stroke:'#8C7550','stroke-width':4,'stroke-dasharray':'4 12','stroke-linecap':'round','class':'ghost'},ghosts)});
+// rolls around the rim (shared injera rolls)
+(function(){var g=document.getElementById('rolls');for(var i=0;i<7;i++){var a=(i/7)*Math.PI*2+.3,x=500+Math.cos(a)*392,y=500+Math.sin(a)*392,deg=a*180/Math.PI+90;
+  var rg=el('g',{transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+deg.toFixed(1)+')'},g);
+  var inner=el('g',{},rg);inner.style.transitionDelay=(i*.06)+'s';
+  el('rect',{x:-48,y:-17,width:96,height:34,rx:17,fill:'#E4D3AF',stroke:'#B39869','stroke-width':2},inner);
+  el('path',{d:'M-30 -10v20M-8 -11v22M14 -11v22M34 -10v20',stroke:'#B39869','stroke-width':2,fill:'none',opacity:.6},inner);}})();
+
+function blobPath(cx,cy,R,r,n){
+  var pts=[];for(var i=0;i<n;i++){var a=i/n*Math.PI*2,rr=R*(0.86+r()*0.24);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}
+  var d='';for(var j=0;j<n;j++){var p0=pts[j],p1=pts[(j+1)%n],m=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2];
+    if(j===0){var pl=pts[n-1];d+='M'+((pl[0]+p0[0])/2).toFixed(1)+' '+((pl[1]+p0[1])/2).toFixed(1)}
+    d+='Q'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)}
+  return d+'Z';
+}
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function c(v){return Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f)))}return 'rgb('+c(r)+','+c(g)+','+c(b)+')'}
+function drawDish(k,slot){
+  var d=D[k],s=SLOTS[slot],cx=s[0],cy=s[1],R=s[2],r=rng(k.length*97+k.charCodeAt(0)*13+k.charCodeAt(1)),g=el('g',{'class':'dish-g'});
+  if(d.t.indexOf('triangles')>-1){
+    [[-30,-10,-12],[30,10,20]].forEach(function(o){var tx=cx+o[0],ty=cy+o[1];el('path',{d:'M'+(tx-52)+' '+(ty+34)+'L'+tx+' '+(ty-50)+'L'+(tx+52)+' '+(ty+34)+'Z',fill:d.c,stroke:shade(d.c,-.35),'stroke-width':4,'stroke-linejoin':'round',transform:'rotate('+o[2]+' '+tx+' '+ty+')'},g);
+      el('path',{d:'M'+(tx-30)+' '+(ty+20)+'L'+tx+' '+(ty-26),stroke:'#fff',opacity:.35,'stroke-width':5,'stroke-linecap':'round',fill:'none',transform:'rotate('+o[2]+' '+tx+' '+ty+')'},g)});
+    return g;
+  }
+  if(d.t.indexOf('trio')>-1){
+    [['#B07A2C',-34,-22],['#3E5E26',34,-18],['#C3632A',0,36]].forEach(function(o){el('path',{d:blobPath(cx+o[1],cy+o[2],R*.5,r,11),fill:o[0]},g);el('path',{d:blobPath(cx+o[1]-8,cy+o[2]-8,R*.18,r,8),fill:'#fff',opacity:.18},g)});
+    return g;
+  }
+  el('path',{d:blobPath(cx+5,cy+7,R,r,14),fill:'#000',opacity:.12},g);
+  el('path',{d:blobPath(cx,cy,R,r,14),fill:d.c},g);
+  var i,a,rad,x,y;
+  function pos(){a=r()*Math.PI*2;rad=Math.sqrt(r())*R*.72;x=cx+Math.cos(a)*rad;y=cy+Math.sin(a)*rad}
+  d.t.forEach(function(t){
+    if(t==='sheen'){for(i=0;i<4;i++){pos();el('ellipse',{cx:x,cy:y,rx:10+r()*18,ry:4+r()*5,fill:'#fff',opacity:.16,transform:'rotate('+(r()*180)+' '+x+' '+y+')'},g)}}
+    if(t==='chunks'){for(i=0;i<9;i++){pos();el('rect',{x:x-9,y:y-7,width:16+r()*8,height:12+r()*6,rx:5,fill:shade(d.c,-.3),transform:'rotate('+(r()*90)+' '+x+' '+y+')'},g)}}
+    if(t==='light'){for(i=0;i<7;i++){pos();el('ellipse',{cx:x,cy:y,rx:13,ry:9,fill:'#C77A4A',transform:'rotate('+(r()*180)+' '+x+' '+y+')'},g)}}
+    if(t==='peppers'){for(i=0;i<7;i++){pos();el('rect',{x:x-14,y:y-3,width:28,height:6,rx:3,fill:'#4F7D2B',transform:'rotate('+(r()*180)+' '+x+' '+y+')'},g)}}
+    if(t==='onion'){for(i=0;i<6;i++){pos();el('path',{d:'M'+(x-10)+' '+y+'q10 -12 20 0',stroke:'#EEDFC4','stroke-width':3,fill:'none',opacity:.8},g)}}
+    if(t==='okra'){for(i=0;i<9;i++){pos();el('circle',{cx:x,cy:y,r:8,fill:'none',stroke:'#6E9A3E','stroke-width':4},g)}}
+    if(t==='bits'){for(i=0;i<10;i++){pos();el('path',{d:blobPath(x,y,9,r,6),fill:'#D9C49A'},g)}}
+    if(t==='mince'){for(i=0;i<40;i++){pos();el('circle',{cx:x,cy:y,r:2.5+r()*2,fill:shade(d.c,-.25)},g)}}
+    if(t==='specks'){for(i=0;i<16;i++){pos();el('circle',{cx:x,cy:y,r:2.5,fill:r()<.5?'#4F7D2B':'#D8402A'},g)}}
+    if(t==='lentil'){for(i=0;i<46;i++){pos();el('circle',{cx:x,cy:y,r:3.2,fill:r()<.5?'#8C5A1E':'#C99848'},g)}}
+    if(t==='leafy'){for(i=0;i<12;i++){pos();el('ellipse',{cx:x,cy:y,rx:12,ry:5,fill:'#2C451A',transform:'rotate('+(r()*180)+' '+x+' '+y+')'},g)}}
+  });
+  return g;
+}
+var dishLayer=document.getElementById('dishes');
+function redraw(newKey){
+  while(dishLayer.firstChild)dishLayer.removeChild(dishLayer.firstChild);
+  order.slice(0,SLOTS.length).forEach(function(k,i){var g=drawDish(k,i);if(k!==newKey||reduce)g.style.animation='none';dishLayer.appendChild(g)});
+  ghosts.querySelectorAll('.ghost').forEach(function(c,i){c.classList.toggle('show',i>=order.length)});
+}
+function change(k,delta){
+  var before=count[k];count[k]=Math.max(0,Math.min(9,before+delta));
+  if(before===0&&count[k]>0)order.push(k);
+  if(count[k]===0&&before>0)order.splice(order.indexOf(k),1);
+  var li=D[k].li;li.querySelector('output').textContent=count[k];li.querySelector('.rem').disabled=count[k]===0;
+  redraw(delta>0&&before===0?k:null);renderNote();
+  document.getElementById('live').textContent=(en()?D[k].en:D[k].fr)+' : '+count[k];
+}
+redraw();
+
+/* ---------- platter note ---------- */
+var persons=2;
+function noteText(){
+  var items=order.map(function(k){return (en()?D[k].en:D[k].fr)+(count[k]>1?' ×'+count[k]:'')});
+  if(!items.length)return '';
+  return en()?('Hello, I\'d like to book a table for '+persons+' people. We\'d like to try: '+items.join(', ')+'.')
+            :('Bonjour, je voudrais réserver une table pour '+persons+' personne'+(persons>1?'s':'')+'. Nous aimerions goûter : '+items.join(', ')+'.');
+}
+function renderNote(){
+  var n=document.getElementById('note'),t=noteText();
+  document.getElementById('pCount').textContent=persons;
+  if(t)n.textContent=t;
+  else n.innerHTML='<span data-fr>Ajoutez des plats plus haut : votre plateau s\'écrit ici, à lire au téléphone en réservant.</span><span data-en>Add dishes above: your platter is written here, to read out on the phone when booking.</span>';
+}
+document.getElementById('pMinus').addEventListener('click',function(){persons=Math.max(1,persons-1);renderNote()});
+document.getElementById('pPlus').addEventListener('click',function(){persons=Math.min(20,persons+1);renderNote()});
+document.getElementById('copy').addEventListener('click',function(){var t=noteText()||document.getElementById('note').textContent;var b=this;
+  function ok(){var o=b.innerHTML;b.textContent=en()?'Copied ✓':'Copié ✓';setTimeout(function(){b.innerHTML=o},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}});
+
+/* ---------- coffee ---------- */
+var cupsG=document.getElementById('cups'),CUP=[];
+for(var i=0;i<6;i++){(function(i){
+  var x=105+i*78,g=el('g',{},cupsG);
+  el('path',{d:'M'+x+' 700h56l-8 60h-40z',fill:'#FBF6EC',stroke:'#24160F','stroke-width':4,'stroke-linejoin':'round'},g);
+  var clipId='cc'+i;var cp=el('clipPath',{id:clipId},g);el('path',{d:'M'+(x+3)+' 703h50l-7.4 54h-35.2z'},cp);
+  var f=el('rect',{x:x,y:705,width:56,height:55,fill:'#3B2216','clip-path':'url(#'+clipId+')','class':'fill'},g);f.style.transform='scaleY(0)';
+  el('path',{d:'M'+(x+6)+' 716h44',stroke:'#B4306B','stroke-width':4,opacity:.8},g);
+  CUP.push({x:x+28,f:f});
+})(i)}
+var poured=0,round=0;
+var stream=document.getElementById('stream'),jeb=document.getElementById('jebena');
+document.getElementById('pour').addEventListener('click',function(){
+  if(round>=3){round=0;poured=0;CUP.forEach(function(c){c.f.style.transform='scaleY(0)'});paintRounds();return}
+  var c=CUP[poured];
+  jeb.classList.add('tilt');
+  stream.setAttribute('d','M505 631Q'+((c.x+505)/2)+' '+(c.x>470?600:620)+' '+c.x+' 712');
+  stream.classList.remove('on');void stream.getBBox();stream.classList.add('on');
+  c.f.style.transform='scaleY(.82)';
+  setTimeout(function(){jeb.classList.remove('tilt')},reduce?0:650);
+  poured++;
+  if(poured===6){round++;poured=0;setTimeout(function(){if(round<3)CUP.forEach(function(c){c.f.style.transform='scaleY(0)'})},reduce?0:1100)}
+  paintRounds();
+});
+function paintRounds(){
+  document.querySelectorAll('.rounds span').forEach(function(s,i){s.classList.toggle('on',i<round)});
+  var t=document.getElementById('roundTxt'),b=document.getElementById('pour');
+  if(round>=3){t.innerHTML='<span data-fr>Trois tournées servies — merci&nbsp;!</span><span data-en>Three rounds served — thank you!</span>';b.innerHTML='<span data-fr>Recommencer</span><span data-en>Start again</span>'}
+  else{t.innerHTML='<span data-fr>Tournée '+(round+1)+' · tasse '+(poured+1)+'/6</span><span data-en>Round '+(round+1)+' · cup '+(poured+1)+'/6</span>';b.innerHTML='<span data-fr>Verser une tasse</span><span data-en>Pour a cup</span>'}
+}
+
+/* ---------- scroll steps ---------- */
+var steps=[].slice.call(document.querySelectorAll('.step')),navBtns=[].slice.call(document.querySelectorAll('[data-go]'));
+var CAP=[['L\'injera cuit sur le mitad','The injera cooks on the mitad'],['Une seule injera pour toute la table','One injera for the whole table'],['Votre plateau — touchez +','Your platter — tap +'],['Votre plateau — touchez +','Your platter — tap +'],['Des rouleaux d\'injera pour partager','Injera rolls for sharing'],['Jebena et petites tasses','Jebena and small cups'],['Votre plateau','Your platter']];
+var current=-1;
+function setStep(n){
+  if(n===current)return;current=n;stage.dataset.step=n;
+  navBtns.forEach(function(b){if(+b.dataset.go===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  document.getElementById('capTxt').innerHTML='<span data-fr>'+CAP[n][0]+'</span><span data-en>'+CAP[n][1]+'</span>';
+}
+var ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
+  var mobile=window.innerWidth<900,line=window.innerHeight*(mobile?.62:.5),n=0;
+  steps.forEach(function(s,i){if(s.getBoundingClientRect().top<line)n=i});setStep(n)})}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+navBtns.forEach(function(b){b.addEventListener('click',function(){var s=steps[+b.dataset.go];var mobile=window.innerWidth<900;
+  var y=s.getBoundingClientRect().top+window.scrollY-(mobile?stage.offsetHeight:0)-(b.dataset.go==='0'?200:0);window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})})});
+
+/* ---------- hours / live status (Europe/Zurich) ---------- */
+var H={1:[[510,840],[960,1410]],2:[[510,840],[960,1410]],3:[[510,840],[960,1410]],4:[[510,840],[960,1410]],5:[[510,840],[960,1410]],6:[[600,870],[1020,1440]],0:[[600,870],[1020,1440]]};
+(function(){
+  var now=new Date(),parts;
+  try{parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(now)}catch(e){return}
+  var map={};parts.forEach(function(p){map[p.type]=p.value});
+  var day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(map.weekday),m=(+map.hour%24)*60+(+map.minute);
+  var row=document.querySelector('#hours tr[data-d="'+day+'"]');if(row)row.classList.add('today');
+  var open=(H[day]||[]).some(function(r){return m>=r[0]&&m<r[1]});
+  var s=document.getElementById('status');s.classList.add(open?'open':'closed');
+  s.innerHTML=open?'<span data-fr>Ouvert maintenant*</span><span data-en>Open now*</span>':'<span data-fr>Fermé pour le moment*</span><span data-en>Closed right now*</span>';
+})();
+
+/* ---------- morphing greeting (adapted from Magic UI MorphingText) ---------- */
+(function(){
+  var box=document.getElementById('morph');if(reduce||!box)return;
+  var texts=['Selam','Bienvenue','Welcome'];box.innerHTML='<span></span><span></span>';
+  var t1=box.children[0],t2=box.children[1],idx=0,morph=0,cool=0,last=performance.now(),MT=1.5,CT=1.6,raf;
+  function styles(f){t2.style.filter='blur('+Math.min(8/f-8,100)+'px)';t2.style.opacity=Math.pow(f,.4);var inv=1-f;t1.style.filter='blur('+Math.min(8/inv-8,100)+'px)';t1.style.opacity=Math.pow(inv,.4);
+    t1.textContent=texts[idx%texts.length];t2.textContent=texts[(idx+1)%texts.length]}
+  function frame(now){raf=requestAnimationFrame(frame);var dt=(now-last)/1000;last=now;cool-=dt;
+    if(cool<=0){morph-=cool;cool=0;var f=morph/MT;if(f>1){cool=CT;f=1}styles(f);if(f===1)idx++}
+    else{morph=0;t2.style.filter='none';t2.style.opacity=1;t1.style.filter='none';t1.style.opacity=0}}
+  t1.textContent='';t2.textContent=texts[0];cool=CT;
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){last=performance.now();if(!raf)raf=requestAnimationFrame(frame)}else{cancelAnimationFrame(raf);raf=null}});io.observe(box);
+})();
+
+var saved=null;try{saved=localStorage.getItem('adna-lang')}catch(e){}
+if(saved==='en')setLang('en');
+})();
+</script>
+</body>
+</html>
