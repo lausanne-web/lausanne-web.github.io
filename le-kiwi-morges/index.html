@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Le Kiwi — café-restaurant, Grand-Rue 29, Morges (maquette)</title>
+<meta name="description" content="Maquette de site pour le Café-Restaurant Le Kiwi (chez Lili), Grand-Rue 29 à Morges : café dès 6h30, menu du jour fait maison, terrasse dans la zone piétonne.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --kiwi:#8CB33A; --kiwi-d:#5E7F1E; --cream:#F3EAD2; --paper:#FBF6E9; --seed:#2A2118; --skin:#8B6A44;
+  --lake:#A9C4DD; --awning:#E0783F; --ink:#2A2118; --muted:#5d5245;
+  --sky:#A9C4DD;
+  --disp:'Lilita One',system-ui,sans-serif; --body:'Work Sans',system-ui,sans-serif; --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+[data-en]{display:none} body.en [data-fr]{display:none} body.en [data-en]{display:revert}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--awning);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- awning bar (banner + language) ---------- */
+.awning{position:fixed;left:0;right:0;top:0;z-index:30;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;
+  background:repeating-linear-gradient(90deg,var(--kiwi) 0 44px,var(--paper) 44px 88px);}
+.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;
+  background:radial-gradient(circle at 22px 0,var(--kiwi) 21px,transparent 22px) 0 0/88px 14px repeat-x,
+             radial-gradient(circle at 66px 0,var(--paper) 21px,transparent 22px) 0 0/88px 14px repeat-x;
+  filter:drop-shadow(0 3px 2px rgba(42,33,24,.18))}
+.tag{background:var(--seed);color:var(--paper);font-size:12.5px;line-height:1.25;padding:6px 10px;border-radius:6px;max-width:62vw;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.lang{display:flex;background:var(--seed);border-radius:99px;padding:3px;flex:none}
+.lang button{border:0;background:transparent;color:var(--paper);font-weight:700;font-size:13px;padding:6px 11px;border-radius:99px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--seed)}
+
+/* ---------- stage ---------- */
+.stage{position:sticky;top:0;height:40svh;min-height:270px;background:var(--sky);overflow:hidden;z-index:3;box-shadow:0 3px 0 var(--seed);transition:background-color .6s}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:70px 16px 70px}
+.fallback svg{width:min(78vw,420px);height:auto}
+.gl-ok .fallback{display:none}
+.stage-cap{position:absolute;right:12px;top:72px;font-size:11.5px;color:var(--seed);background:rgba(251,246,233,.82);padding:3px 8px;border-radius:99px;z-index:3}
+.brand{position:absolute;left:16px;bottom:10px;z-index:3;pointer-events:none;color:var(--seed)}
+.brand .name{font:400 clamp(48px,13vw,150px)/.82 var(--disp);letter-spacing:-.01em;margin:0;color:var(--paper);
+  -webkit-text-stroke:2px var(--seed);paint-order:stroke fill;text-shadow:4px 4px 0 var(--seed)}
+.brand .name i{font-style:normal;color:var(--kiwi)}
+.brand .chez{font:700 clamp(24px,5vw,40px)/1 var(--hand);color:var(--seed);background:var(--paper);display:inline-block;padding:2px 10px 4px;border-radius:8px;transform:rotate(-3deg);margin:0 0 6px 6px}
+.greet{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;font-weight:600;font-size:15px;background:rgba(251,246,233,.9);padding:4px 12px 4px 6px;border-radius:99px;pointer-events:auto}
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (word-rotate) */
+.wr{display:inline-block;overflow:hidden;height:1.5em;vertical-align:bottom;min-width:7ch}
+.wr span{display:block;transition:transform .25s ease-out,opacity .25s ease-out}
+.wr span.out{top:0;left:0;transform:translateY(60%);opacity:0}
+.wr span.in{transform:translateY(-60%);opacity:0;transition:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--seed);color:var(--paper)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#9aa;}
+.pill.open::before{background:#9ee35a}.pill.maybe::before{background:#f2c14e}.pill.closed::before{background:#e5654b}
+
+/* ---------- cards ---------- */
+.cards{position:relative;z-index:2;padding:18px 16px 110px;display:grid;gap:18px;max-width:640px;margin:0 auto}
+.card{background:var(--paper);border:2px solid var(--seed);border-radius:18px;padding:20px 18px;box-shadow:6px 6px 0 var(--seed);scroll-margin-top:max(calc(40svh + 16px),286px)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--kiwi-d);margin:0 0 6px}
+.eyebrow b{font:400 20px/1 var(--disp);letter-spacing:0;color:var(--seed);background:var(--kiwi);padding:3px 8px 2px;border-radius:6px}
+.card h2{font:400 clamp(28px,4.2vw,38px)/1.02 var(--disp);margin:2px 0 10px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.small{font-size:13.5px;color:var(--muted)}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.facts li{font-size:13px;font-weight:600;border:1.5px solid var(--seed);border-radius:99px;padding:3px 10px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--seed);background:var(--kiwi);color:var(--seed);font-weight:700;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--seed);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--seed)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--seed)}
+.btn.ghost{background:var(--paper)}
+.btn svg{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+/* lunch courses */
+.courses{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:c}
+.courses li{border:1.5px solid var(--seed);border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;font-weight:600;background:#fff;transition:background .2s,color .2s}
+.courses li::before{counter-increment:c;content:counter(c);display:block;font:400 20px/1 var(--disp)}
+.courses li.on{background:var(--seed);color:var(--paper)}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.price strong{font:400 34px/1 var(--disp);color:var(--kiwi-d)}
+.recent{margin:12px 0 0;padding:0;list-style:none;border-top:1.5px dashed var(--skin)}
+.recent li{display:flex;gap:10px;padding:7px 0;border-bottom:1.5px dashed var(--skin);font-size:14.5px}
+.recent li .d{flex:none;width:52px;font:700 18px/1.2 var(--hand);color:var(--skin)}
+
+/* themes */
+.themes{display:grid;gap:10px;margin:12px 0 4px}
+.theme{border-left:6px solid var(--kiwi);background:#fff;border-radius:0 12px 12px 0;padding:10px 12px}
+.theme h3{margin:0 0 2px;font:400 20px/1.1 var(--disp)}
+.theme p{margin:0;font-size:14.5px}
+.score{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.score strong{font:400 40px/1 var(--disp)}
+.seeds{display:inline-flex;gap:3px}
+.seeds i{width:10px;height:14px;border-radius:50%;background:var(--seed);display:block;transform:rotate(20deg)}
+
+/* practical */
+.hours{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}
+.hours th{text-align:left;font-weight:600;padding:7px 6px 7px 0;border-bottom:1.5px dashed var(--skin)}
+.hours td{text-align:right;padding:7px 0;border-bottom:1.5px dashed var(--skin);font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{color:var(--kiwi-d);font-weight:800}
+.mapbox{height:230px;border:2px solid var(--seed);border-radius:12px;overflow:hidden;margin-top:12px;background:#fff}
+.callcard{position:relative;overflow:hidden;margin-top:14px;padding:14px;border-radius:14px;background:var(--seed);color:var(--paper)}
+.callcard a.tel{font:400 30px/1.1 var(--disp);color:var(--kiwi);text-decoration:none;display:inline-block;margin:2px 0 6px}
+/* Effect adapted from Magic UI (MIT) — see /assets/vendor/LICENSE-magicui.txt (border-beam) */
+.beam{pointer-events:none;position:absolute;inset:0;border-radius:inherit;padding:2px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.beam::before{content:"";position:absolute;width:90px;aspect-ratio:1;background:linear-gradient(to left,var(--kiwi),var(--awning),transparent);
+  offset-path:rect(0 auto auto 0 round 90px);offset-distance:0%;animation:beam 6s linear infinite}
+@keyframes beam{to{offset-distance:100%}}
+
+.fin{background:var(--seed);color:var(--paper)}
+.fin h2{color:var(--paper)}
+.fin .small{color:#d9ceb8}
+.fin .eyebrow{color:var(--kiwi)}
+
+/* map consent */
+.map-consent{width:100%;height:100%;min-height:200px;border:0;display:grid;place-items:center;gap:8px;padding:20px;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 12px,transparent 12px 24px);color:inherit;font:inherit;cursor:pointer;text-align:center}
+.map-consent b{font-size:17px}.map-consent small{opacity:.7;max-width:34ch}
+
+/* ---------- nav: sundial (desktop) + hour rail (phones) ---------- */
+.dial{display:none}
+.rail{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:4px;align-items:stretch;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--seed)}
+.rail button{flex:1 1 0;min-width:0;border:0;border-radius:10px;background:transparent;color:var(--paper);padding:5px 2px;cursor:pointer;line-height:1.1}
+.rail button b{display:block;font:400 15px/1 var(--disp)}
+.rail button small{display:block;font-size:10.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail button[aria-current="true"]{background:var(--kiwi);color:var(--seed)}
+.rail .call{flex:0 0 48px;display:grid;place-items:center;background:var(--awning);border-radius:12px;color:var(--seed)}
+.rail .call svg{width:22px;height:22px}
+
+/* ---------- desktop overlay mode ---------- */
+@media (min-width:900px) and (min-height:720px){
+  body.js{overflow:hidden;height:100svh}
+  body.js .stage{position:fixed;inset:0;height:100svh}
+  body.js .cards{position:fixed;left:24px;top:80px;width:min(460px,38vw);padding:0;margin:0;display:block;z-index:5;max-width:none}
+  body.js .card{display:none;padding:18px 20px}
+  body.js .card h2{font-size:clamp(28px,2.6vw,36px);margin-bottom:8px}
+  body.js .card p{margin-bottom:8px}
+  body.js .themes{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  body.js .theme p{font-size:13.5px}
+  body.js .recent li{padding:5px 0;font-size:14px}
+  body.js .mapbox{height:150px}
+  body.js .map-consent{min-height:140px;padding:10px}
+  body.js .hours th,body.js .hours td{padding:5px 0}
+  body.js .card.active{display:block;animation:cardIn .45s cubic-bezier(.2,.8,.2,1)}
+  body.js .rail{display:none}
+  body.js .dial{display:block;position:fixed;right:24px;bottom:22px;z-index:20;width:300px}
+  body.js .brand{left:auto;right:32px;top:84px;bottom:auto;text-align:right}
+  body.js .brand .name{font-size:clamp(90px,9vw,170px)}
+  body.js .stage-cap{right:340px;bottom:24px;top:auto}
+  .tag{font-size:13px}
+}
+@media (min-width:900px) and (min-height:720px) and (max-height:900px){
+  body.js .card h2{font-size:28px}
+  body.js .recent li:nth-child(n+4){display:none}
+  body.js .mapbox{height:110px}
+  body.js .map-consent{min-height:100px}
+  body.js .map-consent small{display:none}
+  body.js .courses{margin:10px 0 6px}
+  body.js .price strong{font-size:28px}
+  body.js .callcard{padding:10px 14px}
+  body.js .callcard a.tel{font-size:24px;margin:0 8px 0 0}
+  body.js .callcard br{display:none}
+  body.js .callcard .btn{min-height:40px;padding:6px 14px}
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dial svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.dial .mark{cursor:pointer}
+.dial .mark text{font:700 12px var(--body);fill:var(--seed)}
+.dial .mark circle.hit{fill:transparent}
+.dial .mark.on .dot{fill:var(--kiwi);stroke:var(--seed)}
+.dial .knob{cursor:grab}
+.dial .knob:focus{outline:none}
+.dial .knob:focus-visible .ring{stroke:var(--awning);stroke-width:4}
+.dial-read{font:400 30px var(--disp);fill:var(--seed)}
+.dial-sub{font:700 12px var(--body);fill:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .beam{display:none}
+}
+</style>
+</head>
+<body>
+<header class="awning">
+  <p class="tag" style="margin:0"><span data-fr>Maquette proposée par Felix Hancock — site non officiel</span><span data-en>Proposed mock-up by Felix Hancock — not the official site</span></p>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<div class="stage" id="stage">
+  <div class="fallback" aria-hidden="true">
+    <svg viewBox="0 0 400 300" role="img">
+      <defs><pattern id="vichy" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#FBF6E9"/><rect width="12" height="24" fill="#8CB33A" opacity=".55"/><rect width="24" height="12" fill="#8CB33A" opacity=".55"/></pattern></defs>
+      <ellipse cx="200" cy="270" rx="150" ry="16" fill="#2A2118" opacity=".18"/>
+      <rect x="192" y="150" width="16" height="115" fill="#2A2118"/>
+      <ellipse cx="200" cy="140" rx="170" ry="62" fill="#2A2118"/>
+      <ellipse cx="200" cy="134" rx="166" ry="58" fill="url(#vichy)"/>
+      <ellipse cx="150" cy="128" rx="40" ry="14" fill="#fff" stroke="#2A2118" stroke-width="2"/>
+      <path d="M134 126 h32 l-4 -26 h-24z" fill="#fff" stroke="#2A2118" stroke-width="2"/>
+      <ellipse cx="150" cy="100" rx="12" ry="3" fill="#5b3a22"/>
+      <path d="M220 130 q30 -40 70 -4 q-12 10 -20 4 q-14 -16 -30 4 q-10 6 -20 -4z" fill="#D8953B" stroke="#2A2118" stroke-width="2"/>
+    </svg>
+  </div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="brand">
+    <p class="chez">chez Lili</p>
+    <h1 class="name">Le Ki<i>w</i>i</h1>
+    <p class="greet"><span class="pill" id="status">…</span><span class="wr" id="wr" aria-live="off"><span data-fr>Bonjour&nbsp;!</span><span data-en>Good morning!</span></span></p>
+  </div>
+  <p class="stage-cap"><span data-fr>Illustration 3D · la table change avec l'heure</span><span data-en>3D illustration · the table changes with the hour</span></p>
+</div>
+
+<div class="cards" id="cards">
+  <section class="card" id="matin" data-t="6.5" aria-labelledby="h-matin">
+    <p class="eyebrow"><b>6h30</b><span data-fr>Le matin</span><span data-en>Morning</span></p>
+    <h2 id="h-matin"><span data-fr>Le premier café de la Grand-Rue</span><span data-en>The first coffee on the Grand-Rue</span></h2>
+    <p><span data-fr>Café-restaurant au cœur de Morges, Le Kiwi ouvre ses portes dès 6h30 du lundi au samedi. Un café avant le travail, un croissant, et l'accueil de Lili et de son équipe.</span><span data-en>A café-restaurant in the heart of Morges, Le Kiwi opens at 6:30 am, Monday to Saturday. A coffee before work, a croissant, and a warm welcome from Lili and her team.</span></p>
+    <p><span data-fr>D'après les avis Google, le café est bon et reste abordable pour Morges, et le croissant fourré «&nbsp;à l'italienne&nbsp;» a ses habitués.</span><span data-en>According to Google reviews, the coffee is good and affordable for Morges, and the Italian-style filled croissant has its regulars.</span></p>
+    <ul class="facts">
+      <li><span data-fr>Grand-Rue 29, zone piétonne</span><span data-en>Grand-Rue 29, pedestrian zone</span></li>
+      <li><span data-fr>Terrasse</span><span data-en>Terrace</span></li>
+      <li><span data-fr>Accès fauteuil roulant</span><span data-en>Wheelchair accessible</span></li>
+    </ul>
+    <div class="row">
+      <a class="btn" href="tel:+41218015363"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>021 801 53 63</a>
+      <a class="btn ghost" href="#pratique" data-go="pratique"><span data-fr>Horaires &amp; adresse</span><span data-en>Hours &amp; address</span></a>
+    </div>
+  </section>
+
+  <section class="card" id="midi" data-t="12" aria-labelledby="h-midi">
+    <p class="eyebrow"><b>12h</b><span data-fr>Le midi</span><span data-en>Lunch</span></p>
+    <h2 id="h-midi"><span data-fr>Un plat du jour, fait maison</span><span data-en>One dish of the day, homemade</span></h2>
+    <p><span data-fr>Du lundi au vendredi, un menu du jour complet&nbsp;: entrée, plat, dessert et café. Une seule proposition par jour, cuisinée sur place.</span><span data-en>Monday to Friday, a full menu of the day: starter, main, dessert and coffee. One dish a day, cooked on site.</span></p>
+    <div class="price"><strong>21.50&nbsp;CHF</strong><span class="small"><span data-fr>d'après les menus publiés en ligne — à confirmer</span><span data-en>according to menus published online — to be confirmed</span></span></div>
+    <ol class="courses" id="courses">
+      <li class="on"><span data-fr>Entrée</span><span data-en>Starter</span></li>
+      <li><span data-fr>Plat</span><span data-en>Main</span></li>
+      <li><span data-fr>Dessert</span><span data-en>Dessert</span></li>
+      <li><span data-fr>Café</span><span data-en>Coffee</span></li>
+    </ol>
+    <button type="button" class="btn ghost" id="serve"><span data-fr>Servir la suite →</span><span data-en>Serve the next course →</span></button>
+    <p class="small" style="margin-top:14px"><span data-fr>Récemment au menu (menus publiés en ligne, nov.–déc. 2026)&nbsp;:</span><span data-en>Recently on the menu (menus published online, Nov–Dec 2026):</span></p>
+    <ul class="recent">
+      <li><span class="d"><span data-fr>lun.</span><span data-en>Mon</span></span><span><span data-fr>Filet de porc sauce maison, spaghetti aglio e olio</span><span data-en>Pork fillet with house sauce, spaghetti aglio e olio</span></span></li>
+      <li><span class="d"><span data-fr>mar.</span><span data-en>Tue</span></span><span><span data-fr>Cordon-bleu, pommes de terre au four</span><span data-en>Cordon bleu, oven potatoes</span></span></li>
+      <li><span class="d"><span data-fr>mer.</span><span data-en>Wed</span></span><span><span data-fr>Saucisse à rôtir sauce aux oignons, gratin</span><span data-en>Roast sausage, onion sauce, potato gratin</span></span></li>
+      <li><span class="d"><span data-fr>jeu.</span><span data-en>Thu</span></span><span><span data-fr>Émincé de bœuf au curry rouge, riz</span><span data-en>Sliced beef in red curry, rice</span></span></li>
+      <li><span class="d"><span data-fr>ven.</span><span data-en>Fri</span></span><span><span data-fr>Endives au jambon et riz</span><span data-en>Chicory with ham, rice</span></span></li>
+    </ul>
+    <p class="small" style="margin-top:10px"><span data-fr>À midi, la salle se remplit vite&nbsp;: mieux vaut appeler pour réserver.</span><span data-en>The room fills up fast at lunchtime: best to call and book.</span></p>
+    <div class="row" style="margin-top:6px"><a class="btn" href="tel:+41218015363"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-fr>Appeler pour réserver</span><span data-en>Call to book</span></a></div>
+  </section>
+
+  <section class="card" id="aprem" data-t="15" aria-labelledby="h-aprem">
+    <p class="eyebrow"><b>15h</b><span data-fr>L'après-midi</span><span data-en>Afternoon</span></p>
+    <h2 id="h-aprem"><span data-fr>Ce que disent les habitués</span><span data-en>What the regulars say</span></h2>
+    <div class="score"><strong>4,6</strong><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="small"><span data-fr>sur 5 · 190 avis Google</span><span data-en>out of 5 · 190 Google reviews</span></span></div>
+    <div class="themes">
+      <article class="theme"><h3><span data-fr>L'accueil de Lili</span><span data-en>Lili's welcome</span></h3><p><span data-fr>Un accueil chaleureux et familial, de la patronne comme de l'équipe&nbsp;: on s'y sent «&nbsp;comme à la maison&nbsp;».</span><span data-en>A warm, family welcome from the owner and the whole team — people feel at home.</span></p></article>
+      <article class="theme"><h3><span data-fr>Le fait maison</span><span data-en>Homemade</span></h3><p><span data-fr>Des produits frais et un plat différent chaque jour&nbsp;; les lasagnes et les pâtes au pesto reviennent souvent dans les compliments.</span><span data-en>Fresh produce and a different dish every day; the lasagne and the pesto pasta come up often.</span></p></article>
+      <article class="theme"><h3><span data-fr>Rapide et honnête</span><span data-en>Quick and fair</span></h3><p><span data-fr>Un service rapide à midi et des prix jugés raisonnables pour le centre de Morges.</span><span data-en>Fast service at lunch and prices people find reasonable for central Morges.</span></p></article>
+      <article class="theme"><h3><span data-fr>La mascotte</span><span data-en>The mascot</span></h3><p><span data-fr>Le chien de la patronne fait l'unanimité, surtout auprès des plus petits.</span><span data-en>The owner's dog is everyone's favourite, especially with small children.</span></p></article>
+    </div>
+    <p class="small"><span data-fr>Thèmes résumés d'après les avis Google — pas de citations.</span><span data-en>Themes summarised from Google reviews — not quotes.</span></p>
+    <p><span data-fr>En journée, une petite carte&nbsp;: salades, pâtes, poulet (à confirmer).</span><span data-en>During the day, a short menu: salads, pasta, chicken (to be confirmed).</span></p>
+  </section>
+
+  <section class="card" id="pratique" data-t="18" aria-labelledby="h-pratique">
+    <p class="eyebrow"><b>18h</b><span data-fr>Pratique</span><span data-en>Practical</span></p>
+    <h2 id="h-pratique"><span data-fr>Horaires &amp; adresse</span><span data-en>Hours &amp; address</span></h2>
+    <table class="hours" id="hours">
+      <caption class="sr"><span data-fr>Heures d'ouverture</span><span data-en>Opening hours</span></caption>
+      <tr data-d="1,2,3,4,5"><th><span data-fr>Lundi – vendredi</span><span data-en>Monday – Friday</span></th><td>6h30 – 19h / 20h*</td></tr>
+      <tr data-d="6"><th><span data-fr>Samedi</span><span data-en>Saturday</span></th><td>6h30 – 18h</td></tr>
+      <tr data-d="0"><th><span data-fr>Dimanche</span><span data-en>Sunday</span></th><td><span data-fr>Fermé</span><span data-en>Closed</span></td></tr>
+    </table>
+    <p class="small"><span data-fr>* Heure de fermeture en semaine à confirmer (les sources indiquent 19h ou 20h).</span><span data-en>* Weekday closing time to be confirmed (sources say 7 pm or 8 pm).</span></p>
+    <p><strong>Café-Restaurant Le Kiwi</strong><br>Grand-Rue 29, 1110 Morges<br>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand-Rue%2029%2C%201110%20Morges" target="_blank" rel="noopener"><span data-fr>Itinéraire</span><span data-en>Directions</span></a></p>
+    <p class="small"><span data-fr>Cartes, paiement sans contact et espèces acceptés · Bons COOR Morges acceptés.</span><span data-en>Cards, contactless and cash accepted · COOR Morges vouchers accepted.</span></p>
+    <div class="mapbox">
+      <button type="button" class="map-consent" data-src="https://maps.google.com/maps?q=Grand-Rue%2029%2C%201110%20Morges&amp;output=embed" data-title="Carte : Grand-Rue 29, Morges"><b><span data-fr>Afficher la carte</span><span data-en>Show the map</span></b><small><span data-fr>La carte est chargée depuis Google Maps seulement si vous cliquez.</span><span data-en>The map loads from Google Maps only when you click.</span></small></button>
+    </div>
+    <div class="callcard">
+      <span class="beam" aria-hidden="true"></span>
+      <span class="small" style="color:#d9ceb8"><span data-fr>Une table pour midi&nbsp;?</span><span data-en>A table for lunch?</span></span><br>
+      <a class="tel" href="tel:+41218015363">021 801 53 63</a><br>
+      <a class="btn" href="tel:+41218015363"><span data-fr>Appeler pour réserver</span><span data-en>Call to book</span></a>
+    </div>
+  </section>
+
+  <section class="card fin" id="fermeture" data-t="20" aria-labelledby="h-fin">
+    <p class="eyebrow"><b>20h</b><span data-fr>Fermeture</span><span data-en>Closing time</span></p>
+    <h2 id="h-fin"><span data-fr>On remonte les chaises. À demain, 6h30.</span><span data-en>Chairs up. See you tomorrow, 6:30.</span></h2>
+    <p><span data-fr>Fermé le dimanche. Pendant que la Grand-Rue s'endort, la mascotte, elle, dort déjà.</span><span data-en>Closed on Sundays. While the Grand-Rue goes quiet, the mascot is already asleep.</span></p>
+    <p class="small"><span data-fr>Maquette proposée par Felix Hancock — site non officiel. Illustration 3D originale, sans photo. Informations rassemblées à partir de sources publiques (annuaires, menus publiés, avis Google) et à confirmer avec Le Kiwi.</span><span data-en>Proposed mock-up by Felix Hancock — not the official site. Original 3D illustration, no photos. Information gathered from public sources (directories, published menus, Google reviews), to be confirmed with Le Kiwi.</span></p>
+    <div class="row"><a class="btn" href="tel:+41218015363">021 801 53 63</a></div>
+  </section>
+</div>
+</main>
+
+<nav class="dial" id="dial" aria-label="La journée au Kiwi">
+  <svg viewBox="0 0 300 178" id="dialsvg">
+    <defs>
+      <radialGradient id="brass" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#FBF6E9"/><stop offset="1" stop-color="#EADFC2"/></radialGradient>
+    </defs>
+    <path d="M14 160 A136 136 0 0 1 286 160 Z" fill="url(#brass)" stroke="#2A2118" stroke-width="3"/>
+    <rect x="10" y="158" width="280" height="18" rx="4" fill="#2A2118"/>
+    <g id="ticks"></g>
+    <g id="marks"></g>
+    <text class="dial-read" id="dread" x="150" y="134" text-anchor="middle">6:30</text>
+    <text class="dial-sub" id="dsub" x="150" y="152" text-anchor="middle">Matin</text>
+    <g class="knob" id="knob" tabindex="0" role="slider" aria-label="Heure de la journée" aria-valuemin="6.5" aria-valuemax="20.5" aria-valuenow="6.5">
+      <circle class="ring" r="17" fill="#E0783F" stroke="#2A2118" stroke-width="3"/>
+      <g stroke="#2A2118" stroke-width="2.5" stroke-linecap="round"><path d="M0 -25v-5M0 25v5M-25 0h-5M25 0h5M18 -18l3 -3M-18 18l-3 3M18 18l3 3M-18 -18l-3 -3"/></g>
+      <circle r="6" fill="#FBF6E9"/>
+    </g>
+  </svg>
+</nav>
+
+<nav class="rail" id="rail" aria-label="Chapitres">
+  <button type="button" data-go="matin"><b>6h30</b><small><span data-fr>Matin</span><span data-en>Morning</span></small></button>
+  <button type="button" data-go="midi"><b>12h</b><small><span data-fr>Midi</span><span data-en>Lunch</span></small></button>
+  <button type="button" data-go="aprem"><b>15h</b><small><span data-fr>Avis</span><span data-en>Reviews</span></small></button>
+  <button type="button" data-go="pratique"><b>18h</b><small><span data-fr>Infos</span><span data-en>Info</span></small></button>
+  <button type="button" data-go="fermeture"><b>20h</b><small><span data-fr>Fin</span><span data-en>Close</span></small></button>
+  <a class="call" href="tel:+41218015363" aria-label="Appeler le 021 801 53 63"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+</nav>
+
+<script>
+(function(){
+  var body=document.body; body.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desk=matchMedia('(min-width:900px) and (min-height:720px)');
+  var CH=[{id:'matin',t:6.5,a:6.5,b:11.25,fr:'Matin',en:'Morning'},{id:'midi',t:12,a:11.25,b:14,fr:'Midi',en:'Lunch'},{id:'aprem',t:15,a:14,b:17,fr:'Après-midi',en:'Afternoon'},{id:'pratique',t:18,a:17,b:19.5,fr:'Pratique',en:'Practical'},{id:'fermeture',t:20,a:19.5,b:20.51,fr:'Fermeture',en:'Closing'}];
+  var state={t:6.5,course:0,lang:'fr',chapter:null};
+  window.KIWI=state;
+  function emit(){document.dispatchEvent(new CustomEvent('kiwi:update',{detail:state}))}
+  function chapterOf(t){for(var i=0;i<CH.length;i++){if(t>=CH[i].a&&t<CH[i].b)return CH[i]}return CH[CH.length-1]}
+  function fmt(t){var h=Math.floor(t),m=Math.round((t-h)*60);if(m===60){h++;m=0}return h+':'+(m<10?'0':'')+m}
+
+  /* language */
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){
+    state.lang=b.dataset.lang;body.classList.toggle('en',state.lang==='en');document.documentElement.lang=state.lang;
+    document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    renderDial();rotateNow();status();
+  })});
+
+  /* live Lausanne time */
+  function now(){
+    try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+      var o={};p.forEach(function(x){o[x.type]=x.value});var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
+      return {d:wd,h:(+o.hour)+(+o.minute)/60};}catch(e){var d=new Date();return {d:d.getDay(),h:d.getHours()+d.getMinutes()/60}}
+  }
+  var live=now();
+  function status(){
+    var el=document.getElementById('status'),n=now(),en=state.lang==='en',cls='closed',txt;
+    if(n.d>=1&&n.d<=5&&n.h>=6.5&&n.h<19){cls='open';txt=en?'Open now':'Ouvert'}
+    else if(n.d>=1&&n.d<=5&&n.h>=19&&n.h<20){cls='maybe';txt=en?'Closing 7–8 pm (tbc)':'Ferme vers 19–20h (à confirmer)'}
+    else if(n.d===6&&n.h>=6.5&&n.h<18){cls='open';txt=en?'Open now':'Ouvert'}
+    else{txt=(n.d===6&&n.h>=18)||(n.d===0)?(en?'Closed · Monday 6:30':'Fermé · lundi 6h30'):(n.h<6.5?(en?'Closed · opens 6:30':'Fermé · ouvre à 6h30'):(en?'Closed · tomorrow 6:30':'Fermé · demain 6h30'))}
+    el.className='pill '+cls;el.textContent=txt;
+    document.querySelectorAll('#hours tr').forEach(function(r){r.classList.toggle('today',(r.dataset.d||'').split(',').indexOf(String(n.d))>-1)});
+  }
+  status();setInterval(status,60000);
+
+  /* word-rotate greeting (adapted from Magic UI word-rotate, MIT) */
+  var words={fr:['Bonjour !','Un café ?','Bon appétit !','À demain !'],en:['Good morning!','Coffee?','Enjoy your meal!','See you tomorrow!']};
+  var wr=document.getElementById('wr'),wi=0,timer;
+  function setWord(w,anim){
+    var s=document.createElement('span');s.textContent=w;
+    if(!anim||reduce){wr.innerHTML='';wr.appendChild(s);return}
+    var old=wr.firstElementChild;s.className='in';wr.appendChild(s);
+    if(old){old.classList.add('out');old.style.position='absolute';setTimeout(function(){old.remove()},260)}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.className=''})});
+  }
+  function rotateNow(){setWord(words[state.lang][wi],false)}
+  rotateNow();
+  if(!reduce){wr.style.position='relative';timer=setInterval(function(){wi=(wi+1)%4;setWord(words[state.lang][wi],true)},2600)}
+
+  /* cards */
+  var cards={};CH.forEach(function(c){cards[c.id]=document.getElementById(c.id)});
+  function showChapter(c,fromScroll){
+    if(state.chapter===c.id)return;state.chapter=c.id;
+    CH.forEach(function(x){cards[x.id].classList.toggle('active',x.id===c.id)});
+    document.querySelectorAll('#rail button').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===c.id?'true':'false')});
+  }
+  /* time */
+  var anim=null;
+  function setT(t,silent){
+    state.t=Math.max(6.5,Math.min(20.5,t));
+    var c=chapterOf(state.t);showChapter(c);renderDial();
+    if(state.t>=11.25&&state.t<14&&!silent){}
+    emit();
+  }
+  function goT(t){
+    if(anim)cancelAnimationFrame(anim);
+    if(reduce){setT(t);return}
+    var s=state.t,st=performance.now(),d=Math.min(1400,300+Math.abs(t-s)*110);
+    (function f(n){var k=Math.min(1,(n-st)/d);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setT(s+(t-s)*k);if(k<1)anim=requestAnimationFrame(f)})(st);
+  }
+  window.KIWI.goT=goT;
+
+  /* lunch course stepper */
+  var lis=document.querySelectorAll('#courses li');
+  function setCourse(i){state.course=i;lis.forEach(function(l,j){l.classList.toggle('on',j===i)});emit()}
+  document.getElementById('serve').addEventListener('click',function(){
+    if(chapterOf(state.t).id!=='midi')goT(12);
+    setCourse((state.course+1)%4);
+  });
+
+  /* sundial */
+  var svg=document.getElementById('dialsvg'),knob=document.getElementById('knob'),CX=150,CY=160,R=118;
+  function ang(t){return Math.PI*(.95-(t-6.5)/14*.9)}
+  function pos(t,r){var a=ang(t);return [CX+Math.cos(a)*r,CY-Math.sin(a)*r]}
+  (function build(){
+    var g=document.getElementById('ticks'),h='';
+    for(var t=7;t<=20;t++){var p1=pos(t,R-4),p2=pos(t,R-14);h+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="#8B6A44" stroke-width="2"/>'}
+    h+='<path d="M'+pos(6.5,R)[0]+' '+pos(6.5,R)[1]+' A'+R+' '+R+' 0 0 1 '+pos(20.5,R)[0].toFixed(1)+' '+pos(20.5,R)[1].toFixed(1)+'" fill="none" stroke="#2A2118" stroke-width="2" stroke-dasharray="2 5"/>';
+    g.innerHTML=h;
+    var m=document.getElementById('marks'),mh='';
+    CH.forEach(function(c){var p=pos(c.t,R),q=pos(c.t,R-32);var lab=c.t===6.5?'6h30':c.t+'h';
+      mh+='<g class="mark" data-id="'+c.id+'" role="button" tabindex="-1" aria-label="'+lab+'"><circle class="hit" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="18"/><circle class="dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="6" fill="#FBF6E9" stroke="#2A2118" stroke-width="2.5"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]+4).toFixed(1)+'" text-anchor="middle">'+lab+'</text></g>'});
+    m.innerHTML=mh;
+    m.querySelectorAll('.mark').forEach(function(el){el.addEventListener('click',function(){var c=CH.filter(function(x){return x.id===el.dataset.id})[0];goT(c.t)})});
+  })();
+  function renderDial(){
+    var p=pos(state.t,R);knob.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')');
+    var c=chapterOf(state.t);
+    document.getElementById('dread').textContent=fmt(state.t);
+    document.getElementById('dsub').textContent=state.lang==='en'?c.en:c.fr;
+    knob.setAttribute('aria-valuenow',state.t.toFixed(2));knob.setAttribute('aria-valuetext',fmt(state.t)+' — '+(state.lang==='en'?c.en:c.fr));
+    document.querySelectorAll('#marks .mark').forEach(function(el){el.classList.toggle('on',el.dataset.id===c.id)});
+  }
+  var drag=false;
+  function fromEvent(e){var r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300,y=(e.clientY-r.top)/r.height*178;
+    var a=Math.atan2(CY-y,x-CX);if(a<0)a=x<CX?Math.PI:0;return 6.5+(.95-a/Math.PI)/.9*14}
+  knob.addEventListener('pointerdown',function(e){drag=true;knob.setPointerCapture(e.pointerId);if(anim)cancelAnimationFrame(anim);e.preventDefault()});
+  knob.addEventListener('pointermove',function(e){if(drag)setT(fromEvent(e))});
+  knob.addEventListener('pointerup',function(){drag=false});
+  svg.addEventListener('pointerdown',function(e){if(e.target.closest('.knob')||e.target.closest('.mark'))return;goT(fromEvent(e))});
+  knob.addEventListener('keydown',function(e){var k=e.key,d=0;if(k==='ArrowRight'||k==='ArrowUp')d=.25;else if(k==='ArrowLeft'||k==='ArrowDown')d=-.25;else if(k==='PageUp')d=1;else if(k==='PageDown')d=-1;
+    else if(k==='Home'){e.preventDefault();goT(6.5);return}else if(k==='End'){e.preventDefault();goT(20.5);return}else return;e.preventDefault();setT(state.t+d)});
+
+  /* in-page links & rail */
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(e){
+    var c=CH.filter(function(x){return x.id===b.dataset.go})[0];if(!c)return;e.preventDefault();
+    if(desk.matches){goT(c.t)}else{lockScroll=Date.now();goT(c.t);cards[c.id].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+  })});
+  /* phones: scrolling the cards moves the clock */
+  var lockScroll=0;
+  var io=new IntersectionObserver(function(es){
+    if(desk.matches||Date.now()-lockScroll<900)return;
+    es.forEach(function(en){if(en.isIntersecting){var c=CH.filter(function(x){return x.id===en.target.id})[0];if(c&&state.chapter!==c.id)goT(c.t)}})
+  },{rootMargin:'-55% 0px -30% 0px'});
+  CH.forEach(function(c){io.observe(cards[c.id])});
+
+  /* start at the live hour (clamped into the café's day) */
+  var start=live.d===0?20:Math.max(6.5,Math.min(20.5,live.h));
+  if(!desk.matches)start=6.5;
+  setT(start);
+  /* map consent */
+  document.querySelectorAll('.map-consent').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title||'Carte';f.loading='lazy';f.style.cssText='width:100%;height:100%;min-height:200px;border:0;display:block';f.referrerPolicy='no-referrer-when-downgrade';b.replaceWith(f)})});
+})();
+</script>
+
+<script type="module">
+import * as THREE from '/assets/js/three.module.min.js';
+(function(){
+  const stage=document.getElementById('stage'), canvas=document.getElementById('gl');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'})}catch(e){return}
+  if(!renderer.getContext())return;
+  document.body.classList.add('gl-ok');
+  const small=innerWidth<700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(36,1,.1,100);
+  const C=(h)=>new THREE.Color(h);
+  const std=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:0},o));
+  const mesh=(g,m,cast=true,recv=false)=>{const x=new THREE.Mesh(g,m);x.castShadow=cast;x.receiveShadow=recv;return x};
+
+  /* textures (procedural, no images) */
+  function canvasTex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep)}t.anisotropy=4;return t}
+  const cobble=canvasTex(256,256,g=>{g.fillStyle='#8f8676';g.fillRect(0,0,256,256);
+    for(let y=0;y<8;y++)for(let x=0;x<8;x++){const ox=(y%2)*16;g.fillStyle=['#bdb3a0','#b3a893','#c6bca9','#aa9f8b'][(x*3+y*5)%4];
+      g.beginPath();g.roundRect(x*32+ox-14+3,y*32+3,26,26,9);g.fill()}},10);
+  const vichy=canvasTex(256,256,g=>{g.fillStyle='#FBF6E9';g.fillRect(0,0,256,256);g.fillStyle='rgba(140,179,58,.55)';
+    for(let i=0;i<256;i+=32){g.fillRect(i,0,16,256);g.fillRect(0,i,256,16)}},3);
+
+  const world=new THREE.Group();scene.add(world);
+  const ground=mesh(new THREE.PlaneGeometry(60,60),std('#ffffff',{map:cobble,roughness:.95}),false,true);ground.rotation.x=-Math.PI/2;world.add(ground);
+
+  /* bistro table */
+  const table=new THREE.Group();world.add(table);
+  const TOP=1.5;
+  const top=mesh(new THREE.CylinderGeometry(1.55,1.55,.07,56),[std('#ffffff',{map:vichy}),std('#ffffff',{map:vichy}),std('#e9dfc6')],true,true);
+  top.material=[std('#e9dfc6'),std('#ffffff',{map:vichy}),std('#e9dfc6')];top.position.y=TOP;table.add(top);
+  const dark=std('#2A2118',{roughness:.5,metalness:.4});
+  const leg=mesh(new THREE.CylinderGeometry(.07,.09,TOP,16),dark);leg.position.y=TOP/2;table.add(leg);
+  const foot=mesh(new THREE.CylinderGeometry(.55,.62,.06,32),dark);foot.position.y=.03;table.add(foot);
+
+  /* chairs */
+  const green=std('#5E7F1E',{roughness:.45,metalness:.35});
+  function chair(){const g=new THREE.Group();
+    const seat=mesh(new THREE.CylinderGeometry(.5,.5,.07,28),green);seat.position.y=.95;g.add(seat);
+    for(let i=0;i<4;i++){const a=i/4*Math.PI*2+Math.PI/4;const l=mesh(new THREE.CylinderGeometry(.035,.035,.95,8),dark);l.position.set(Math.cos(a)*.36,.475,Math.sin(a)*.36);g.add(l)}
+    const back=mesh(new THREE.TorusGeometry(.42,.045,8,24,Math.PI),green);back.position.set(0,1.38,-.38);back.rotation.x=-.12;g.add(back);
+    for(const x of[-.3,0,.3]){const s=mesh(new THREE.CylinderGeometry(.025,.025,.42,6),green);s.position.set(x,1.17,-.4);g.add(s)}
+    return g}
+  const chairs=[chair(),chair()];
+  const chairHome=[{p:[-1.95,0,-.25],r:Math.PI/2+.2},{p:[1.95,0,-.35],r:-Math.PI/2-.25}];
+  const chairUp=[{p:[-.55,TOP+1.95,-.05],r:Math.PI/2},{p:[.6,TOP+1.95,.05],r:-Math.PI/2}];
+  chairs.forEach(c=>world.add(c));
+
+  /* tableware */
+  const white=std('#ffffff',{roughness:.35});
+  function cup(){const g=new THREE.Group();
+    const sau=mesh(new THREE.CylinderGeometry(.34,.3,.035,32),white);g.add(sau);
+    const c=mesh(new THREE.CylinderGeometry(.17,.12,.22,28,1,true),std('#ffffff',{roughness:.3,side:THREE.DoubleSide}));c.position.y=.13;g.add(c);
+    const bot=mesh(new THREE.CircleGeometry(.12,20),white);bot.rotation.x=-Math.PI/2;bot.position.y=.025;g.add(bot);
+    const cof=mesh(new THREE.CircleGeometry(.16,24),std('#4a2c18',{roughness:.2}),false);cof.rotation.x=-Math.PI/2;cof.position.y=.21;g.add(cof);
+    const crema=mesh(new THREE.RingGeometry(.1,.155,24),std('#b07a45',{roughness:.3}),false);crema.rotation.x=-Math.PI/2;crema.position.y=.211;g.add(crema);
+    const h=mesh(new THREE.TorusGeometry(.065,.018,8,16),white);h.position.set(.19,.14,0);g.add(h);
+    return g}
+  function plate(r=.55){const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(r,r*.8,.04,40),white));
+    const rim=mesh(new THREE.TorusGeometry(r*.92,.03,8,40),white);rim.rotation.x=Math.PI/2;rim.position.y=.03;g.add(rim);return g}
+  function croissant(){const g=new THREE.Group();const m=std('#D8953B',{roughness:.6});
+    for(let i=0;i<5;i++){const s=1-Math.abs(i-2)*.22;const b=mesh(new THREE.SphereGeometry(.12*s,14,10),m);const a=Math.PI*(.15+i*.175);
+      b.position.set(Math.cos(a)*.24,.07,Math.sin(a)*.24-.12);b.scale.set(1.25,.85,1);b.rotation.y=-a;g.add(b)}
+    return g}
+  function blobs(n,r,colors,spread,h){const g=new THREE.Group();for(let i=0;i<n;i++){const a=i*2.4,d=Math.sqrt(i/n)*spread;
+    const b=mesh(new THREE.IcosahedronGeometry(r*(.7+((i*37)%10)/25),0),std(colors[i%colors.length],{roughness:.7,flatShading:true}));b.position.set(Math.cos(a)*d,h+((i*13)%5)*.012,Math.sin(a)*d);b.rotation.set(i,i*2,i*3);g.add(b)}return g}
+
+  const sets={};
+  function setGroup(name,build){const g=new THREE.Group();build(g);g.userData.k=0;g.visible=false;g.position.y=TOP+.035;world.add(g);sets[name]=g;return g}
+  setGroup('morning',g=>{const c=cup();c.position.set(-.45,0,.35);g.add(c);const p=plate(.42);p.position.set(.45,0,.2);g.add(p);const cr=croissant();cr.position.set(.45,.03,.32);g.add(cr);
+    const s=mesh(new THREE.BoxGeometry(.06,.03,.38),std('#d9cbb0'));s.position.set(-.1,.02,-.35);s.rotation.y=.4;g.add(s)});
+  const courseG=[];
+  setGroup('lunch',g=>{
+    const e=new THREE.Group();e.add(plate());e.add(blobs(16,.09,['#7da63a','#9bc24a','#5f8a2a'],.32,.07));e.add(blobs(6,.06,['#d4402c','#e8873a'],.25,.12));courseG.push(e);
+    const p=new THREE.Group();p.add(plate());const meat=mesh(new THREE.BoxGeometry(.34,.1,.24),std('#8a4f2a',{roughness:.6}));meat.position.set(-.12,.08,.04);meat.rotation.y=.4;p.add(meat);
+      const gr=mesh(new THREE.SphereGeometry(.17,18,12,0,Math.PI*2,0,Math.PI/2),std('#e6c15d',{roughness:.6}));gr.position.set(.16,.03,-.08);gr.scale.y=.7;p.add(gr);
+      p.add(blobs(5,.05,['#4f7d22','#6c9a2e'],.2,.06).translateX(.05).translateZ(.2));courseG.push(p);
+    const d=new THREE.Group();d.add(plate(.4));const bowl=mesh(new THREE.SphereGeometry(.2,24,12,0,Math.PI*2,Math.PI/2,Math.PI/2),white);bowl.position.y=.22;d.add(bowl);
+      const cream=mesh(new THREE.SphereGeometry(.15,20,12),std('#fff5df',{roughness:.5}));cream.position.y=.2;cream.scale.y=.6;d.add(cream);
+      const berry=mesh(new THREE.SphereGeometry(.04,12,8),std('#c0263a',{roughness:.3}));berry.position.y=.3;d.add(berry);courseG.push(d);
+    const c=new THREE.Group();c.add(cup());const bis=mesh(new THREE.CylinderGeometry(.07,.07,.02,18),std('#d29b52'));bis.position.set(-.22,.03,.12);c.add(bis);courseG.push(c);
+    courseG.forEach((x,i)=>{x.userData.k=0;x.visible=false;x.position.set(0,0,.15);g.add(x)});
+    const glass=mesh(new THREE.CylinderGeometry(.11,.09,.3,20),std('#cfe6f2',{transparent:true,opacity:.45,roughness:.1}));glass.position.set(.75,.15,-.35);g.add(glass);
+    const fork=mesh(new THREE.BoxGeometry(.04,.02,.6),std('#b9b9b9',{metalness:.8,roughness:.3}));fork.position.set(-.72,.01,.15);g.add(fork);
+  });
+  setGroup('afternoon',g=>{
+    const glass=mesh(new THREE.CylinderGeometry(.15,.12,.46,24),std('#f7f4d0',{transparent:true,opacity:.35,roughness:.05}),true);glass.position.set(.35,.23,.15);g.add(glass);
+    const lemo=mesh(new THREE.CylinderGeometry(.135,.11,.34,24),std('#f2d64b',{transparent:true,opacity:.8,roughness:.2}),false);lemo.position.set(.35,.18,.15);g.add(lemo);
+    const sl=mesh(new THREE.CylinderGeometry(.09,.09,.02,20),std('#f5e46a'));sl.position.set(.47,.44,.15);sl.rotation.z=1.2;g.add(sl);
+    const c=cup();c.position.set(-.5,0,.1);g.add(c);
+    const paper=mesh(new THREE.BoxGeometry(.7,.012,.5),std('#efe9dc',{roughness:.9}));paper.position.set(-.1,.01,-.55);paper.rotation.y=.25;g.add(paper);
+  });
+
+  /* the mascot (generic sleeping dog, original low-poly shape) */
+  const dog=new THREE.Group();const fur=std('#b98551',{roughness:.9,flatShading:true});const furD=std('#7b5434',{roughness:.9,flatShading:true});
+  const bodyD=mesh(new THREE.SphereGeometry(.42,12,9),fur);bodyD.scale.set(1.3,.6,.85);bodyD.position.y=.26;dog.add(bodyD);
+  const head=mesh(new THREE.SphereGeometry(.23,10,8),fur);head.position.set(.52,.3,.2);dog.add(head);
+  const snout=mesh(new THREE.SphereGeometry(.1,8,6),furD);snout.position.set(.72,.26,.24);snout.scale.set(1.2,.8,1);dog.add(snout);
+  for(const z of[0,.4]){const ear=mesh(new THREE.SphereGeometry(.1,6,5),furD);ear.scale.set(.7,1.3,.35);ear.position.set(.47,.24,z);dog.add(ear)}const nose=mesh(new THREE.SphereGeometry(.035,8,6),std('#1b140e'));nose.position.set(.84,.28,.24);dog.add(nose);for(const z of[.0,.38]){const paw=mesh(new THREE.SphereGeometry(.08,6,5),fur);paw.scale.set(1.8,.6,.8);paw.position.set(.5,.05,z+.02);dog.add(paw)}
+  const tail=mesh(new THREE.TorusGeometry(.25,.05,6,12,Math.PI*.9),furD);tail.rotation.x=Math.PI/2;tail.position.set(-.35,.12,.25);dog.add(tail);
+  dog.position.set(-1.25,0,1.25);dog.rotation.y=.6;world.add(dog);
+
+  /* lights */
+  const hemi=new THREE.HemisphereLight('#bcd0ea','#6b5a48',.7);scene.add(hemi);
+  const sun=new THREE.DirectionalLight('#fff',2);sun.castShadow=true;sun.shadow.mapSize.set(small?512:1024,small?512:1024);
+  Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:40});sun.shadow.bias=-.0008;sun.shadow.radius=4;scene.add(sun);scene.add(sun.target);
+  const lamp=new THREE.PointLight('#ffb35c',0,8,1.6);lamp.position.set(0,4.2,.4);scene.add(lamp);
+  const bulb=mesh(new THREE.SphereGeometry(.09,12,8),new THREE.MeshBasicMaterial({color:'#ffd48a'}),false);bulb.position.copy(lamp.position);scene.add(bulb);
+  const cord=mesh(new THREE.CylinderGeometry(.01,.01,4,4),dark,false);cord.position.set(0,6.3,.4);scene.add(cord);
+  scene.fog=new THREE.Fog('#A9C4DD',16,34);
+
+  /* time-of-day palette */
+  const K=[[6.5,'#A9C4DD','#ffcfa0',1.3,.55],[9,'#CFE3EE','#fff0d4',2.1,.7],[12.5,'#DDEBF0','#ffffff',2.5,.8],[16,'#F1E0B8','#ffe0a0',2.1,.7],[19,'#E9A46A','#ff9a55',1.5,.55],[20.5,'#2B3550','#8a97c8',.35,.3]];
+  function lerpKey(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],k=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));
+    return {sky:C(a[1]).lerp(C(b[1]),k),sun:C(a[2]).lerp(C(b[2]),k),si:a[3]+(b[3]-a[3])*k,hi:a[4]+(b[4]-a[4])*k}}
+
+  let target={morning:1,lunch:0,afternoon:0}, closedT=0, closedK=0, course=0, dirty=true;
+  const S=window.KIWI||{t:6.5,course:0};
+  function apply(){
+    const t=S.t, P=lerpKey(t);
+    scene.background=P.sky;scene.fog.color.copy(P.sky);stage.style.backgroundColor='#'+P.sky.getHexString();
+    sun.color.copy(P.sun);sun.intensity=P.si;hemi.intensity=P.hi;hemi.color.copy(P.sky).lerp(C('#ffffff'),.3);
+    const a=Math.PI-(t-6.5)/14*Math.PI;sun.position.set(Math.cos(a)*-9+world.position.x,Math.max(1.2,Math.sin(a)*10),-5.5);sun.target.position.set(world.position.x,0,0);
+    const night=Math.max(0,Math.min(1,(t-18.8)/1.4));lamp.intensity=night*14;bulb.material.color.set(night>.05?'#ffd48a':'#d9d2c0');
+    target={morning:t<11.25?1:0,lunch:t>=11.25&&t<14?1:0,afternoon:t>=14&&t<19.5?1:0};closedT=t>=19.5?1:0;course=S.course;dirty=true;
+  }
+  document.addEventListener('kiwi:update',apply);
+
+  /* layout */
+  let desk=false;
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+    desk=w>=900&&document.body.classList.contains('js')&&matchMedia('(min-width:900px) and (min-height:720px)').matches;
+    world.position.x=desk?Math.min(1.9,w/1000):0;
+    const far=camera.aspect<.9?1.45:camera.aspect<1.3?1.15:1;camera.userData.base=new THREE.Vector3(world.position.x*.55,6.1*far,8.2*far);
+    camera.updateProjectionMatrix();dirty=true}
+  addEventListener('resize',size);size();apply();
+
+  let mx=0,my=0;addEventListener('pointermove',e=>{if(!desk||reduce)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;dirty=true},{passive:true});
+
+  const ease=(c,t,s)=>c+(t-c)*Math.min(1,s);
+  let last=performance.now(),visible=true,running=false;
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick()}).observe(stage);
+  document.addEventListener('visibilitychange',kick);
+  function step(n){
+    const dt=Math.min(.05,(n-last)/1000);last=n;let moving=false;const sp=reduce?1:dt*6;
+    for(const k in sets){const g=sets[k];g.userData.k=ease(g.userData.k,target[k],sp);const v=g.userData.k;g.visible=v>.01;const s=.001+v;g.scale.setScalar(s);g.position.y=TOP+.035+(1-v)*.6;if(Math.abs(v-target[k])>.003)moving=true}
+    courseG.forEach((x,i)=>{const tg=i===course?1:0;x.userData.k=ease(x.userData.k,tg,sp);const v=x.userData.k;x.visible=v>.01;x.position.y=(1-v)*.9;x.rotation.y=(1-v)*1.2;x.scale.setScalar(.001+v);if(Math.abs(v-tg)>.003)moving=true});
+    closedK=ease(closedK,closedT,reduce?1:dt*3);if(Math.abs(closedK-closedT)>.003)moving=true;
+    chairs.forEach((c,i)=>{const A=chairHome[i],B=chairUp[i],k=closedK,lift=Math.sin(k*Math.PI)*.8;
+      c.position.set(A.p[0]+(B.p[0]-A.p[0])*k,A.p[1]+(B.p[1]-A.p[1])*k+lift,A.p[2]+(B.p[2]-A.p[2])*k);c.rotation.set(Math.PI*k,A.r+(B.r-A.r)*k,0)});
+    if(!reduce){const b=1+Math.sin(n/700)*.025;bodyD.scale.set(1.3,.6*b,.85*b);moving=true}
+    const base=camera.userData.base;camera.position.set(base.x+mx*.8,base.y-my*.5,base.z);camera.lookAt(world.position.x*.55+0,TOP-.35,0);
+    if(moving||dirty){renderer.render(scene,camera);dirty=false}
+    if(moving&&visible&&!document.hidden){requestAnimationFrame(step)}else running=false;
+  }
+  function kick(){if(!running&&visible&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(step)}}
+  document.addEventListener('kiwi:update',kick);addEventListener('resize',kick);addEventListener('pointermove',kick,{passive:true});
+  kick();
+})();
+</script>
+</body>
+</html>

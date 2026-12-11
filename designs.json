@@ -402,6 +402,23 @@
         "magicui backlight (saturated glow under the injera disc)"
       ],
       "order_button": "no (landline only) — 'Appeler pour réserver' tel: buttons + platter note"
+    },
+    {
+      "slug": "le-kiwi-morges",
+      "date": "2026-12-11",
+      "archetype": "immersive-3d (one three.js bistro table on the cobbled Grand-Rue terrace, lit by a sun you move through the café's day)",
+      "nav": "brass half-disc sundial fixed bottom-right with a draggable sun knob and 5 hour marks (6h30 Matin / 12h Midi / 15h Après-midi / 18h Pratique / 20h Fermeture) (desktop) / dark bottom hour rail of 5 times + orange call button, cards scroll under a sticky 3D window and move the clock (tablet & phone)",
+      "hero": "full-bleed WebGL terrace: kiwi-green vichy round table, green bistro chairs, sleeping mascot dog, cobbles; striped kiwi/cream scalloped awning bar carries the mock-up tag; giant outlined Lilita One 'Le Kiwi' (green w) with Caveat 'chez Lili' tag and live open/closed pill + rotating greeting",
+      "palette_family": "kiwi flesh green/morning cream/seed black/kiwi-skin brown/dawn lake blue/evening awning orange",
+      "display_font": "Lilita One",
+      "body_font": "Work Sans + Caveat",
+      "signature": "La journée au Kiwi: drag the sun along the dial from 6h30 to 20h — sky colour, sun angle and long shadows change, the table morphs (espresso + croissant → the 4-course menu du jour served course by course with 'Servir la suite' → afternoon citronnade & newspaper → chairs flipped onto the table under a lit bulb at closing); starts at live Lausanne time",
+      "effects": [
+        "magicui word-rotate (Bonjour ! / Un café ? / Bon appétit ! / À demain ! greeting)",
+        "magicui border-beam (call card)"
+      ],
+      "order_button": "no (landline only) — 'Appeler pour réserver' tel: buttons",
+      "photos": "none — original low-poly three.js scene + SVG fallback"
     }
   ]
 }
